@@ -15,6 +15,7 @@ import {
   Award,
   Sparkles,
   Trash2,
+  Lightbulb,
 } from "lucide-react";
 import { CitationText } from "./CitationText";
 import { useToast } from "./ToastProvider";
@@ -22,6 +23,8 @@ import type {
   DocumentSummary,
   ExamAttemptDTO,
   ExamQuestionDTO,
+  ExamScopeMode,
+  StudyTricksDTO,
 } from "@/types/study";
 
 interface ExamSimulatorViewProps {
@@ -35,6 +38,7 @@ interface ExamSimulatorViewProps {
   } | null;
   onDrillConsumed?: () => void;
   onOpenCitation: (pageNumber: number, documentId?: string) => void;
+  onOpenStudyTricks?: (documentId: string) => void;
   onExamCompleted: () => void;
 }
 
@@ -51,6 +55,7 @@ export function ExamSimulatorView({
   pendingDrillRequest,
   onDrillConsumed,
   onOpenCitation,
+  onOpenStudyTricks,
   onExamCompleted,
 }: ExamSimulatorViewProps) {
   const { notify } = useToast();
@@ -66,6 +71,9 @@ export function ExamSimulatorView({
     activeDocId ? [activeDocId] : documents[0] ? [documents[0].id] : []
   );
   const [mode, setMode] = useState<"timed" | "adaptive">("timed");
+  const [scopeMode, setScopeMode] = useState<ExamScopeMode>("all_slides");
+  const [slideStart, setSlideStart] = useState<number>(1);
+  const [slideEnd, setSlideEnd] = useState<number>(5);
   const [questionCount, setQuestionCount] = useState<5 | 10 | 20>(5);
   const [durationMinutes, setDurationMinutes] = useState(10);
   const [focusTopicId, setFocusTopicId] = useState<string>("");
@@ -78,10 +86,18 @@ export function ExamSimulatorView({
   const [submitting, setSubmitting] = useState(false);
   const [checkingAdaptive, setCheckingAdaptive] = useState(false);
   const [adaptiveChecked, setAdaptiveChecked] = useState<
-    Record<string, { isCorrect: boolean; aiFeedback: string; correctAnswer: string; explanation: string }>
+    Record<
+      string,
+      { isCorrect: boolean; aiFeedback: string; correctAnswer: string; explanation: string }
+    >
   >({});
 
+  // Cached study tricks for post-exam wrong-answer review links
+  const [reviewTricksByDoc, setReviewTricksByDoc] = useState<Record<string, StudyTricksDTO>>({});
+
+  // Stable refs so the countdown interval never resets on every tick
   const autoSubmittedRef = useRef(false);
+  const submitFnRef = useRef<(auto?: boolean) => Promise<void>>(async () => {});
 
   const loadHistory = useCallback(async () => {
     setLoadingHistory(true);
@@ -100,16 +116,37 @@ export function ExamSimulatorView({
     loadHistory();
   }, [loadHistory]);
 
+  // Keep selectedDocIds clean if documents are added/removed or active doc changes initially
   useEffect(() => {
-    if (activeDocId && selectedDocIds.length === 0) {
-      setSelectedDocIds([activeDocId]);
-    }
-  }, [activeDocId, selectedDocIds.length]);
+    setSelectedDocIds((prev) => {
+      const validIds = prev.filter((id) => documents.some((d) => d.id === id));
+      if (validIds.length > 0) return validIds;
+      if (activeDocId && documents.some((d) => d.id === activeDocId)) return [activeDocId];
+      return documents[0] ? [documents[0].id] : [];
+    });
+  }, [documents, activeDocId]);
+
+  const primarySelectedDoc =
+    documents.find((d) => d.id === selectedDocIds[0]) ?? documents[0] ?? null;
+
+  useEffect(() => {
+    if (!primarySelectedDoc) return;
+    setSlideEnd((prev) => {
+      if (prev < 1 || prev > primarySelectedDoc.pageCount) {
+        return Math.min(5, primarySelectedDoc.pageCount);
+      }
+      return prev;
+    });
+    setSlideStart((prev) => Math.max(1, Math.min(prev, primarySelectedDoc.pageCount)));
+  }, [primarySelectedDoc]);
 
   const startExam = useCallback(
     async (opts: {
       documentIds: string[];
       mode: "timed" | "adaptive";
+      scopeMode: ExamScopeMode;
+      slideStart?: number | null;
+      slideEnd?: number | null;
       questionCount: 5 | 10 | 20;
       durationMinutes: number;
       focusTopicId?: string | null;
@@ -158,6 +195,7 @@ export function ExamSimulatorView({
     startExam({
       documentIds: [pendingDrillRequest.documentId],
       mode: "adaptive",
+      scopeMode: "topic_focus",
       questionCount: 5,
       durationMinutes: 10,
       focusTopicId: pendingDrillRequest.topicId,
@@ -201,9 +239,15 @@ export function ExamSimulatorView({
     [activeExam, submitting, answers, flaggedIds, remainingSeconds, loadHistory, onExamCompleted, notify]
   );
 
-  // Countdown timer with auto-submit on timeout
   useEffect(() => {
-    if (!activeExam || activeExam.status !== "in_progress") return;
+    submitFnRef.current = handleSubmitExam;
+  }, [handleSubmitExam]);
+
+  // Stable countdown interval (only recreates when exam id/status changes)
+  const activeExamId = activeExam?.id ?? null;
+  const activeExamStatus = activeExam?.status ?? null;
+  useEffect(() => {
+    if (!activeExamId || activeExamStatus !== "in_progress") return;
 
     const timer = setInterval(() => {
       setRemainingSeconds((prev) => {
@@ -211,7 +255,7 @@ export function ExamSimulatorView({
           clearInterval(timer);
           if (!autoSubmittedRef.current) {
             autoSubmittedRef.current = true;
-            void handleSubmitExam(true);
+            void submitFnRef.current(true);
           }
           return 0;
         }
@@ -220,7 +264,42 @@ export function ExamSimulatorView({
     }, 1000);
 
     return () => clearInterval(timer);
-  }, [activeExam, handleSubmitExam]);
+  }, [activeExamId, activeExamStatus]);
+
+  // Load Study Tricks for docs covered in completed exam review
+  useEffect(() => {
+    if (!activeExam || activeExam.status !== "completed") return;
+    const uniqueDocIds = Array.from(
+      new Set((activeExam.questions ?? []).map((q) => q.documentId))
+    ).filter((id) => !reviewTricksByDoc[id]);
+    if (uniqueDocIds.length === 0) return;
+
+    let cancelled = false;
+    Promise.all(
+      uniqueDocIds.map(async (id) => {
+        try {
+          const r = await studyFetch(`/api/documents/${id}/tricks`);
+          const data = await r.json();
+          return { id, tricks: data.studyTricks as StudyTricksDTO | null };
+        } catch {
+          return { id, tricks: null };
+        }
+      })
+    ).then((results) => {
+      if (cancelled) return;
+      setReviewTricksByDoc((prev) => {
+        const next = { ...prev };
+        for (const item of results) {
+          if (item.tricks) next[item.id] = item.tricks;
+        }
+        return next;
+      });
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [activeExam, reviewTricksByDoc]);
 
   const openPastExam = async (id: string) => {
     try {
@@ -239,6 +318,7 @@ export function ExamSimulatorView({
       setAnswers(ansMap);
       setFlaggedIds(flags);
       setRemainingSeconds(exam.remainingSeconds ?? exam.durationSeconds);
+      autoSubmittedRef.current = false;
     } catch (err) {
       notify(err instanceof Error ? err.message : "Failed to load exam.", "error");
     }
@@ -312,6 +392,19 @@ export function ExamSimulatorView({
     .filter((d) => selectedDocIds.includes(d.id))
     .flatMap((d) => d.topics);
 
+  const unitLabel = primarySelectedDoc?.sourceType === "pptx" ? "Slide" : "p.";
+
+  const findMatchingTrick = (q: ExamQuestionDTO) => {
+    const tricks = reviewTricksByDoc[q.documentId];
+    if (!tricks) return null;
+    const acronym =
+      tricks.acronyms.find((a) => a.sourcePages.includes(q.pageNumber)) ??
+      tricks.acronyms[0] ??
+      null;
+    const hook = tricks.memoryHooks.find((h) => h.pageNumber === q.pageNumber) ?? null;
+    return { acronym, hook };
+  };
+
   // ---------------- View 1: Active Exam Runner ----------------
   if (activeExam && activeExam.status === "in_progress") {
     const questions = activeExam.questions ?? [];
@@ -322,10 +415,9 @@ export function ExamSimulatorView({
 
     return (
       <div className="space-y-4">
-        {/* Exam Top Bar */}
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-5 py-3.5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
           <div>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <h2 className="text-sm font-bold text-slate-900 dark:text-white">
                 {activeExam.title}
               </h2>
@@ -365,9 +457,7 @@ export function ExamSimulatorView({
           </div>
         </div>
 
-        {/* Question + Palette Layout */}
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-          {/* Active Question Card */}
           <div className="lg:col-span-9 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
             {currentQ && (
               <div className="space-y-5">
@@ -402,7 +492,10 @@ export function ExamSimulatorView({
                 </div>
 
                 <h3 className="text-base font-semibold leading-relaxed text-slate-900 dark:text-white">
-                  {currentQ.prompt}
+                  <CitationText
+                    text={currentQ.prompt}
+                    onCitationClick={(p) => onOpenCitation(p, currentQ.documentId)}
+                  />
                 </h3>
 
                 {currentQ.type === "mcq" && currentQ.options ? (
@@ -447,16 +540,15 @@ export function ExamSimulatorView({
                           [currentQ.id]: e.target.value,
                         }))
                       }
-                      placeholder="Write a clear, concise answer referencing key concepts from your lecture…"
+                      placeholder="Write a clear, concise answer referencing key concepts from your slides…"
                       className="w-full rounded-xl border border-slate-200 bg-white p-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                     />
                     <p className="mt-1.5 text-[11px] text-slate-400">
-                      Short answers are graded against an AI rubric with page citations.
+                      Short answers are graded against a rubric with exact slide citations.
                     </p>
                   </div>
                 )}
 
-                {/* Adaptive Instant Check Feedback */}
                 {activeExam.mode === "adaptive" && (
                   <div className="space-y-3 pt-1">
                     {!checkedInfo ? (
@@ -500,7 +592,6 @@ export function ExamSimulatorView({
                   </div>
                 )}
 
-                {/* Prev / Next Navigation */}
                 <div className="flex items-center justify-between border-t border-slate-100 pt-4 dark:border-slate-800">
                   <button
                     type="button"
@@ -535,7 +626,7 @@ export function ExamSimulatorView({
             )}
           </div>
 
-          {/* Question Navigator Palette */}
+          {/* Question Palette */}
           <div className="lg:col-span-3">
             <div className="sticky top-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
               <h4 className="mb-3 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
@@ -600,7 +691,6 @@ export function ExamSimulatorView({
 
     return (
       <div className="space-y-5">
-        {/* Score Summary Banner */}
         <div className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:flex-row sm:items-center dark:border-slate-800 dark:bg-slate-900">
           <div className="flex items-center gap-4">
             <div
@@ -622,8 +712,11 @@ export function ExamSimulatorView({
                 {activeExam.title}
               </h2>
               <p className="mt-0.5 text-sm text-slate-600 dark:text-slate-300">
-                Score: <strong className="text-slate-900 dark:text-white">{activeExam.scorePercent}%</strong> (
-                {activeExam.correctCount} / {activeExam.questionCount} correct)
+                Score:{" "}
+                <strong className="text-slate-900 dark:text-white">
+                  {activeExam.scorePercent}%
+                </strong>{" "}
+                ({activeExam.correctCount} / {activeExam.questionCount} correct)
               </p>
             </div>
           </div>
@@ -637,74 +730,123 @@ export function ExamSimulatorView({
           </button>
         </div>
 
-        {/* Question-by-Question Review */}
         <div className="space-y-3">
-          {questions.map((q, idx) => (
-            <div
-              key={q.id}
-              className={`rounded-2xl border bg-white p-5 shadow-sm dark:bg-slate-900 ${
-                q.isCorrect
-                  ? "border-emerald-200 dark:border-emerald-900/60"
-                  : "border-rose-200 dark:border-rose-900/60"
-              }`}
-            >
-              <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-                <div className="flex flex-wrap items-center gap-2">
-                  {q.isCorrect ? (
-                    <CheckCircle2 className="h-4 w-4 text-emerald-600" />
-                  ) : (
-                    <XCircle className="h-4 w-4 text-rose-600" />
-                  )}
-                  <span className="text-xs font-bold text-slate-900 dark:text-white">
-                    Question {idx + 1}
-                  </span>
-                  <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-                    {q.topicName}
-                  </span>
-                  <span className="rounded border px-1.5 py-0.5 text-[10px] uppercase text-slate-500">
-                    {q.difficulty}
-                  </span>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => onOpenCitation(q.pageNumber, q.documentId)}
-                  className="inline-flex items-center gap-1 rounded-md border border-indigo-200 bg-indigo-50 px-2 py-0.5 text-[11px] font-semibold text-indigo-700 hover:bg-indigo-100 dark:border-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300"
-                >
-                  <BookOpen className="h-3 w-3" /> p. {q.pageNumber}
-                </button>
-              </div>
+          {questions.map((q, idx) => {
+            const matched = !q.isCorrect ? findMatchingTrick(q) : null;
+            const docObj = documents.find((d) => d.id === q.documentId);
+            const qUnit = docObj?.sourceType === "pptx" ? "Slide" : "p.";
 
-              <p className="text-sm font-semibold text-slate-900 dark:text-white">
-                {q.prompt}
-              </p>
-
-              <div className="mt-3 grid grid-cols-1 gap-2 text-xs sm:grid-cols-2">
-                <div className="rounded-lg bg-slate-50 p-2.5 dark:bg-slate-800/70">
-                  <span className="font-semibold text-slate-500">Your Answer: </span>
-                  <span className="text-slate-800 dark:text-slate-200">
-                    {q.userAnswer || "(Unanswered)"}
-                  </span>
+            return (
+              <div
+                key={q.id}
+                className={`rounded-2xl border bg-white p-5 shadow-sm dark:bg-slate-900 ${
+                  q.isCorrect
+                    ? "border-emerald-200 dark:border-emerald-900/60"
+                    : "border-rose-200 dark:border-rose-900/60"
+                }`}
+              >
+                <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    {q.isCorrect ? (
+                      <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                    ) : (
+                      <XCircle className="h-4 w-4 text-rose-600" />
+                    )}
+                    <span className="text-xs font-bold text-slate-900 dark:text-white">
+                      Question {idx + 1}
+                    </span>
+                    <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                      {q.topicName}
+                    </span>
+                    <span className="rounded border px-1.5 py-0.5 text-[10px] uppercase text-slate-500">
+                      {q.difficulty}
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => onOpenCitation(q.pageNumber, q.documentId)}
+                    className="inline-flex items-center gap-1 rounded-md border border-indigo-200 bg-indigo-50 px-2 py-0.5 text-[11px] font-semibold text-indigo-700 hover:bg-indigo-100 dark:border-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300"
+                  >
+                    <BookOpen className="h-3 w-3" /> {qUnit} {q.pageNumber}
+                  </button>
                 </div>
-                <div className="rounded-lg bg-emerald-50/70 p-2.5 dark:bg-emerald-950/30">
-                  <span className="font-semibold text-emerald-700 dark:text-emerald-400">
-                    Correct Reference:{" "}
-                  </span>
-                  <span className="text-emerald-950 dark:text-emerald-200">
-                    {q.correctAnswer}
-                  </span>
-                </div>
-              </div>
 
-              {(q.aiFeedback || q.explanation) && (
-                <div className="mt-2.5 rounded-lg border border-indigo-100 bg-indigo-50/40 p-3 text-xs leading-relaxed text-slate-700 dark:border-indigo-900/50 dark:bg-indigo-950/20 dark:text-slate-300">
+                <p className="text-sm font-semibold text-slate-900 dark:text-white">
                   <CitationText
-                    text={q.aiFeedback || q.explanation || ""}
+                    text={q.prompt}
                     onCitationClick={(p) => onOpenCitation(p, q.documentId)}
                   />
+                </p>
+
+                <div className="mt-3 grid grid-cols-1 gap-2 text-xs sm:grid-cols-2">
+                  <div className="rounded-lg bg-slate-50 p-2.5 dark:bg-slate-800/70">
+                    <span className="font-semibold text-slate-500">Your Answer: </span>
+                    <span className="text-slate-800 dark:text-slate-200">
+                      {q.userAnswer || "(Unanswered)"}
+                    </span>
+                  </div>
+                  <div className="rounded-lg bg-emerald-50/70 p-2.5 dark:bg-emerald-950/30">
+                    <span className="font-semibold text-emerald-700 dark:text-emerald-400">
+                      Correct Reference:{" "}
+                    </span>
+                    <span className="text-emerald-950 dark:text-emerald-200">
+                      {q.correctAnswer}
+                    </span>
+                  </div>
                 </div>
-              )}
-            </div>
-          ))}
+
+                {(q.aiFeedback || q.explanation) && (
+                  <div className="mt-2.5 rounded-lg border border-indigo-100 bg-indigo-50/40 p-3 text-xs leading-relaxed text-slate-700 dark:border-indigo-900/50 dark:bg-indigo-950/20 dark:text-slate-300">
+                    <CitationText
+                      text={q.aiFeedback || q.explanation || ""}
+                      onCitationClick={(p) => onOpenCitation(p, q.documentId)}
+                    />
+                  </div>
+                )}
+
+                {/* Wrong-answer guidance: link back to exact slide + Study Trick/Mnemonic */}
+                {!q.isCorrect && (
+                  <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-amber-200 bg-amber-50/60 px-3 py-2 text-xs text-amber-950 dark:border-amber-900/60 dark:bg-amber-950/25 dark:text-amber-200">
+                    <div className="flex items-start gap-2 min-w-0">
+                      <Lightbulb className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-600 dark:text-amber-400" />
+                      <div className="min-w-0">
+                        <span className="font-bold">Study Trick to Review: </span>
+                        {matched?.hook ? (
+                          <span>{matched.hook.memoryAid}</span>
+                        ) : matched?.acronym ? (
+                          <span>
+                            Mnemonic <strong>{matched.acronym.acronym}</strong> (“{matched.acronym.mnemonicPhrase}”)
+                          </span>
+                        ) : (
+                          <span>
+                            Re-read {qUnit} {q.pageNumber} and test yourself with the cue question.
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => onOpenCitation(q.pageNumber, q.documentId)}
+                        className="rounded-md border border-indigo-300 bg-white px-2 py-1 text-[10px] font-bold text-indigo-700 hover:bg-indigo-50 dark:border-indigo-700 dark:bg-slate-900 dark:text-indigo-300"
+                      >
+                        Review {qUnit} {q.pageNumber}
+                      </button>
+                      {onOpenStudyTricks && (
+                        <button
+                          type="button"
+                          onClick={() => onOpenStudyTricks(q.documentId)}
+                          className="rounded-md bg-amber-500 px-2 py-1 text-[10px] font-bold text-white hover:bg-amber-600"
+                        >
+                          Open Tricks
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                )}
+              </div>
+            );
+          })}
         </div>
       </div>
     );
@@ -713,14 +855,13 @@ export function ExamSimulatorView({
   // ---------------- View 3: Exam Setup & Past History ----------------
   return (
     <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
-      {/* Setup Form */}
       <div className="xl:col-span-7 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
         <div className="mb-5">
           <h2 className="text-base font-bold text-slate-900 dark:text-white">
-            Configure Mock Exam or Adaptive Practice
+            Configure Slide-Based Test or Adaptive Quiz
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400">
-            Adaptive mode weights questions toward your lowest-mastery topics and steps difficulty up/down with your streak.
+            Every question, option, distractor, and explanation is grounded directly in your uploaded deck with clickable [{unitLabel} X] citations.
           </p>
         </div>
 
@@ -754,12 +895,98 @@ export function ExamSimulatorView({
                       </span>
                     </div>
                     <span className="shrink-0 text-[11px] text-slate-500">
-                      {doc.pageCount} pg
+                      {doc.pageCount} {doc.sourceType === "pptx" ? "sl" : "pg"}
                     </span>
                   </label>
                 );
               })}
             </div>
+          </div>
+
+          {/* Question Scope Selector */}
+          <div>
+            <label className="mb-2 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+              Slide Coverage Scope
+            </label>
+            <div className="grid grid-cols-3 gap-2">
+              {(
+                [
+                  { id: "all_slides", label: "All Slides", sub: "Even coverage" },
+                  { id: "slide_range", label: "Slide Range", sub: "From X to Y" },
+                  { id: "topic_focus", label: "Topic Focus", sub: "Weak-topic weight" },
+                ] as const
+              ).map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => setScopeMode(opt.id)}
+                  className={`rounded-xl border px-3 py-2 text-left transition ${
+                    scopeMode === opt.id
+                      ? "border-indigo-600 bg-indigo-50/80 text-indigo-900 dark:border-indigo-500 dark:bg-indigo-950/60 dark:text-indigo-200"
+                      : "border-slate-200 text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300"
+                  }`}
+                >
+                  <div className="text-xs font-bold">{opt.label}</div>
+                  <div className="text-[10px] opacity-70">{opt.sub}</div>
+                </button>
+              ))}
+            </div>
+
+            {scopeMode === "slide_range" && primarySelectedDoc && (
+              <div className="mt-3 grid grid-cols-2 gap-3 rounded-xl border border-indigo-200/70 bg-indigo-50/40 p-3 dark:border-indigo-900/50 dark:bg-indigo-950/20">
+                <div>
+                  <label className="mb-1 block text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+                    From {unitLabel}
+                  </label>
+                  <input
+                    type="number"
+                    min={1}
+                    max={primarySelectedDoc.pageCount}
+                    value={slideStart}
+                    onChange={(e) =>
+                      setSlideStart(
+                        Math.max(1, Math.min(primarySelectedDoc.pageCount, Number(e.target.value) || 1))
+                      )
+                    }
+                    className="w-full rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs dark:border-slate-700 dark:bg-slate-950"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+                    To {unitLabel} (max {primarySelectedDoc.pageCount})
+                  </label>
+                  <input
+                    type="number"
+                    min={slideStart}
+                    max={primarySelectedDoc.pageCount}
+                    value={slideEnd}
+                    onChange={(e) =>
+                      setSlideEnd(
+                        Math.max(slideStart, Math.min(primarySelectedDoc.pageCount, Number(e.target.value) || slideStart))
+                      )
+                    }
+                    className="w-full rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs dark:border-slate-700 dark:bg-slate-950"
+                  />
+                </div>
+              </div>
+            )}
+
+            {scopeMode === "topic_focus" && availableTopics.length > 0 && (
+              <div className="mt-3">
+                <select
+                  value={focusTopicId}
+                  onChange={(e) => setFocusTopicId(e.target.value)}
+                  className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs text-slate-800 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                >
+                  <option value="">All topics (inverse-mastery adaptive weighting)</option>
+                  {availableTopics.map((t) => (
+                    <option key={t.id} value={t.id}>
+                      {t.name} ({Math.round(t.masteryScore)}% mastery)
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
           </div>
 
           {/* Mode Toggle */}
@@ -782,7 +1009,7 @@ export function ExamSimulatorView({
                   Timed Mock Exam
                 </div>
                 <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
-                  Balanced topic spread, strict countdown, graded on submit.
+                  Strict countdown, graded on submit with slide-by-slide review.
                 </p>
               </button>
               <button
@@ -799,7 +1026,7 @@ export function ExamSimulatorView({
                   Adaptive Practice
                 </div>
                 <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
-                  Weak-topic weighting, live difficulty scaling, instant rubric checks.
+                  Instant checks, live difficulty scaling, and rubric feedback.
                 </p>
               </button>
             </div>
@@ -831,7 +1058,7 @@ export function ExamSimulatorView({
 
             <div>
               <label className="mb-2 block text-xs font-semibold text-slate-700 dark:text-slate-300">
-                Timer Duration (minutes)
+                Timer Duration
               </label>
               <select
                 value={durationMinutes}
@@ -847,27 +1074,6 @@ export function ExamSimulatorView({
             </div>
           </div>
 
-          {/* Optional Focus Topic */}
-          {availableTopics.length > 0 && (
-            <div>
-              <label className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
-                Optional Focus Topic
-              </label>
-              <select
-                value={focusTopicId}
-                onChange={(e) => setFocusTopicId(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs text-slate-800 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
-              >
-                <option value="">All topics (auto-balanced)</option>
-                {availableTopics.map((t) => (
-                  <option key={t.id} value={t.id}>
-                    {t.name} ({Math.round(t.masteryScore)}% mastery)
-                  </option>
-                ))}
-              </select>
-            </div>
-          )}
-
           <button
             type="button"
             disabled={creating || selectedDocIds.length === 0}
@@ -875,21 +1081,20 @@ export function ExamSimulatorView({
               startExam({
                 documentIds: selectedDocIds,
                 mode,
+                scopeMode,
+                slideStart: scopeMode === "slide_range" ? slideStart : null,
+                slideEnd: scopeMode === "slide_range" ? slideEnd : null,
                 questionCount,
                 durationMinutes,
-                focusTopicId: focusTopicId || null,
-                strictFocus: Boolean(focusTopicId),
+                focusTopicId: scopeMode === "topic_focus" ? focusTopicId || null : null,
+                strictFocus: scopeMode === "topic_focus" && Boolean(focusTopicId),
               })
             }
             className="flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-indigo-700 disabled:opacity-60"
           >
-            {creating ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
-            ) : (
-              <Play className="h-4 w-4" />
-            )}
+            {creating ? <Loader2 className="h-4 w-4 animate-spin" /> : <Play className="h-4 w-4" />}
             {creating
-              ? "Generating Exam Questions…"
+              ? "Generating Slide-Grounded Questions…"
               : `Launch ${mode === "adaptive" ? "Adaptive Practice" : "Timed Mock Exam"}`}
           </button>
         </div>
@@ -932,9 +1137,7 @@ export function ExamSimulatorView({
                     <span>{ex.questionCount} Qs</span>
                     <span>•</span>
                     <span>
-                      {ex.status === "completed"
-                        ? `${ex.scorePercent}%`
-                        : "In progress"}
+                      {ex.status === "completed" ? `${ex.scorePercent}%` : "In progress"}
                     </span>
                   </div>
                 </button>

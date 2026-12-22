@@ -5,6 +5,7 @@ import { studyFetch } from "@/lib/studyApi";
 import {
   LayoutDashboard,
   FileSpreadsheet,
+  Lightbulb,
   Layers,
   GraduationCap,
   MessageSquareText,
@@ -15,6 +16,7 @@ import { Sidebar } from "./Sidebar";
 import { UploadModal } from "./UploadModal";
 import { DashboardView } from "./DashboardView";
 import { CornellNotesView } from "./CornellNotesView";
+import { StudyTricksView } from "./StudyTricksView";
 import { FlashcardsView } from "./FlashcardsView";
 import { ExamSimulatorView } from "./ExamSimulatorView";
 import { TutorView } from "./TutorView";
@@ -34,10 +36,13 @@ const TABS: Array<{
 }> = [
   { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
   { id: "cornell", label: "Cornell Notes", icon: FileSpreadsheet },
+  { id: "tricks", label: "Study Tricks", icon: Lightbulb },
   { id: "flashcards", label: "Flashcards", icon: Layers },
-  { id: "exam", label: "Exam Simulator", icon: GraduationCap },
+  { id: "exam", label: "Exam Sim", icon: GraduationCap },
   { id: "tutor", label: "AI Tutor", icon: MessageSquareText },
 ];
+
+const ACTIVE_DOC_KEY = "studypilot-active-doc-id";
 
 export function StudyWorkspace() {
   const { notify } = useToast();
@@ -85,15 +90,28 @@ export function StudyWorkspace() {
     });
   };
 
+  const selectDoc = useCallback((id: string) => {
+    setActiveDocId(id);
+    if (typeof window !== "undefined") {
+      window.localStorage.setItem(ACTIVE_DOC_KEY, id);
+    }
+  }, []);
+
   const fetchDocuments = useCallback(async () => {
     try {
       const res = await studyFetch("/api/documents");
       const data = await res.json();
       const list: DocumentSummary[] = data.documents ?? [];
       setDocuments(list);
-      setActiveDocId((curr) =>
-        curr && list.some((d) => d.id === curr) ? curr : list[0]?.id ?? null
-      );
+      setActiveDocId((curr) => {
+        if (curr && list.some((d) => d.id === curr)) return curr;
+        const saved =
+          typeof window !== "undefined"
+            ? window.localStorage.getItem(ACTIVE_DOC_KEY)
+            : null;
+        if (saved && list.some((d) => d.id === saved)) return saved;
+        return list[0]?.id ?? null;
+      });
     } catch {
       notify("Failed to load document library.", "error");
     } finally {
@@ -101,17 +119,24 @@ export function StudyWorkspace() {
     }
   }, [notify]);
 
+  const analyticsReqIdRef = React.useRef(0);
+
   const fetchAnalytics = useCallback(async (docId: string | null) => {
+    const reqId = ++analyticsReqIdRef.current;
     setLoadingAnalytics(true);
     try {
       const url = docId ? `/api/analytics?documentId=${docId}` : "/api/analytics";
       const res = await studyFetch(url);
       const data = await res.json();
-      if (res.ok) setAnalytics(data);
+      if (res.ok && reqId === analyticsReqIdRef.current) {
+        setAnalytics(data);
+      }
     } catch {
       // handled silently with empty state
     } finally {
-      setLoadingAnalytics(false);
+      if (reqId === analyticsReqIdRef.current) {
+        setLoadingAnalytics(false);
+      }
     }
   }, []);
 
@@ -120,8 +145,9 @@ export function StudyWorkspace() {
   }, [fetchDocuments]);
 
   useEffect(() => {
+    if (loadingDocs) return;
     fetchAnalytics(activeDocId);
-  }, [activeDocId, fetchAnalytics]);
+  }, [loadingDocs, activeDocId, fetchAnalytics]);
 
   const activeDoc = documents.find((d) => d.id === activeDocId) ?? null;
 
@@ -149,7 +175,12 @@ export function StudyWorkspace() {
       setDocuments((prev) => {
         const next = prev.filter((d) => d.id !== id);
         if (activeDocId === id) {
-          setActiveDocId(next[0]?.id ?? null);
+          const fallback = next[0]?.id ?? null;
+          setActiveDocId(fallback);
+          if (typeof window !== "undefined") {
+            if (fallback) window.localStorage.setItem(ACTIVE_DOC_KEY, fallback);
+            else window.localStorage.removeItem(ACTIVE_DOC_KEY);
+          }
         }
         return next;
       });
@@ -161,8 +192,8 @@ export function StudyWorkspace() {
 
   const handleUploaded = async (doc: DocumentSummary) => {
     await fetchDocuments();
-    setActiveDocId(doc.id);
-    setActiveTab("dashboard");
+    selectDoc(doc.id);
+    setActiveTab("cornell");
   };
 
   const openCitation = (pageNumber: number, docId?: string) => {
@@ -183,12 +214,17 @@ export function StudyWorkspace() {
     setActiveTab("exam");
   };
 
+  const handleOpenStudyTricks = (docId: string) => {
+    selectDoc(docId);
+    setActiveTab("tricks");
+  };
+
   const refreshAll = () => {
     fetchDocuments();
     fetchAnalytics(activeDocId);
   };
 
-  const drawerDocTitle = documents.find((d) => d.id === drawerDocId)?.title;
+  const drawerDoc = documents.find((d) => d.id === drawerDocId);
 
   return (
     <div className="flex h-screen overflow-hidden bg-slate-50 dark:bg-slate-950">
@@ -198,7 +234,7 @@ export function StudyWorkspace() {
         darkMode={darkMode}
         providerLabel={analytics?.provider.activeProvider.toUpperCase() ?? "DEMO"}
         demoMode={analytics?.provider.demoMode ?? true}
-        onSelectDoc={(id) => setActiveDocId(id)}
+        onSelectDoc={selectDoc}
         onOpenUpload={() => setUploadOpen(true)}
         onRenameDoc={handleRenameDoc}
         onDeleteDoc={handleDeleteDoc}
@@ -207,9 +243,7 @@ export function StudyWorkspace() {
         onCloseMobile={() => setMobileSidebarOpen(false)}
       />
 
-      {/* Main Content Area */}
       <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
-        {/* Top Bar with Active Document & Workspace Tabs */}
         <header className="no-print shrink-0 border-b border-slate-200 bg-white/90 px-4 py-3 backdrop-blur-md sm:px-6 dark:border-slate-800 dark:bg-slate-900/90">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
@@ -236,7 +270,6 @@ export function StudyWorkspace() {
               </div>
             </div>
 
-            {/* Navigation Tabs */}
             <nav className="flex items-center gap-1 overflow-x-auto rounded-xl bg-slate-100 p-1 dark:bg-slate-800">
               {TABS.map((tab) => {
                 const Icon = tab.icon;
@@ -245,7 +278,7 @@ export function StudyWorkspace() {
                   <button
                     key={tab.id}
                     onClick={() => setActiveTab(tab.id)}
-                    className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                    className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition ${
                       active
                         ? "bg-white text-indigo-700 shadow-sm dark:bg-slate-900 dark:text-indigo-300"
                         : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
@@ -260,7 +293,6 @@ export function StudyWorkspace() {
           </div>
         </header>
 
-        {/* Scrollable Workspace View */}
         <main className="flex-1 overflow-y-auto p-4 sm:p-6">
           <div className="mx-auto max-w-6xl">
             {!loadingDocs && documents.length === 0 ? (
@@ -270,7 +302,7 @@ export function StudyWorkspace() {
                   Upload your first lecture
                 </h3>
                 <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-                  Drop a PDF, PowerPoint deck, or paste raw notes to generate Cornell Notes, SM-2 flashcards, adaptive exams, and a page-cited AI Tutor.
+                  Drop a PDF, PowerPoint deck, or paste raw notes to generate complete Cornell Notes, Study Tricks, SM-2 flashcards, slide-based exams, and a grounded AI Tutor.
                 </p>
                 <button
                   onClick={() => setUploadOpen(true)}
@@ -297,7 +329,17 @@ export function StudyWorkspace() {
                   <CornellNotesView
                     documentId={activeDoc.id}
                     documentTitle={activeDoc.title}
+                    sourceType={activeDoc.sourceType}
                     maxPage={activeDoc.pageCount}
+                    onOpenCitation={(p) => openCitation(p)}
+                  />
+                )}
+
+                {activeTab === "tricks" && activeDoc && (
+                  <StudyTricksView
+                    documentId={activeDoc.id}
+                    documentTitle={activeDoc.title}
+                    sourceType={activeDoc.sourceType}
                     onOpenCitation={(p) => openCitation(p)}
                   />
                 )}
@@ -319,6 +361,7 @@ export function StudyWorkspace() {
                     pendingDrillRequest={drillRequest}
                     onDrillConsumed={() => setDrillRequest(null)}
                     onOpenCitation={(p, docId) => openCitation(p, docId)}
+                    onOpenStudyTricks={handleOpenStudyTricks}
                     onExamCompleted={refreshAll}
                   />
                 )}
@@ -327,6 +370,7 @@ export function StudyWorkspace() {
                   <TutorView
                     documentId={activeDoc.id}
                     documentTitle={activeDoc.title}
+                    sourceType={activeDoc.sourceType}
                     maxPage={activeDoc.pageCount}
                     onOpenCitation={(p) => openCitation(p)}
                   />
@@ -337,18 +381,17 @@ export function StudyWorkspace() {
         </main>
       </div>
 
-      {/* Upload Modal */}
       <UploadModal
         open={uploadOpen}
         onClose={() => setUploadOpen(false)}
         onUploaded={handleUploaded}
       />
 
-      {/* Source Excerpt Slide-Over Drawer */}
       <SourceExcerptDrawer
         open={drawerOpen}
         documentId={drawerDocId}
-        documentTitle={drawerDocTitle}
+        documentTitle={drawerDoc?.title}
+        sourceType={drawerDoc?.sourceType}
         initialPageNumber={drawerPage}
         onClose={() => setDrawerOpen(false)}
       />

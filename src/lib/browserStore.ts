@@ -1,4 +1,3 @@
-import JSZip from "jszip";
 import { calculateSM2, computeRetentionScore, isCardDue, type ReviewRating } from "./sm2";
 import {
   allocateQuestionsByTopic,
@@ -14,9 +13,20 @@ import {
   type IndexedPage,
 } from "./chunker";
 import { formatCitation } from "./citations";
-import type { CornellCue, CornellNoteSection } from "@/types/study";
+import { parsePptxData } from "./pptxParser";
+import {
+  buildCompleteSlideNotes,
+  buildDeckGroundedDistractors,
+  buildStudyTricks,
+  deriveSlideHeading,
+  extractAllSlideLines,
+  selectSlidesForExam,
+  type GeneratedStudyTricks,
+  type SourceKind,
+} from "./slideStudyEngine";
+import type { CornellCue, CornellNoteSection, ExamScopeMode } from "@/types/study";
 
-const OVERLAY_KEY = "studypilot-static-overlay-v2";
+const OVERLAY_KEY = "studypilot-static-overlay-v3";
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
 interface StoredDocument {
@@ -24,7 +34,7 @@ interface StoredDocument {
   subject?: string;
   title: string;
   fileName: string | null;
-  sourceType: "pdf" | "pptx" | "text";
+  sourceType: SourceKind;
   pageCount: number;
   wordCount: number;
   createdAt: string;
@@ -54,6 +64,12 @@ interface StoredCornell {
   cues: CornellCue[];
   notes: CornellNoteSection[];
   summary: string;
+  updatedAt: string;
+}
+
+interface StoredStudyTricks extends GeneratedStudyTricks {
+  id: string;
+  documentId: string;
   updatedAt: string;
 }
 
@@ -98,6 +114,9 @@ interface StoredExamAttempt {
   id: string;
   title: string;
   mode: "timed" | "adaptive";
+  scopeMode: ExamScopeMode;
+  slideStart: number | null;
+  slideEnd: number | null;
   documentIds: string[];
   focusTopicId: string | null;
   questionCount: number;
@@ -127,10 +146,6 @@ interface LibraryJSON {
   flashcards: StoredFlashcard[];
 }
 
-/**
- * Compact overlay stored in localStorage containing ONLY user changes
- * (keeps localStorage tiny even with 60+ preloaded Sem 5 documents).
- */
 interface UserOverlay {
   deletedDocIds: string[];
   renamedDocs: Record<string, string>;
@@ -139,6 +154,7 @@ interface UserOverlay {
   addedTopics: StoredTopic[];
   topicMastery: Record<string, number>;
   cornellOverrides: Record<string, StoredCornell>;
+  tricksOverrides: Record<string, StoredStudyTricks>;
   addedFlashcards: StoredFlashcard[];
   updatedFlashcards: Record<string, StoredFlashcard>;
   deletedFlashcardIds: string[];
@@ -157,6 +173,7 @@ function emptyOverlay(): UserOverlay {
     addedTopics: [],
     topicMastery: {},
     cornellOverrides: {},
+    tricksOverrides: {},
     addedFlashcards: [],
     updatedFlashcards: {},
     deletedFlashcardIds: [],
@@ -183,7 +200,7 @@ async function ensureLibraryLoaded(): Promise<LibraryJSON> {
     libraryPromise = window
       .fetch(`${BASE_PATH}/data/library.json`)
       .then((res) => {
-        if (!res.ok) throw new Error("Failed to load Sem 5 study library.");
+        if (!res.ok) throw new Error("Failed to load study library.");
         return res.json() as Promise<LibraryJSON>;
       })
       .then((data) => {
@@ -247,7 +264,7 @@ function saveOverlay(ov: UserOverlay): void {
     try {
       window.localStorage.setItem(OVERLAY_KEY, JSON.stringify(ov));
     } catch {
-      // ignore quota errors
+      // ignore quota errors gracefully
     }
   }
 }
@@ -270,14 +287,13 @@ function getAllDocuments(lib: LibraryJSON, ov: UserOverlay): StoredDocument[] {
 
 function getAllTopics(lib: LibraryJSON, ov: UserOverlay, docId?: string): StoredTopic[] {
   const deletedDocs = new Set(ov.deletedDocIds);
-  const all = [...lib.topics, ...ov.addedTopics]
+  return [...lib.topics, ...ov.addedTopics]
     .filter((t) => !deletedDocs.has(t.documentId))
     .filter((t) => !docId || t.documentId === docId)
     .map((t) => ({
       ...t,
       masteryScore: ov.topicMastery[t.id] ?? t.masteryScore,
     }));
-  return all;
 }
 
 function getAllFlashcards(lib: LibraryJSON, ov: UserOverlay, docId?: string): StoredFlashcard[] {
@@ -312,41 +328,52 @@ function jsonResponse(data: unknown, status = 200): Response {
   });
 }
 
-function extractSentences(text: string): string[] {
-  return text
-    .replace(/\r\n/g, "\n")
-    .split(/(?<=[.!?])\s+|\n+/)
-    .map((s) => s.replace(/^[-*•▪●–]\s*/, "").replace(/^#+\s*/, "").trim())
-    .filter((s) => s.length >= 24 && s.length <= 240);
-}
+/**
+ * Browser-side PDF.js parser handling compressed/FlateDecode PDFs with 100% page indexing.
+ */
+async function parsePdfInBrowser(file: File): Promise<IndexedPage[]> {
+  const pdfjs = await import("pdfjs-dist");
+  pdfjs.GlobalWorkerOptions.workerSrc = `${BASE_PATH}/pdf.worker.min.mjs`;
 
-function derivePageHeading(content: string, fallbackIndex: number): string {
-  const firstLine = content
-    .split("\n")
-    .map((l) => l.replace(/^#+\s*/, "").trim())
-    .find((l) => l.length >= 4 && !/^\d+$/.test(l));
-  if (firstLine && firstLine.length <= 68 && !firstLine.endsWith(".")) {
-    return firstLine.replace(/[:\-–]+$/, "").trim();
-  }
-  const topTerms = Array.from(new Set(tokenize(content))).slice(0, 3);
-  if (topTerms.length > 0) {
-    return topTerms.map((t) => t.charAt(0).toUpperCase() + t.slice(1)).join(" ");
-  }
-  return `Section ${fallbackIndex}`;
-}
+  const buffer = new Uint8Array(await file.arrayBuffer());
+  const loadingTask = pdfjs.getDocument({ data: buffer, useSystemFonts: true });
+  const pdfDoc = await loadingTask.promise;
+  const pages: IndexedPage[] = [];
 
-function decodeXmlEntities(text: string): string {
-  return text
-    .replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&apos;/g, "'");
+  for (let pageNum = 1; pageNum <= pdfDoc.numPages; pageNum++) {
+    const page = await pdfDoc.getPage(pageNum);
+    const textContent = await page.getTextContent();
+    let lastY: number | undefined;
+    let text = "";
+
+    for (const rawItem of textContent.items) {
+      if (!("str" in rawItem)) continue;
+      const str = rawItem.str ?? "";
+      const currentY = rawItem.transform?.[5];
+      if (lastY !== undefined && currentY !== undefined && Math.abs(currentY - lastY) > 2) {
+        text += "\n";
+      } else if (text && str && !text.endsWith(" ") && !text.endsWith("\n")) {
+        text += " ";
+      }
+      text += str;
+      lastY = currentY;
+    }
+
+    const cleaned = text.replace(/\n{3,}/g, "\n\n").trim();
+    const content = cleaned || `[Visual / Scanned Page ${pageNum} — no extractable text]`;
+    pages.push({
+      pageNumber: pageNum,
+      content,
+      wordCount: countWords(content),
+    });
+  }
+
+  return pages;
 }
 
 async function parseUploadedFileInBrowser(file: File): Promise<{
   pages: IndexedPage[];
-  sourceType: "pdf" | "pptx" | "text";
+  sourceType: SourceKind;
 }> {
   const ext = file.name.toLowerCase().split(".").pop() ?? "";
   if (ext === "txt" || ext === "md") {
@@ -355,82 +382,14 @@ async function parseUploadedFileInBrowser(file: File): Promise<{
   }
   if (ext === "pptx") {
     const buf = await file.arrayBuffer();
-    const zip = await JSZip.loadAsync(buf);
-    const slideEntries = Object.keys(zip.files)
-      .map((p) => {
-        const m = p.match(/^ppt\/slides\/slide(\d+)\.xml$/i);
-        return m ? { path: p, index: Number(m[1]) } : null;
-      })
-      .filter((x): x is { path: string; index: number } => x !== null)
-      .sort((a, b) => a.index - b.index);
-    const pages: IndexedPage[] = [];
-    for (const entry of slideEntries) {
-      const xml = await zip.files[entry.path].async("text");
-      const paras = xml.match(/<a:p\b[^>]*>[\s\S]*?<\/a:p>/gi) ?? [];
-      const lines = paras
-        .map((para) =>
-          (para.match(/<a:t\b[^>]*>([\s\S]*?)<\/a:t>/gi) ?? [])
-            .map((t) => decodeXmlEntities(t.replace(/<[^>]+>/g, "")))
-            .join("")
-            .trim()
-        )
-        .filter(Boolean);
-      const content = lines.join("\n").trim();
-      if (content) {
-        pages.push({ pageNumber: entry.index, content, wordCount: countWords(content) });
-      }
-    }
+    const pages = await parsePptxData(buf);
     return { pages, sourceType: "pptx" };
   }
   if (ext === "pdf") {
-    const bytes = new Uint8Array(await file.arrayBuffer());
-    const raw = new TextDecoder("latin1").decode(bytes);
-    const matches = raw.match(/\(([^()\\]{6,220})\)\s*Tj/g) ?? [];
-    const extracted = matches
-      .map((m) => m.replace(/^\(/, "").replace(/\)\s*Tj$/, "").trim())
-      .filter((s) => /[a-zA-Z]{3,}/.test(s))
-      .join(" ");
-    if (extracted.length >= 40) {
-      return { pages: splitRawTextIntoPages(extracted), sourceType: "pdf" };
-    }
-    throw new Error(
-      "On the static GitHub Pages demo, binary-compressed PDFs can't run server-side pdf-parse. Upload a .pptx / .md / .txt file, paste your notes, or run locally."
-    );
+    const pages = await parsePdfInBrowser(file);
+    return { pages, sourceType: "pdf" };
   }
   throw new Error(`Unsupported file type ".${ext}". Please upload .pdf, .pptx, .txt, or .md.`);
-}
-
-function buildCornell(title: string, docId: string, pages: IndexedPage[]): StoredCornell {
-  const cues: CornellCue[] = [];
-  const notes: CornellNoteSection[] = [];
-  const parts: string[] = [];
-  const stride = Math.max(1, pages.length / 10);
-  for (let i = 0; i < Math.min(10, pages.length); i++) {
-    const p = pages[Math.min(pages.length - 1, Math.floor(i * stride))];
-    const heading = derivePageHeading(p.content, p.pageNumber);
-    const sents = extractSentences(p.content).slice(0, 3);
-    if (!sents.length) sents.push(p.content.slice(0, 180));
-    cues.push({
-      question: `What are the core takeaways for "${heading}"?`,
-      tag: i === 0 ? "Overview" : "Key Concept",
-      pageNumber: p.pageNumber,
-    });
-    notes.push({
-      heading,
-      bullets: sents.map((s) =>
-        s.includes("[p.") ? s : `${s.replace(/\.+$/, "")} ${formatCitation(p.pageNumber)}.`
-      ),
-    });
-    parts.push(`${heading} ${formatCitation(p.pageNumber)}`);
-  }
-  return {
-    id: uid("cornell"),
-    documentId: docId,
-    cues,
-    notes,
-    summary: `Synthesizes "${title}" across ${pages.length} indexed pages, covering ${parts.join(", ")}.`,
-    updatedAt: new Date().toISOString(),
-  };
 }
 
 function recalcTopic(lib: LibraryJSON, ov: UserOverlay, topicId: string | null) {
@@ -456,10 +415,11 @@ function gradeShort(
   userAnswer: string,
   correctAnswer: string,
   rubric: string | null,
-  pageNumber: number
+  pageNumber: number,
+  sourceType?: SourceKind
 ) {
   const ans = userAnswer.trim();
-  const cite = formatCitation(pageNumber);
+  const cite = formatCitation(pageNumber, sourceType);
   if (!ans) {
     return {
       score: 0,
@@ -488,7 +448,7 @@ function gradeShort(
     feedback: isCorrect
       ? `Strong answer (${Math.round(score * 100)}%). Covered key concepts (${matched
           .slice(0, 4)
-          .join(", ")}) matching the lecture ${cite}.`
+          .join(", ")}) matching the source ${cite}.`
       : `Partial/needs review (${Math.round(score * 100)}%). ${
           matched.length ? `Mentioned: ${matched.slice(0, 3).join(", ")}. ` : ""
         }Include: ${missed.slice(0, 4).join(", ")} ${cite}.`,
@@ -583,27 +543,39 @@ function createCardsForDoc(
   title: string,
   pages: IndexedPage[],
   topics: StoredTopic[],
-  count: number
+  count: number,
+  sourceType: SourceKind
 ): StoredFlashcard[] {
   const out: StoredFlashcard[] = [];
-  const pool = topics.length ? topics : [{ id: null as string | null, name: title, sourcePages: [1] }];
+  const pool = topics.length
+    ? topics
+    : [{ id: null as string | null, name: title, sourcePages: [1] }];
+  const unitLabel = sourceType === "pptx" ? "Slide" : "page";
+
   for (let i = 0; i < count; i++) {
     const t = pool[i % pool.length];
-    const pNum = t.sourcePages[i % t.sourcePages.length] ?? pages[i % pages.length]?.pageNumber ?? 1;
+    const pNum =
+      t.sourcePages[i % t.sourcePages.length] ??
+      pages[i % pages.length]?.pageNumber ??
+      1;
     const page = pages.find((p) => p.pageNumber === pNum) ?? pages[0];
     if (!page) break;
-    const sents = extractSentences(page.content);
-    const chosen = sents[Math.floor(i / pool.length) % Math.max(1, sents.length)] ?? page.content.slice(0, 180);
-    const heading = derivePageHeading(page.content, page.pageNumber);
+    const lines = extractAllSlideLines(page.content).filter((l) => l.length >= 20);
+    const chosen =
+      lines[Math.floor(i / pool.length) % Math.max(1, lines.length)] ??
+      page.content.slice(0, 180);
+    const heading = deriveSlideHeading(page.content, page.pageNumber);
+    const cite = formatCitation(page.pageNumber, sourceType);
+
     out.push({
       id: uid("fc"),
       documentId: docId,
       topicId: t.id,
       front:
         i % 2 === 0
-          ? `Key Concept (${heading}): Explain the main idea from page ${page.pageNumber}.`
+          ? `Key Concept (${heading}): Explain the main idea from ${unitLabel} ${page.pageNumber}.`
           : `Summarize a key exam takeaway about ${t.name}.`,
-      back: `${chosen} ${formatCitation(page.pageNumber)}`,
+      back: `${chosen} ${cite}`,
       pageNumber: page.pageNumber,
       repetitions: 0,
       interval: 0,
@@ -665,7 +637,7 @@ export async function handleStaticApiRequest(
       if (method === "POST") {
         let title = "Pasted Lecture Notes";
         let fileName: string | null = null;
-        let sourceType: "pdf" | "pptx" | "text" = "text";
+        let sourceType: SourceKind = "text";
         let pages: IndexedPage[] = [];
 
         if (init?.body instanceof FormData) {
@@ -713,26 +685,61 @@ export async function handleStaticApiRequest(
             wordCount: p.wordCount,
           });
         }
-        const newTopics: StoredTopic[] = pages.slice(0, 7).map((p) => {
-          const name = derivePageHeading(p.content, p.pageNumber).slice(0, 48);
-          const sent = extractSentences(p.content)[0];
-          return {
+
+        // Topics spanning full deck (1..N)
+        const targetTopics = Math.min(
+          7,
+          Math.max(pages.length >= 5 ? 5 : pages.length, Math.min(6, pages.length))
+        );
+        const stride = pages.length / Math.max(1, targetTopics);
+        const newTopics: StoredTopic[] = [];
+        const seenNames = new Set<string>();
+        for (let i = 0; i < targetTopics; i++) {
+          const startIdx = Math.floor(i * stride);
+          const endIdx = Math.min(pages.length - 1, Math.max(startIdx, Math.floor((i + 1) * stride) - 1));
+          const rep = pages[startIdx];
+          let name = deriveSlideHeading(rep.content, rep.pageNumber).slice(0, 48).trim();
+          if (seenNames.has(name.toLowerCase())) {
+            name = `${name} (${rep.pageNumber})`;
+          }
+          seenNames.add(name.toLowerCase());
+          const firstLine = extractAllSlideLines(rep.content).find((l) => l !== name);
+          newTopics.push({
             id: uid("topic"),
             documentId: docId,
             name,
-            description: sent ? sent.slice(0, 150) : `Core ideas from page ${p.pageNumber}.`,
+            description: firstLine
+              ? firstLine.slice(0, 150)
+              : `Core ideas from ${sourceType === "pptx" ? "Slide" : "page"} ${rep.pageNumber}.`,
             masteryScore: 0,
-            sourcePages: [p.pageNumber],
-          };
-        });
+            sourcePages: pages.slice(startIdx, endIdx + 1).map((p) => p.pageNumber),
+          });
+        }
         ov.addedTopics.push(...newTopics);
-        ov.cornellOverrides[docId] = buildCornell(title, docId, pages);
+
+        // 100% slide-grounded Cornell Notes + Study Tricks
+        const complete = buildCompleteSlideNotes(title, pages, sourceType);
+        ov.cornellOverrides[docId] = {
+          id: uid("cornell"),
+          documentId: docId,
+          ...complete,
+          updatedAt: now,
+        };
+        const tricks = buildStudyTricks(title, pages, sourceType);
+        ov.tricksOverrides[docId] = {
+          id: uid("tricks"),
+          documentId: docId,
+          ...tricks,
+          updatedAt: now,
+        };
+
         const cards = createCardsForDoc(
           docId,
           title,
           pages,
           newTopics,
-          Math.min(10, Math.max(4, newTopics.length))
+          Math.min(12, Math.max(6, newTopics.length * 2)),
+          sourceType
         );
         ov.addedFlashcards.push(...cards);
         saveOverlay(ov);
@@ -753,25 +760,43 @@ export async function handleStaticApiRequest(
       }
     }
 
-    // /api/documents/[id]/cornell
+    // /api/documents/[id]/cornell (100% slide coverage built dynamically from full pages)
     const cornellMatch = path.match(/^\/api\/documents\/([^/]+)\/cornell$/);
     if (cornellMatch) {
       const docId = cornellMatch[1];
       const doc = getAllDocuments(lib, ov).find((d) => d.id === docId);
       if (!doc) return jsonResponse({ error: "Document not found." }, 404);
+
       if (method === "GET") {
-        const note =
-          ov.cornellOverrides[docId] ??
-          lib.cornells.find((c) => c.documentId === docId) ??
-          null;
-        return jsonResponse({ cornellNote: note });
+        if (ov.cornellOverrides[docId]) {
+          return jsonResponse({ cornellNote: ov.cornellOverrides[docId] });
+        }
+        const pages = await getPagesForDoc(lib, ov, docId);
+        if (pages.length > 0) {
+          const generated = buildCompleteSlideNotes(doc.title, pages, doc.sourceType);
+          const note: StoredCornell = {
+            id: `cornell-${docId}`,
+            documentId: docId,
+            ...generated,
+            updatedAt: doc.updatedAt,
+          };
+          return jsonResponse({ cornellNote: note });
+        }
+        const fallback = lib.cornells.find((c) => c.documentId === docId) ?? null;
+        return jsonResponse({ cornellNote: fallback });
       }
       if (method === "POST") {
         const pages = await getPagesForDoc(lib, ov, docId);
-        const generated = buildCornell(doc.title, docId, pages);
-        ov.cornellOverrides[docId] = generated;
+        const generated = buildCompleteSlideNotes(doc.title, pages, doc.sourceType);
+        const saved: StoredCornell = {
+          id: uid("cornell"),
+          documentId: docId,
+          ...generated,
+          updatedAt: new Date().toISOString(),
+        };
+        ov.cornellOverrides[docId] = saved;
         saveOverlay(ov);
-        return jsonResponse({ cornellNote: generated });
+        return jsonResponse({ cornellNote: saved });
       }
       if (method === "PUT") {
         const body = parseJsonBody();
@@ -788,6 +813,62 @@ export async function handleStaticApiRequest(
         ov.cornellOverrides[docId] = updated;
         saveOverlay(ov);
         return jsonResponse({ cornellNote: updated });
+      }
+    }
+
+    // /api/documents/[id]/tricks
+    const tricksMatch = path.match(/^\/api\/documents\/([^/]+)\/tricks$/);
+    if (tricksMatch) {
+      const docId = tricksMatch[1];
+      const doc = getAllDocuments(lib, ov).find((d) => d.id === docId);
+      if (!doc) return jsonResponse({ error: "Document not found." }, 404);
+
+      if (method === "GET") {
+        if (ov.tricksOverrides[docId]) {
+          return jsonResponse({ studyTricks: ov.tricksOverrides[docId] });
+        }
+        const pages = await getPagesForDoc(lib, ov, docId);
+        const generated = buildStudyTricks(doc.title, pages, doc.sourceType);
+        return jsonResponse({
+          studyTricks: {
+            id: `tricks-${docId}`,
+            documentId: docId,
+            ...generated,
+            updatedAt: doc.updatedAt,
+          },
+        });
+      }
+      if (method === "POST") {
+        const pages = await getPagesForDoc(lib, ov, docId);
+        const generated = buildStudyTricks(doc.title, pages, doc.sourceType);
+        const saved: StoredStudyTricks = {
+          id: uid("tricks"),
+          documentId: docId,
+          ...generated,
+          updatedAt: new Date().toISOString(),
+        };
+        ov.tricksOverrides[docId] = saved;
+        saveOverlay(ov);
+        return jsonResponse({ studyTricks: saved });
+      }
+      if (method === "PUT") {
+        const body = parseJsonBody();
+        const saved: StoredStudyTricks = {
+          id: ov.tricksOverrides[docId]?.id ?? uid("tricks"),
+          documentId: docId,
+          acronyms: (body.acronyms as GeneratedStudyTricks["acronyms"]) ?? [],
+          studyPlan: (body.studyPlan as GeneratedStudyTricks["studyPlan"]) ?? {
+            recommendedOrder: [],
+            activeRecallSteps: [],
+            spacedRepetitionTip: "",
+            examTraps: [],
+          },
+          memoryHooks: (body.memoryHooks as GeneratedStudyTricks["memoryHooks"]) ?? [],
+          updatedAt: new Date().toISOString(),
+        };
+        ov.tricksOverrides[docId] = saved;
+        saveOverlay(ov);
+        return jsonResponse({ studyTricks: saved });
       }
     }
 
@@ -822,6 +903,8 @@ export async function handleStaticApiRequest(
         if (!ov.deletedDocIds.includes(id)) ov.deletedDocIds.push(id);
         ov.addedDocuments = ov.addedDocuments.filter((d) => d.id !== id);
         ov.addedPages = ov.addedPages.filter((p) => p.documentId !== id);
+        delete ov.cornellOverrides[id];
+        delete ov.tricksOverrides[id];
         saveOverlay(ov);
         return jsonResponse({ deleted: true, id });
       }
@@ -909,7 +992,14 @@ export async function handleStaticApiRequest(
         if (body.action === "generate") {
           const pages = await getPagesForDoc(lib, ov, docId);
           const topics = getAllTopics(lib, ov, docId);
-          const created = createCardsForDoc(docId, doc.title, pages, topics, Number(body.count ?? 6));
+          const created = createCardsForDoc(
+            docId,
+            doc.title,
+            pages,
+            topics,
+            Number(body.count ?? 6),
+            doc.sourceType
+          );
           ov.addedFlashcards.push(...created);
           saveOverlay(ov);
           return jsonResponse(
@@ -949,6 +1039,7 @@ export async function handleStaticApiRequest(
       const body = parseJsonBody();
       const answers = (body.answers as Record<string, string>) ?? {};
       const flaggedSet = new Set((body.flaggedIds as string[]) ?? []);
+      const allDocs = getAllDocuments(lib, ov);
       const qs = ov.examQuestions
         .filter((q) => q.examAttemptId === exam.id)
         .sort((a, b) => a.orderIndex - b.orderIndex);
@@ -959,6 +1050,8 @@ export async function handleStaticApiRequest(
       const touchedTopics = new Set<string>();
 
       for (const q of qs) {
+        const doc = allDocs.find((d) => d.id === q.documentId);
+        const st: SourceKind = doc?.sourceType ?? "pdf";
         const ua = (answers[q.id] ?? q.userAnswer ?? "").trim();
         q.userAnswer = ua;
         if (flaggedSet.size) q.isFlagged = flaggedSet.has(q.id);
@@ -967,9 +1060,9 @@ export async function handleStaticApiRequest(
           q.score = q.isCorrect ? 1 : 0;
           q.aiFeedback = q.isCorrect
             ? `Correct! ${q.explanation}`
-            : `Incorrect. Correct answer: "${q.correctAnswer}".`;
+            : `Incorrect. Correct answer: "${q.correctAnswer}". ${q.explanation}`;
         } else {
-          const g = gradeShort(ua, q.correctAnswer, q.rubric, q.pageNumber);
+          const g = gradeShort(ua, q.correctAnswer, q.rubric, q.pageNumber, st);
           q.isCorrect = g.isCorrect;
           q.score = g.score;
           q.aiFeedback = g.feedback;
@@ -1004,6 +1097,8 @@ export async function handleStaticApiRequest(
             (item) => item.id === body.questionId && item.examAttemptId === exam.id
           );
           if (!q) return jsonResponse({ error: "Question not found." }, 404);
+          const doc = getAllDocuments(lib, ov).find((d) => d.id === q.documentId);
+          const st: SourceKind = doc?.sourceType ?? "pdf";
           const ans = String(body.answer ?? "");
           q.userAnswer = ans;
           if (q.type === "mcq") {
@@ -1013,7 +1108,7 @@ export async function handleStaticApiRequest(
               ? `Correct! ${q.explanation}`
               : `Incorrect. Correct answer: "${q.correctAnswer}". ${q.explanation}`;
           } else {
-            const g = gradeShort(ans, q.correctAnswer, q.rubric, q.pageNumber);
+            const g = gradeShort(ans, q.correctAnswer, q.rubric, q.pageNumber, st);
             q.isCorrect = g.isCorrect;
             q.score = g.score;
             q.aiFeedback = g.feedback;
@@ -1056,132 +1151,190 @@ export async function handleStaticApiRequest(
         const body = parseJsonBody();
         const docIds = (body.documentIds as string[]) ?? [];
         const mode = (body.mode as "timed" | "adaptive") ?? "timed";
+        const rawScope = (body.scopeMode as ExamScopeMode) ?? "all_slides";
+        const slideStart = body.slideStart ? Number(body.slideStart) : null;
+        const slideEnd = body.slideEnd ? Number(body.slideEnd) : null;
         const questionCount = Number(body.questionCount ?? 5);
         const durationMinutes = Number(body.durationMinutes ?? 10);
         const focusTopicId = body.focusTopicId ? String(body.focusTopicId) : null;
         const strictFocus = Boolean(body.strictFocus);
 
-        const topicPool = getAllTopics(lib, ov).filter((t) => docIds.includes(t.documentId));
-        const alloc = allocateQuestionsByTopic(
-          topicPool.map((t) => ({
-            id: t.id,
-            name: t.name,
-            masteryScore: mode === "adaptive" || focusTopicId ? t.masteryScore : 50,
-          })),
-          questionCount,
-          focusTopicId,
-          strictFocus && Boolean(focusTopicId)
-        );
+        const selectedDocs = getAllDocuments(lib, ov).filter((d) => docIds.includes(d.id));
+        if (selectedDocs.length === 0) {
+          return jsonResponse({ error: "Select at least one valid document." }, 404);
+        }
 
-        // Preload pages for all selected docs
         const docPagesCache: Record<string, StoredPage[]> = {};
         await Promise.all(
-          docIds.map(async (did) => {
-            docPagesCache[did] = await getPagesForDoc(lib, ov, did);
+          selectedDocs.map(async (d) => {
+            docPagesCache[d.id] = await getPagesForDoc(lib, ov, d.id);
           })
         );
 
-        const examId = uid("exam");
-        const createdQs: StoredExamQuestion[] = [];
-        let orderIdx = 0;
+        const effectiveScope: ExamScopeMode =
+          focusTopicId && strictFocus ? "topic_focus" : rawScope;
 
-        for (const a of alloc) {
-          const topic = topicPool.find((t) => t.id === a.topicId);
-          if (!topic) continue;
-          const docPages = docPagesCache[topic.documentId] ?? [];
-          const relevant = docPages.filter((p) => topic.sourcePages.includes(p.pageNumber));
-          const usePages = relevant.length ? relevant : docPages;
+        const targets: Array<{
+          doc: StoredDocument;
+          topic: StoredTopic | null;
+          page: StoredPage;
+        }> = [];
 
-          for (let i = 0; i < a.count; i++) {
-            const page = usePages[i % usePages.length] ?? docPages[0];
-            if (!page) break;
-            const sents = extractSentences(page.content);
-            const chosen = (sents[i % Math.max(1, sents.length)] ?? page.content)
-              .slice(0, 130)
-              .trim();
-            const isShort = (orderIdx + 1) % 4 === 0;
-            const heading = derivePageHeading(page.content, page.pageNumber);
-            const diff: Difficulty =
-              topic.masteryScore < 45 ? "easy" : topic.masteryScore < 75 ? "medium" : "hard";
+        if (effectiveScope === "all_slides" || effectiveScope === "slide_range") {
+          const perDocBase = Math.floor(questionCount / selectedDocs.length);
+          let rem = questionCount - perDocBase * selectedDocs.length;
+          for (const d of selectedDocs) {
+            const qCnt = perDocBase + (rem > 0 ? 1 : 0);
+            if (rem > 0) rem -= 1;
+            const dPages = docPagesCache[d.id] ?? [];
+            const chosenPages = selectSlidesForExam(
+              dPages,
+              qCnt,
+              effectiveScope,
+              slideStart,
+              slideEnd
+            );
+            const dTopics = getAllTopics(lib, ov, d.id);
+            for (const pg of chosenPages) {
+              const matchingTopic =
+                dTopics.find((t) => t.sourcePages.includes(pg.pageNumber)) ?? null;
+              targets.push({ doc: d, topic: matchingTopic, page: pg as StoredPage });
+            }
+          }
+        } else {
+          const topicPool = getAllTopics(lib, ov).filter((t) => docIds.includes(t.documentId));
+          const alloc = allocateQuestionsByTopic(
+            topicPool.map((t) => ({
+              id: t.id,
+              name: t.name,
+              masteryScore: mode === "adaptive" || focusTopicId ? t.masteryScore : 50,
+            })),
+            questionCount,
+            focusTopicId,
+            strictFocus && Boolean(focusTopicId)
+          );
 
-            if (isShort) {
-              const kw = Array.from(new Set(tokenize(chosen))).slice(0, 5);
-              createdQs.push({
-                id: uid("eq"),
-                examAttemptId: examId,
-                documentId: topic.documentId,
-                topicId: topic.id,
-                orderIndex: orderIdx++,
-                type: "short_answer",
-                difficulty: diff === "easy" ? "medium" : diff,
-                prompt: `In your own words, explain the key principle of "${topic.name}" covered under "${heading}".`,
-                options: null,
-                correctAnswer: chosen,
-                rubric: `Reference key concepts such as: ${kw.join(", ")}.`,
-                explanation: `Reference from the lecture: ${chosen} ${formatCitation(page.pageNumber)}`,
-                pageNumber: page.pageNumber,
-                userAnswer: null,
-                isFlagged: false,
-                isCorrect: null,
-                aiFeedback: null,
-                score: null,
-              });
-            } else {
-              const others = docPages
-                .filter((p) => p.pageNumber !== page.pageNumber)
-                .flatMap((p) => extractSentences(p.content))
-                .map((s) => s.slice(0, 130).trim())
-                .filter((s) => s && s !== chosen);
-              const fallbacks = [
-                "It guarantees zero error on all unseen test data without validation.",
-                "It ignores input features and relies purely on random initialization.",
-                "It eliminates the need to evaluate model generalization performance.",
-              ];
-              const distractors: string[] = [];
-              for (const d of [...others, ...fallbacks]) {
-                if (!distractors.includes(d) && d !== chosen) distractors.push(d);
-                if (distractors.length === 3) break;
-              }
-              const opts = [chosen, ...distractors].sort((x, y) => x.localeCompare(y));
-              createdQs.push({
-                id: uid("eq"),
-                examAttemptId: examId,
-                documentId: topic.documentId,
-                topicId: topic.id,
-                orderIndex: orderIdx++,
-                type: "mcq",
-                difficulty: diff,
-                prompt: `Which of the following statements accurately reflects "${topic.name}" as discussed in the lecture?`,
-                options: opts,
-                correctAnswer: chosen,
-                rubric: null,
-                explanation: `Directly supported by the lecture notes: "${chosen}" ${formatCitation(
-                  page.pageNumber
-                )}`,
-                pageNumber: page.pageNumber,
-                userAnswer: null,
-                isFlagged: false,
-                isCorrect: null,
-                aiFeedback: null,
-                score: null,
-              });
+          for (const a of alloc) {
+            const topic = topicPool.find((t) => t.id === a.topicId);
+            if (!topic) continue;
+            const doc = selectedDocs.find((d) => d.id === topic.documentId)!;
+            const dPages = docPagesCache[doc.id] ?? [];
+            const relevant = dPages.filter((p) => topic.sourcePages.includes(p.pageNumber));
+            const usePages = relevant.length ? relevant : dPages;
+            for (let i = 0; i < a.count; i++) {
+              const pg = usePages[i % usePages.length] ?? dPages[0];
+              if (pg) targets.push({ doc, topic, page: pg });
             }
           }
         }
 
+        const examId = uid("exam");
+        const createdQs: StoredExamQuestion[] = [];
+
+        targets.forEach((target, idx) => {
+          const { doc, topic, page } = target;
+          const docPages = docPagesCache[doc.id] ?? [];
+          const st: SourceKind = doc.sourceType;
+          const cite = formatCitation(page.pageNumber, st);
+          const heading = deriveSlideHeading(page.content, page.pageNumber);
+          const topicName =
+            topic?.name ?? `${st === "pptx" ? "Slide" : "Page"} ${page.pageNumber}`;
+          const lines = extractAllSlideLines(page.content).filter(
+            (l) => l.length >= 22 && !/^Speaker Notes:/i.test(l)
+          );
+          const chosen = (
+            lines[idx % Math.max(1, lines.length)] ??
+            page.content.replace(/\s+/g, " ")
+          )
+            .slice(0, 130)
+            .trim();
+
+          const diff: Difficulty =
+            topic && topic.masteryScore < 45
+              ? "easy"
+              : topic && topic.masteryScore >= 75
+              ? "hard"
+              : "medium";
+          const isShort = (idx + 1) % 4 === 0;
+
+          if (isShort) {
+            const kw = Array.from(new Set(tokenize(chosen))).slice(0, 5);
+            createdQs.push({
+              id: uid("eq"),
+              examAttemptId: examId,
+              documentId: doc.id,
+              topicId: topic?.id ?? null,
+              orderIndex: idx,
+              type: "short_answer",
+              difficulty: diff === "easy" ? "medium" : diff,
+              prompt: `In your own words, explain the key principle of "${topicName}" covered under "${heading}" ${cite}.`,
+              options: null,
+              correctAnswer: chosen,
+              rubric: `Reference key concepts such as: ${kw.join(", ")}.`,
+              explanation: `Reference answer from the uploaded material: ${chosen} ${cite}`,
+              pageNumber: page.pageNumber,
+              userAnswer: null,
+              isFlagged: false,
+              isCorrect: null,
+              aiFeedback: null,
+              score: null,
+            });
+          } else {
+            const distractors = buildDeckGroundedDistractors(
+              chosen,
+              docPages,
+              page.pageNumber,
+              topicName
+            );
+            const opts = [chosen, ...distractors].sort((a, b) => a.localeCompare(b));
+            createdQs.push({
+              id: uid("eq"),
+              examAttemptId: examId,
+              documentId: doc.id,
+              topicId: topic?.id ?? null,
+              orderIndex: idx,
+              type: "mcq",
+              difficulty: diff,
+              prompt: `Which statement accurately reflects "${heading}" (${topicName}) according to the uploaded ${
+                st === "pptx" ? "slides" : "notes"
+              }?`,
+              options: opts,
+              correctAnswer: chosen,
+              rubric: null,
+              explanation: `Correct statement directly supported by ${cite}: "${chosen}" ${cite}`,
+              pageNumber: page.pageNumber,
+              userAnswer: null,
+              isFlagged: false,
+              isCorrect: null,
+              aiFeedback: null,
+              score: null,
+            });
+          }
+        });
+
         const focusName = focusTopicId
           ? getAllTopics(lib, ov).find((t) => t.id === focusTopicId)?.name
           : undefined;
+        const unitLabel = selectedDocs[0]?.sourceType === "pptx" ? "Slides" : "Pages";
+
         const exam: StoredExamAttempt = {
           id: examId,
           title:
             String(body.title ?? "").trim() ||
             (focusName
               ? `Targeted Drill: ${focusName}`
+              : effectiveScope === "slide_range"
+              ? `${unitLabel} ${slideStart ?? 1}–${slideEnd ?? selectedDocs[0]?.pageCount ?? 1} Test`
               : mode === "adaptive"
               ? "Adaptive Practice Session"
               : "Timed Mock Exam"),
           mode,
+          scopeMode: effectiveScope,
+          slideStart: effectiveScope === "slide_range" ? slideStart ?? 1 : null,
+          slideEnd:
+            effectiveScope === "slide_range"
+              ? slideEnd ?? selectedDocs[0]?.pageCount ?? 1
+              : null,
           documentIds: docIds,
           focusTopicId,
           questionCount: createdQs.length,
@@ -1264,7 +1417,10 @@ export async function handleStaticApiRequest(
           index: i + 1,
           id: e.id,
           label: e.completedAt
-            ? new Date(e.completedAt).toLocaleDateString("en-US", { month: "short", day: "numeric" })
+            ? new Date(e.completedAt).toLocaleDateString("en-US", {
+                month: "short",
+                day: "numeric",
+              })
             : `Exam ${i + 1}`,
           title: e.title,
           score: Math.round(e.scorePercent ?? 0),
@@ -1304,9 +1460,11 @@ export async function handleStaticApiRequest(
         const body = parseJsonBody();
         const docId = String(body.documentId ?? "");
         const message = String(body.message ?? "").trim();
+        const doc = getAllDocuments(lib, ov).find((d) => d.id === docId);
         const pages = await getPagesForDoc(lib, ov, docId);
-        if (!pages.length) return jsonResponse({ error: "Document not found." }, 404);
+        if (!doc || !pages.length) return jsonResponse({ error: "Document not found." }, 404);
 
+        const st: SourceKind = doc.sourceType;
         const userMsg: StoredChatMessage = {
           id: uid("msg"),
           documentId: docId,
@@ -1320,7 +1478,7 @@ export async function handleStaticApiRequest(
         const topScore = ranked[0]?.score ?? 0;
         const topMatches = ranked[0]?.matchedTerms.length ?? 0;
         const notCoveredMsg =
-          "This topic is not covered in the uploaded material. Try asking about a concept present in your lecture pages, or upload a document covering that subject.";
+          "This topic is not covered in the uploaded material. Try asking about a concept present in your lecture slides, or upload a document covering that subject.";
 
         let answer = notCoveredMsg;
         let citedPages: number[] = [];
@@ -1331,9 +1489,9 @@ export async function handleStaticApiRequest(
           const citedSet = new Set<number>();
           for (const page of ranked.slice(0, 3)) {
             if (page.score < 0.65 && bullets.length > 0) continue;
-            const sents = extractSentences(page.content);
+            const lines = extractAllSlideLines(page.content);
             const termSet = page.matchedTerms.map((t) => t.toLowerCase());
-            const scored = sents
+            const scored = lines
               .map((s) => ({
                 s,
                 hits: termSet.filter((t) => s.toLowerCase().includes(t)).length,
@@ -1344,17 +1502,17 @@ export async function handleStaticApiRequest(
             if (!scored.length) continue;
             citedSet.add(page.pageNumber);
             for (const item of scored) {
-              bullets.push(`- ${item.s} ${formatCitation(page.pageNumber)}`);
+              bullets.push(`- ${item.s} ${formatCitation(page.pageNumber, st)}`);
             }
           }
           if (bullets.length > 0) {
             citedPages = Array.from(citedSet).sort((a, b) => a - b);
             covered = true;
             answer = `Based on the uploaded lecture material (${citedPages
-              .map((p) => formatCitation(p))
+              .map((p) => formatCitation(p, st))
               .join(", ")}), here is what the document states:\n\n${bullets.join(
               "\n"
-            )}\n\nClick any page citation pill above to inspect the exact source excerpt.`;
+            )}\n\nClick any citation pill above to inspect the exact source excerpt.`;
           }
         }
 

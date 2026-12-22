@@ -1,6 +1,6 @@
-import JSZip from "jszip";
 import pdfParse, { type PdfPageData } from "pdf-parse/lib/pdf-parse.js";
 import { countWords, splitRawTextIntoPages, type IndexedPage } from "./chunker";
+import { parsePptxData } from "./pptxParser";
 
 export interface ParsedDocument {
   title: string;
@@ -9,17 +9,6 @@ export interface ParsedDocument {
   pages: IndexedPage[];
   pageCount: number;
   wordCount: number;
-}
-
-function decodeXmlEntities(text: string): string {
-  return text
-    .replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&apos;/g, "'")
-    .replace(/&#(\d+);/g, (_, dec) => String.fromCharCode(Number(dec)))
-    .replace(/&#x([0-9a-fA-F]+);/g, (_, hex) => String.fromCharCode(parseInt(hex, 16)));
 }
 
 function titleFromFileName(fileName: string): string {
@@ -33,7 +22,8 @@ function titleFromFileName(fileName: string): string {
 }
 
 /**
- * Extracts text strictly per-page (`pageNumber: 1..N`) from a PDF buffer.
+ * Extracts text strictly per-page (`pageNumber: 1..numpages`) from a PDF buffer.
+ * Preserves blank/image-only pages with a placeholder so page numbers never shift or drop.
  */
 export async function parsePdfBuffer(buffer: Buffer): Promise<IndexedPage[]> {
   const pageTexts: string[] = [];
@@ -61,65 +51,28 @@ export async function parsePdfBuffer(buffer: Buffer): Promise<IndexedPage[]> {
     return cleaned;
   };
 
-  await pdfParse(buffer, { pagerender: renderPage });
-
+  const result = await pdfParse(buffer, { pagerender: renderPage });
+  const totalPages = Math.max(result.numpages || 0, pageTexts.length);
   const pages: IndexedPage[] = [];
-  for (let i = 0; i < pageTexts.length; i++) {
-    const content = (pageTexts[i] ?? "").trim();
-    if (content) {
-      pages.push({
-        pageNumber: i + 1,
-        content,
-        wordCount: countWords(content),
-      });
-    }
+
+  for (let i = 0; i < totalPages; i++) {
+    const raw = (pageTexts[i] ?? "").trim();
+    const content = raw || `[Visual / Scanned Page ${i + 1} — no extractable text]`;
+    pages.push({
+      pageNumber: i + 1,
+      content,
+      wordCount: countWords(content),
+    });
   }
   return pages;
 }
 
 /**
- * Extracts slide text strictly per-slide (`pageNumber: 1..N`) from a `.pptx` ZIP archive.
+ * Extracts slide text strictly per-slide (`pageNumber: 1..N`) from a `.pptx` buffer,
+ * including titles, bullets, tables, and speaker notes with zero dropped slides.
  */
 export async function parsePptxBuffer(buffer: Buffer): Promise<IndexedPage[]> {
-  const zip = await JSZip.loadAsync(buffer);
-  const slideEntries = Object.keys(zip.files)
-    .map((path) => {
-      const m = path.match(/^ppt\/slides\/slide(\d+)\.xml$/i);
-      return m ? { path, index: Number(m[1]) } : null;
-    })
-    .filter((x): x is { path: string; index: number } => x !== null)
-    .sort((a, b) => a.index - b.index);
-
-  const pages: IndexedPage[] = [];
-
-  for (const entry of slideEntries) {
-    const xml = await zip.files[entry.path].async("text");
-    // Preserve paragraph breaks between <a:p> blocks
-    const paragraphMatches = xml.match(/<a:p\b[^>]*>[\s\S]*?<\/a:p>/gi) ?? [];
-    const lines: string[] = [];
-
-    for (const para of paragraphMatches) {
-      const textMatches = para.match(/<a:t\b[^>]*>([\s\S]*?)<\/a:t>/gi) ?? [];
-      const lineText = textMatches
-        .map((tag) => decodeXmlEntities(tag.replace(/<[^>]+>/g, "")))
-        .join("")
-        .trim();
-      if (lineText) {
-        lines.push(lineText);
-      }
-    }
-
-    const content = lines.join("\n").trim();
-    if (content) {
-      pages.push({
-        pageNumber: entry.index,
-        content,
-        wordCount: countWords(content),
-      });
-    }
-  }
-
-  return pages;
+  return parsePptxData(buffer);
 }
 
 export async function parseDocumentInput(input: {

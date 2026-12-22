@@ -1,7 +1,18 @@
 import { z } from "zod";
 import { rankPagesByQuery, tokenize, type IndexedPage } from "./chunker";
 import { extractCitations, formatCitation } from "./citations";
+import {
+  buildCompleteSlideNotes,
+  buildDeckGroundedDistractors,
+  buildStudyTricks,
+  ensureCompleteSlideCoverage,
+  extractAllSlideLines,
+  deriveSlideHeading,
+  type SourceKind,
+  type GeneratedStudyTricks,
+} from "./slideStudyEngine";
 import type { Difficulty } from "./adaptive";
+import type { CornellCue, CornellNoteSection } from "@/types/study";
 
 export type AIProviderName = "openai" | "gemini" | "demo";
 
@@ -18,16 +29,7 @@ export interface GeneratedTopic {
   sourcePages: number[];
 }
 
-export interface CornellCue {
-  question: string;
-  tag: string;
-  pageNumber: number;
-}
-
-export interface CornellNoteSection {
-  heading: string;
-  bullets: string[];
-}
+export type { CornellCue, CornellNoteSection, GeneratedStudyTricks };
 
 export interface GeneratedCornellNote {
   cues: CornellCue[];
@@ -57,7 +59,7 @@ export interface GeneratedExamQuestion {
 }
 
 export interface ShortAnswerGrade {
-  score: number; // 0..1
+  score: number;
   isCorrect: boolean;
   feedback: string;
 }
@@ -110,7 +112,11 @@ function stripJsonFences(raw: string): string {
     .trim();
 }
 
-async function callLLM(systemPrompt: string, userPrompt: string, jsonMode = false): Promise<string | null> {
+async function callLLM(
+  systemPrompt: string,
+  userPrompt: string,
+  jsonMode = false
+): Promise<string | null> {
   const status = getProviderStatus();
   if (status.activeProvider === "demo") return null;
 
@@ -119,7 +125,7 @@ async function callLLM(systemPrompt: string, userPrompt: string, jsonMode = fals
       const apiKey = process.env.OPENAI_API_KEY!.trim();
       const body: Record<string, unknown> = {
         model: status.model,
-        temperature: 0.3,
+        temperature: 0.2,
         messages: [
           { role: "system", content: systemPrompt },
           { role: "user", content: userPrompt },
@@ -156,7 +162,7 @@ async function callLLM(systemPrompt: string, userPrompt: string, jsonMode = fals
           systemInstruction: { parts: [{ text: systemPrompt }] },
           contents: [{ role: "user", parts: [{ text: userPrompt }] }],
           generationConfig: {
-            temperature: 0.3,
+            temperature: 0.2,
             ...(jsonMode ? { responseMimeType: "application/json" } : {}),
           },
         }),
@@ -168,42 +174,50 @@ async function callLLM(systemPrompt: string, userPrompt: string, jsonMode = fals
       return data.candidates?.[0]?.content?.parts?.[0]?.text ?? null;
     }
   } catch (err) {
-    console.warn("AI provider call failed, falling back to demo mode:", err);
+    console.warn("AI provider call failed, falling back to grounded demo mode:", err);
   }
   return null;
 }
 
-function buildIndexedContext(pages: IndexedPage[], maxChars = 16000): string {
-  let out = "";
-  for (const p of pages) {
-    const block = `[Page ${p.pageNumber}]\n${p.content}\n\n`;
-    if (out.length + block.length > maxChars) break;
-    out += block;
+/**
+ * Splits pages into non-truncating batches so EVERY slide/page (`1..N`) is processed
+ * by real LLMs regardless of document length (eliminates the old 16,000-char cutoff).
+ */
+export function batchPagesByChars(
+  pages: IndexedPage[],
+  maxBatchChars = 14000,
+  sourceType: SourceKind = "pdf"
+): IndexedPage[][] {
+  const ordered = [...pages].sort((a, b) => a.pageNumber - b.pageNumber);
+  const batches: IndexedPage[][] = [];
+  let current: IndexedPage[] = [];
+  let currentLen = 0;
+  const label = sourceType === "pptx" ? "Slide" : "Page";
+
+  for (const p of ordered) {
+    const blockLen = p.content.length + label.length + 16;
+    if (current.length > 0 && currentLen + blockLen > maxBatchChars) {
+      batches.push(current);
+      current = [];
+      currentLen = 0;
+    }
+    current.push(p);
+    currentLen += blockLen;
   }
-  return out.trim();
+  if (current.length > 0) batches.push(current);
+  return batches;
 }
 
-function extractSentences(text: string): string[] {
-  return text
-    .replace(/\r\n/g, "\n")
-    .split(/(?<=[.!?])\s+|\n+/)
-    .map((s) => s.replace(/^[-*•]\s*/, "").replace(/^#+\s*/, "").trim())
-    .filter((s) => s.length >= 28 && s.length <= 260);
-}
-
-function derivePageHeading(content: string, fallbackIndex: number): string {
-  const firstLine = content
-    .split("\n")
-    .map((l) => l.replace(/^#+\s*/, "").trim())
-    .find((l) => l.length >= 3);
-  if (firstLine && firstLine.length <= 68 && !firstLine.endsWith(".")) {
-    return firstLine.replace(/[:\-–]+$/, "").trim();
-  }
-  const topTerms = Array.from(new Set(tokenize(content))).slice(0, 3);
-  if (topTerms.length > 0) {
-    return topTerms.map((t) => t.charAt(0).toUpperCase() + t.slice(1)).join(" ");
-  }
-  return `Section ${fallbackIndex}`;
+function buildIndexedContext(
+  pages: IndexedPage[],
+  sourceType: SourceKind = "pdf"
+): string {
+  const label = sourceType === "pptx" ? "Slide" : "Page";
+  return [...pages]
+    .sort((a, b) => a.pageNumber - b.pageNumber)
+    .map((p) => `[${label} ${p.pageNumber}]\n${p.content}`)
+    .join("\n\n")
+    .trim();
 }
 
 function clampPage(pageNumber: number, maxPage: number): number {
@@ -228,60 +242,70 @@ const TopicsSchema = z.object({
 
 export async function extractTopics(
   title: string,
-  pages: IndexedPage[]
+  pages: IndexedPage[],
+  sourceType: SourceKind = "pdf"
 ): Promise<GeneratedTopic[]> {
   const maxPage = Math.max(...pages.map((p) => p.pageNumber), 1);
+  const status = getProviderStatus();
 
-  const raw = await callLLM(
-    "You are an academic curriculum analyzer. Extract 5 to 8 distinct core study topics strictly from the provided page-indexed document. Return valid JSON matching { \"topics\": [{ \"name\": string, \"description\": string, \"sourcePages\": number[] }] }.",
-    `Document title: ${title}\n\n${buildIndexedContext(pages)}`,
-    true
-  );
+  if (!status.demoMode) {
+    const raw = await callLLM(
+      'You are an academic curriculum analyzer. Extract 5 to 8 distinct core study topics covering the ENTIRE document (do not skip later slides/pages). Return valid JSON matching { "topics": [{ "name": string, "description": string, "sourcePages": number[] }] }.',
+      `Document title: ${title}\n\n${buildIndexedContext(pages, sourceType)}`,
+      true
+    );
 
-  if (raw) {
-    try {
-      const parsed = TopicsSchema.parse(JSON.parse(stripJsonFences(raw)));
-      return parsed.topics.map((t) => ({
-        name: t.name.trim(),
-        description: t.description.trim(),
-        sourcePages: Array.from(
-          new Set(t.sourcePages.map((p) => clampPage(p, maxPage)))
-        ).sort((a, b) => a - b),
-      }));
-    } catch {
-      // fall through to demo engine
+    if (raw) {
+      try {
+        const parsed = TopicsSchema.parse(JSON.parse(stripJsonFences(raw)));
+        return parsed.topics.map((t) => ({
+          name: t.name.trim(),
+          description: t.description.trim(),
+          sourcePages: Array.from(
+            new Set(t.sourcePages.map((p) => clampPage(p, maxPage)))
+          ).sort((a, b) => a - b),
+        }));
+      } catch {
+        // fall through to demo engine
+      }
     }
   }
 
-  // Deterministic Demo Mode topic extraction from headings & key concepts
+  // Deterministic Demo Mode topic extraction spanning the FULL document (1..N)
+  const ordered = [...pages].sort((a, b) => a.pageNumber - b.pageNumber);
+  const targetCount = Math.min(
+    8,
+    Math.max(ordered.length >= 5 ? 5 : ordered.length, Math.min(7, ordered.length))
+  );
+  const stride = ordered.length / Math.max(1, targetCount);
   const topics: GeneratedTopic[] = [];
   const usedNames = new Set<string>();
-  const targetCount = Math.min(8, Math.max(pages.length >= 5 ? 5 : pages.length, Math.min(6, pages.length)));
 
-  for (let i = 0; i < pages.length && topics.length < targetCount; i++) {
-    const p = pages[i];
-    let name = derivePageHeading(p.content, p.pageNumber);
+  for (let i = 0; i < targetCount; i++) {
+    const startIdx = Math.floor(i * stride);
+    const endIdx = Math.min(ordered.length - 1, Math.max(startIdx, Math.floor((i + 1) * stride) - 1));
+    const rep = ordered[startIdx];
+    let name = deriveSlideHeading(rep.content, rep.pageNumber);
     if (name.length > 48) {
       name = name.split(/[,;&—–]/)[0].trim().slice(0, 48);
     }
     if (usedNames.has(name.toLowerCase())) {
-      name = `${name} (Part ${p.pageNumber})`;
+      name = `${name} (${sourceType === "pptx" ? "Slide" : "p."} ${rep.pageNumber})`;
     }
     usedNames.add(name.toLowerCase());
 
-    const sentences = extractSentences(p.content);
+    const lines = extractAllSlideLines(rep.content).filter((l) => l !== name);
     const description =
-      sentences[0]?.slice(0, 160) ||
-      `Key definitions, mechanisms, and applications covered on page ${p.pageNumber}.`;
+      lines[0]?.slice(0, 160) ||
+      `Key definitions and concepts covered on ${sourceType === "pptx" ? "Slide" : "page"} ${rep.pageNumber}.`;
 
     topics.push({
       name,
       description: description.endsWith(".") ? description : `${description}.`,
-      sourcePages: [p.pageNumber],
+      sourcePages: ordered.slice(startIdx, endIdx + 1).map((p) => p.pageNumber),
     });
   }
 
-  // If fewer than 3 pages exist, derive additional subtopics from salient terms
   if (topics.length === 0) {
     topics.push({
       name: title.slice(0, 48) || "Core Concepts",
@@ -293,7 +317,7 @@ export async function extractTopics(
   return topics;
 }
 
-// ---------- Cornell Notes ----------
+// ---------- Cornell Notes (100% Slide Coverage, Zero Truncation) ----------
 
 const CornellSchema = z.object({
   cues: z
@@ -309,81 +333,181 @@ const CornellSchema = z.object({
     .array(
       z.object({
         heading: z.string().min(2),
-        bullets: z.array(z.string().min(5)).min(1),
+        pageNumber: z.number().int().min(1).optional(),
+        bullets: z.array(z.string().min(3)).min(1),
+        extraExplanation: z.string().optional(),
       })
     )
     .min(1),
-  summary: z.string().min(20),
+  summary: z.string().min(15),
 });
 
 export async function generateCornellNotes(
   title: string,
-  pages: IndexedPage[]
+  pages: IndexedPage[],
+  sourceType: SourceKind = "pdf"
 ): Promise<GeneratedCornellNote> {
-  const maxPage = Math.max(...pages.map((p) => p.pageNumber), 1);
+  const ordered = [...pages].sort((a, b) => a.pageNumber - b.pageNumber);
+  const maxPage = Math.max(...ordered.map((p) => p.pageNumber), 1);
+  const status = getProviderStatus();
+  const citeLabel = sourceType === "pptx" ? "[Slide X]" : "[p. X]";
 
-  const raw = await callLLM(
-    `You are an expert study coach generating 3-zone Cornell Notes from page-indexed lecture material.
-Rules:
-1. Every bullet in "notes" MUST include inline [p. X] citation(s) matching the source page number.
-2. "cues" contains high-yield recall questions, definitions, or exam triggers mapped to their pageNumber.
-3. "summary" is a concise synthesis of the full lecture with [p. X] citations.
-Return JSON: { "cues": [{ "question": string, "tag": string, "pageNumber": number }], "notes": [{ "heading": string, "bullets": string[] }], "summary": string }.`,
-    `Document title: ${title}\n\n${buildIndexedContext(pages)}`,
-    true
-  );
+  if (!status.demoMode) {
+    const batches = batchPagesByChars(ordered, 12000, sourceType);
+    const mergedCues: CornellCue[] = [];
+    const mergedNotes: CornellNoteSection[] = [];
+    const summaries: string[] = [];
 
-  if (raw) {
-    try {
-      const parsed = CornellSchema.parse(JSON.parse(stripJsonFences(raw)));
-      return {
-        cues: parsed.cues.map((c) => ({
-          ...c,
-          pageNumber: clampPage(c.pageNumber, maxPage),
-        })),
-        notes: parsed.notes,
-        summary: parsed.summary,
+    for (const batch of batches) {
+      const batchPages = batch.map((p) => p.pageNumber).join(", ");
+      const raw = await callLLM(
+        `You are a strict academic note-taker creating 100% complete 3-zone Cornell Notes.
+MANDATORY RULES:
+1. Cover EVERY single ${sourceType === "pptx" ? "slide" : "page"} in this batch (${batchPages}) — skip NONE.
+2. Include EVERY key point, term, definition, formula, list item, table row, and speaker note from each slide as bullets citing ${citeLabel}.
+3. Place any helpful conceptual clarification in "extraExplanation" (strictly factual, ZERO fabricated facts/stats, NEVER attribute outside info to the slide).
+4. Return JSON: { "cues": [{ "question": string, "tag": string, "pageNumber": number }], "notes": [{ "heading": string, "pageNumber": number, "bullets": string[], "extraExplanation": string }], "summary": string }.`,
+        `Document title: ${title}\n\n${buildIndexedContext(batch, sourceType)}`,
+        true
+      );
+
+      if (raw) {
+        try {
+          const parsed = CornellSchema.parse(JSON.parse(stripJsonFences(raw)));
+          for (const c of parsed.cues) {
+            mergedCues.push({
+              ...c,
+              pageNumber: clampPage(c.pageNumber, maxPage),
+            });
+          }
+          for (const n of parsed.notes) {
+            mergedNotes.push({
+              heading: n.heading,
+              pageNumber: n.pageNumber ? clampPage(n.pageNumber, maxPage) : undefined,
+              bullets: n.bullets,
+              extraExplanation: n.extraExplanation?.trim() || undefined,
+            });
+          }
+          summaries.push(parsed.summary.trim());
+        } catch {
+          // leave missing slides to be backfilled by ensureCompleteSlideCoverage
+        }
+      }
+    }
+
+    if (mergedNotes.length > 0) {
+      const baseResult: GeneratedCornellNote = {
+        cues: mergedCues,
+        notes: mergedNotes,
+        summary: summaries.join(" "),
       };
-    } catch {
-      // fall through
+      return ensureCompleteSlideCoverage(baseResult, ordered, sourceType);
     }
   }
 
-  // Deterministic Demo Mode Cornell Notes
-  const cues: CornellCue[] = [];
-  const notes: CornellNoteSection[] = [];
-  const summaryParts: string[] = [];
+  // Deterministic Demo Mode: 100% complete slide coverage with ZERO truncation
+  return buildCompleteSlideNotes(title, ordered, sourceType);
+}
 
-  for (const p of pages) {
-    const heading = derivePageHeading(p.content, p.pageNumber);
-    const sentences = extractSentences(p.content);
-    const selected = sentences.slice(0, 4);
+// ---------- Study Tricks, Acronyms & Memory Aids ----------
 
-    if (selected.length === 0) {
-      selected.push(p.content.replace(/\s+/g, " ").trim().slice(0, 200));
+const StudyTricksSchema = z.object({
+  acronyms: z.array(
+    z.object({
+      acronym: z.string().min(2).max(16),
+      title: z.string().min(2).max(100),
+      mnemonicPhrase: z.string().min(2).max(160),
+      entries: z
+        .array(
+          z.object({
+            letter: z.string().min(1).max(3),
+            term: z.string().min(2).max(80),
+            pageNumber: z.number().int().min(1),
+          })
+        )
+        .min(2),
+      sourcePages: z.array(z.number().int().min(1)).min(1),
+    })
+  ),
+  studyPlan: z.object({
+    recommendedOrder: z.array(
+      z.object({
+        phase: z.string().min(2),
+        rangeLabel: z.string().min(2),
+        pageNumbers: z.array(z.number().int().min(1)),
+        goal: z.string().min(5),
+      })
+    ),
+    activeRecallSteps: z.array(z.string().min(5)),
+    spacedRepetitionTip: z.string().min(5),
+    examTraps: z.array(
+      z.object({
+        label: z.string().min(2),
+        detail: z.string().min(5),
+        pageNumber: z.number().int().min(1),
+      })
+    ),
+  }),
+  memoryHooks: z.array(
+    z.object({
+      concept: z.string().min(2),
+      slideDefinition: z.string().min(5),
+      memoryAid: z.string().min(5),
+      pageNumber: z.number().int().min(1),
+    })
+  ),
+});
+
+export async function generateStudyTricks(
+  title: string,
+  pages: IndexedPage[],
+  sourceType: SourceKind = "pdf"
+): Promise<GeneratedStudyTricks> {
+  const ordered = [...pages].sort((a, b) => a.pageNumber - b.pageNumber);
+  const maxPage = Math.max(...ordered.map((p) => p.pageNumber), 1);
+  const status = getProviderStatus();
+
+  if (!status.demoMode) {
+    const context = buildIndexedContext(ordered.slice(0, 60), sourceType);
+    const raw = await callLLM(
+      `You are a memory coach building Study Tricks, Acronyms, and Exam Traps STRICTLY from the uploaded slides.
+RULES:
+1. Every acronym letter MUST map verbatim to a real term/step from the slides with exact pageNumber.
+2. Never invent fake facts, stats, or definitions.
+3. In memoryHooks, keep "slideDefinition" strictly grounded in the slide text and label the hook/analogy inside "memoryAid".
+4. Return JSON matching { "acronyms": [...], "studyPlan": { "recommendedOrder": [...], "activeRecallSteps": [...], "spacedRepetitionTip": string, "examTraps": [...] }, "memoryHooks": [...] }.`,
+      `Document title: ${title}\n\n${context}`,
+      true
+    );
+
+    if (raw) {
+      try {
+        const parsed = StudyTricksSchema.parse(JSON.parse(stripJsonFences(raw)));
+        return {
+          acronyms: parsed.acronyms.map((a) => ({
+            ...a,
+            entries: a.entries.map((e) => ({ ...e, pageNumber: clampPage(e.pageNumber, maxPage) })),
+            sourcePages: Array.from(new Set(a.sourcePages.map((p) => clampPage(p, maxPage)))),
+          })),
+          studyPlan: {
+            ...parsed.studyPlan,
+            examTraps: parsed.studyPlan.examTraps.map((t) => ({
+              ...t,
+              pageNumber: clampPage(t.pageNumber, maxPage),
+            })),
+          },
+          memoryHooks: parsed.memoryHooks.map((h) => ({
+            ...h,
+            pageNumber: clampPage(h.pageNumber, maxPage),
+          })),
+        };
+      } catch {
+        // fall through to deterministic grounded engine
+      }
     }
-
-    cues.push({
-      question: `What are the core takeaways and exam triggers for "${heading}"?`,
-      tag: p.pageNumber === 1 ? "Fundamentals" : "Key Concept",
-      pageNumber: p.pageNumber,
-    });
-
-    notes.push({
-      heading,
-      bullets: selected.map((s) =>
-        s.includes("[p.") ? s : `${s.replace(/\.+$/, "")} ${formatCitation(p.pageNumber)}.`
-      ),
-    });
-
-    summaryParts.push(`${heading} ${formatCitation(p.pageNumber)}`);
   }
 
-  const summary = `This study sheet synthesizes "${title}" across ${pages.length} indexed ${
-    pages.length === 1 ? "page" : "pages"
-  }, covering ${summaryParts.join(", ")}. Review the cue questions on the left before checking the cited bullets and focus recall practice on concepts you struggle to summarize aloud.`;
-
-  return { cues, notes, summary };
+  return buildStudyTricks(title, ordered, sourceType);
 }
 
 // ---------- Flashcards ----------
@@ -405,31 +529,36 @@ export async function generateFlashcards(
   title: string,
   pages: IndexedPage[],
   topics: Array<{ name: string; sourcePages: number[] }>,
-  count = 8
+  count = 8,
+  sourceType: SourceKind = "pdf"
 ): Promise<GeneratedFlashcard[]> {
   const maxPage = Math.max(...pages.map((p) => p.pageNumber), 1);
+  const status = getProviderStatus();
 
-  const raw = await callLLM(
-    `You are an instructional designer creating spaced-repetition flashcards grounded strictly in the uploaded lecture.
+  if (!status.demoMode) {
+    const raw = await callLLM(
+      `You are an instructional designer creating spaced-repetition flashcards grounded strictly in the uploaded lecture.
 Generate exactly ${count} concise, testable question-answer cards linked to exact pageNumber and matching one of the provided topic names.
 Return JSON: { "flashcards": [{ "topicName": string, "front": string, "back": string, "pageNumber": number }] }.`,
-    `Document: ${title}\nTopics: ${topics.map((t) => t.name).join(", ")}\n\n${buildIndexedContext(
-      pages
-    )}`,
-    true
-  );
+      `Document: ${title}\nTopics: ${topics.map((t) => t.name).join(", ")}\n\n${buildIndexedContext(
+        pages.slice(0, 40),
+        sourceType
+      )}`,
+      true
+    );
 
-  if (raw) {
-    try {
-      const parsed = FlashcardsSchema.parse(JSON.parse(stripJsonFences(raw)));
-      return parsed.flashcards.slice(0, count).map((f) => ({
-        topicName: f.topicName.trim(),
-        front: f.front.trim(),
-        back: f.back.trim(),
-        pageNumber: clampPage(f.pageNumber, maxPage),
-      }));
-    } catch {
-      // fall through
+    if (raw) {
+      try {
+        const parsed = FlashcardsSchema.parse(JSON.parse(stripJsonFences(raw)));
+        return parsed.flashcards.slice(0, count).map((f) => ({
+          topicName: f.topicName.trim(),
+          front: f.front.trim(),
+          back: f.back.trim(),
+          pageNumber: clampPage(f.pageNumber, maxPage),
+        }));
+      } catch {
+        // fall through
+      }
     }
   }
 
@@ -443,42 +572,46 @@ Return JSON: { "flashcards": [{ "topicName": string, "front": string, "back": st
 
   for (let i = 0; i < count; i++) {
     const topic = topicPool[i % topicPool.length];
-    const pageNum = topic.sourcePages[i % topic.sourcePages.length] ?? pages[i % pages.length]?.pageNumber ?? 1;
+    const pageNum =
+      topic.sourcePages[i % topic.sourcePages.length] ??
+      pages[i % pages.length]?.pageNumber ??
+      1;
     const page = pageMap.get(pageNum) ?? pages[i % pages.length];
     if (!page) break;
 
-    const sentences = extractSentences(page.content);
-    const chosen = sentences[Math.floor(i / topicPool.length) % Math.max(1, sentences.length)];
-    const heading = derivePageHeading(page.content, page.pageNumber);
+    const lines = extractAllSlideLines(page.content).filter((l) => l.length >= 20);
+    const chosen = lines[Math.floor(i / topicPool.length) % Math.max(1, lines.length)];
+    const heading = deriveSlideHeading(page.content, page.pageNumber);
+    const cite = formatCitation(page.pageNumber, sourceType);
 
-    // Check for "Term: definition" or "Term is ..." pattern
     const colonMatch = chosen?.match(/^([A-Za-z0-9\s()\-/]{3,42}):\s+(.{18,})$/);
     if (colonMatch) {
       cards.push({
         topicName: topic.name,
         front: `What is ${colonMatch[1].trim()}?`,
-        back: `${colonMatch[2].trim()} ${formatCitation(page.pageNumber)}`,
+        back: `${colonMatch[2].trim()} ${cite}`,
         pageNumber: page.pageNumber,
       });
     } else if (chosen) {
       const promptVariant = i % 3;
+      const unitLabel = sourceType === "pptx" ? "Slide" : "page";
       const front =
         promptVariant === 0
-          ? `Key Concept (${heading}): Explain the core idea summarized on page ${page.pageNumber}.`
+          ? `Key Concept (${heading}): Explain the core idea from ${unitLabel} ${page.pageNumber}.`
           : promptVariant === 1
-          ? `According to "${heading}", what is an important principle to remember for the exam?`
-          : `Summarize a key fact about ${topic.name} from the lecture notes.`;
+          ? `According to "${heading}", what is an important principle to remember?`
+          : `Summarize a key fact about ${topic.name} from the notes.`;
       cards.push({
         topicName: topic.name,
         front,
-        back: `${chosen} ${formatCitation(page.pageNumber)}`,
+        back: `${chosen} ${cite}`,
         pageNumber: page.pageNumber,
       });
     } else {
       cards.push({
         topicName: topic.name,
         front: `What is the main focus of "${heading}"?`,
-        back: `${page.content.slice(0, 180).trim()} ${formatCitation(page.pageNumber)}`,
+        back: `${page.content.slice(0, 180).trim()} ${cite}`,
         pageNumber: page.pageNumber,
       });
     }
@@ -492,6 +625,7 @@ Return JSON: { "flashcards": [{ "topicName": string, "front": string, "back": st
 export interface ExamGenerationContext {
   documentId: string;
   documentTitle: string;
+  sourceType?: SourceKind;
   pages: IndexedPage[];
   topicId: string | null;
   topicName: string;
@@ -517,36 +651,6 @@ const ExamQuestionsSchema = z.object({
     .min(1),
 });
 
-function pickDistractors(
-  correctSentence: string,
-  allPages: IndexedPage[],
-  sourcePage: number
-): string[] {
-  const candidates: string[] = [];
-  for (const p of allPages) {
-    if (p.pageNumber === sourcePage) continue;
-    const sents = extractSentences(p.content).filter(
-      (s) => s.length >= 28 && s.length <= 145 && s !== correctSentence
-    );
-    candidates.push(...sents);
-  }
-  const fallbacks = [
-    "It guarantees zero error on all unseen test data without validation.",
-    "It ignores input features and relies purely on random initialization.",
-    "It replaces all training examples with a single global average constant.",
-    "It eliminates the need for evaluating model generalization performance.",
-  ];
-  const unique: string[] = [];
-  for (const c of [...candidates, ...fallbacks]) {
-    const trimmed = c.slice(0, 130).trim();
-    if (!unique.includes(trimmed) && trimmed !== correctSentence.slice(0, 130).trim()) {
-      unique.push(trimmed);
-    }
-    if (unique.length === 3) break;
-  }
-  return unique;
-}
-
 function deterministicShuffle<T>(arr: T[], seed: number): T[] {
   const copy = [...arr];
   let s = Math.abs(seed) + 1;
@@ -564,70 +668,78 @@ export async function generateExamQuestions(
 ): Promise<GeneratedExamQuestion[]> {
   const results: GeneratedExamQuestion[] = [];
   const difficulties: Difficulty[] = ["easy", "medium", "hard"];
+  const status = getProviderStatus();
 
   for (const ctx of contexts) {
     if (ctx.count <= 0) continue;
+    const sourceType: SourceKind = ctx.sourceType ?? "pdf";
     const maxPage = Math.max(...ctx.pages.map((p) => p.pageNumber), 1);
     const relevantPages = ctx.pages.filter(
       (p) => ctx.sourcePages.length === 0 || ctx.sourcePages.includes(p.pageNumber)
     );
     const pagesForContext = relevantPages.length > 0 ? relevantPages : ctx.pages;
+    const citeLabel = sourceType === "pptx" ? "[Slide X]" : "[p. X]";
 
-    const raw = await callLLM(
-      `You are an exam writer creating rigorous university-level exam questions strictly from the provided lecture excerpts.
-Generate ${ctx.count} question(s) for topic "${ctx.topicName}". Mix roughly 75% "mcq" (4 plausible options, correctAnswer matching one option verbatim) and 25% "short_answer" (options: null, clear grading rubric).
-Include exact pageNumber and an explanation with [p. X] citation.
+    if (!status.demoMode) {
+      const raw = await callLLM(
+        `You are an exam writer creating rigorous university-level exam questions strictly from the provided excerpts.
+Generate ${ctx.count} question(s) for "${ctx.topicName}". Mix roughly 75% "mcq" (4 plausible deck-grounded options, correctAnswer matching one option verbatim) and 25% "short_answer" (options: null, clear grading rubric).
+Include exact pageNumber and an explanation with ${citeLabel} citation.
 Return JSON: { "questions": [{ "type": "mcq"|"short_answer", "difficulty": "easy"|"medium"|"hard", "prompt": string, "options": string[]|null, "correctAnswer": string, "rubric": string|null, "explanation": string, "pageNumber": number }] }.`,
-      `Document: ${ctx.documentTitle}\nTarget Topic: ${ctx.topicName}\nStarting Difficulty: ${ctx.startDifficulty}\n\n${buildIndexedContext(
-        pagesForContext,
-        8000
-      )}`,
-      true
-    );
+        `Document: ${ctx.documentTitle}\nScope: ${ctx.topicName}\nStarting Difficulty: ${ctx.startDifficulty}\n\n${buildIndexedContext(
+          pagesForContext,
+          sourceType
+        )}`,
+        true
+      );
 
-    if (raw) {
-      try {
-        const parsed = ExamQuestionsSchema.parse(JSON.parse(stripJsonFences(raw)));
-        for (const q of parsed.questions.slice(0, ctx.count)) {
-          results.push({
-            documentId: ctx.documentId,
-            topicId: ctx.topicId,
-            topicName: ctx.topicName,
-            type: q.type,
-            difficulty: q.difficulty,
-            prompt: q.prompt.trim(),
-            options: q.type === "mcq" ? q.options : null,
-            correctAnswer: q.correctAnswer.trim(),
-            rubric: q.rubric?.trim() ?? null,
-            explanation: q.explanation.includes("[p.")
-              ? q.explanation.trim()
-              : `${q.explanation.trim()} ${formatCitation(clampPage(q.pageNumber, maxPage))}`,
-            pageNumber: clampPage(q.pageNumber, maxPage),
-          });
+      if (raw) {
+        try {
+          const parsed = ExamQuestionsSchema.parse(JSON.parse(stripJsonFences(raw)));
+          for (const q of parsed.questions.slice(0, ctx.count)) {
+            const pNum = clampPage(q.pageNumber, maxPage);
+            results.push({
+              documentId: ctx.documentId,
+              topicId: ctx.topicId,
+              topicName: ctx.topicName,
+              type: q.type,
+              difficulty: q.difficulty,
+              prompt: q.prompt.trim(),
+              options: q.type === "mcq" ? q.options : null,
+              correctAnswer: q.correctAnswer.trim(),
+              rubric: q.rubric?.trim() ?? null,
+              explanation: /\[(?:p\.|page|slide)/i.test(q.explanation)
+                ? q.explanation.trim()
+                : `${q.explanation.trim()} ${formatCitation(pNum, sourceType)}`,
+              pageNumber: pNum,
+            });
+          }
+          continue;
+        } catch {
+          // fall through to demo mode for this context
         }
-        continue;
-      } catch {
-        // fall through to demo mode for this context
       }
     }
 
-    // Deterministic Demo Mode generator grounded in actual page sentences
+    // Deterministic Demo Mode generator strictly grounded in deck statements (ZERO ML fallbacks)
     const allPagesForDoc = allDocsPages.get(ctx.documentId) ?? ctx.pages;
     const baseDiffIdx = difficulties.indexOf(ctx.startDifficulty);
 
     for (let i = 0; i < ctx.count; i++) {
       const page = pagesForContext[i % pagesForContext.length] ?? ctx.pages[0];
       if (!page) break;
-      const sentences = extractSentences(page.content);
+      const lines = extractAllSlideLines(page.content).filter(
+        (l) => l.length >= 22 && !/^Speaker Notes:/i.test(l)
+      );
+      const heading = deriveSlideHeading(page.content, page.pageNumber);
       const chosen =
-        sentences[i % Math.max(1, sentences.length)] ??
+        lines[i % Math.max(1, lines.length)] ??
         page.content.replace(/\s+/g, " ").slice(0, 150);
       const trimmedChosen = chosen.slice(0, 130).trim();
       const diff =
         difficulties[Math.min(2, Math.max(0, baseDiffIdx + (i % 3 === 2 ? 1 : 0)))];
-
       const isShortAnswer = (results.length + 1) % 4 === 0;
-      const heading = derivePageHeading(page.content, page.pageNumber);
+      const cite = formatCitation(page.pageNumber, sourceType);
 
       if (isShortAnswer) {
         const keywords = Array.from(new Set(tokenize(chosen))).slice(0, 5);
@@ -637,17 +749,20 @@ Return JSON: { "questions": [{ "type": "mcq"|"short_answer", "difficulty": "easy
           topicName: ctx.topicName,
           type: "short_answer",
           difficulty: diff === "easy" ? "medium" : diff,
-          prompt: `In your own words, explain the key principle of "${ctx.topicName}" covered under "${heading}".`,
+          prompt: `In your own words, explain the key principle of "${ctx.topicName}" covered under "${heading}" ${cite}.`,
           options: null,
           correctAnswer: chosen,
           rubric: `Answer should reference key concepts such as: ${keywords.join(", ")}.`,
-          explanation: `Reference answer from the lecture: ${chosen} ${formatCitation(
-            page.pageNumber
-          )}`,
+          explanation: `Reference answer from the uploaded material: ${chosen} ${cite}`,
           pageNumber: page.pageNumber,
         });
       } else {
-        const distractors = pickDistractors(trimmedChosen, allPagesForDoc, page.pageNumber);
+        const distractors = buildDeckGroundedDistractors(
+          trimmedChosen,
+          allPagesForDoc,
+          page.pageNumber,
+          ctx.topicName
+        );
         const options = deterministicShuffle(
           [trimmedChosen, ...distractors],
           page.pageNumber * 31 + results.length * 17
@@ -658,13 +773,13 @@ Return JSON: { "questions": [{ "type": "mcq"|"short_answer", "difficulty": "easy
           topicName: ctx.topicName,
           type: "mcq",
           difficulty: diff,
-          prompt: `Which of the following statements accurately reflects "${ctx.topicName}" as discussed in the lecture?`,
+          prompt: `Which statement accurately reflects "${heading}" (${ctx.topicName}) according to the uploaded ${
+            sourceType === "pptx" ? "slides" : "notes"
+          }?`,
           options,
           correctAnswer: trimmedChosen,
           rubric: null,
-          explanation: `Correct statement directly supported by the lecture notes: "${trimmedChosen}" ${formatCitation(
-            page.pageNumber
-          )}`,
+          explanation: `Correct statement directly supported by ${cite}: "${trimmedChosen}" ${cite}`,
           pageNumber: page.pageNumber,
         });
       }
@@ -687,20 +802,20 @@ export async function gradeShortAnswer(input: {
   correctAnswer: string;
   rubric: string | null;
   pageNumber: number;
+  sourceType?: SourceKind;
 }): Promise<ShortAnswerGrade> {
   const answer = input.userAnswer.trim();
+  const cite = formatCitation(input.pageNumber, input.sourceType);
   if (!answer) {
     return {
       score: 0,
       isCorrect: false,
-      feedback: `No answer provided. Expected key concept: ${input.correctAnswer} ${formatCitation(
-        input.pageNumber
-      )}`,
+      feedback: `No answer provided. Expected key concept: ${input.correctAnswer} ${cite}`,
     };
   }
 
   const raw = await callLLM(
-    `You are a fair academic grader. Score the student's short answer between 0.0 and 1.0 against the reference answer and rubric. Return JSON: { "score": number, "feedback": string }. Always cite [p. ${input.pageNumber}] in feedback.`,
+    `You are a fair academic grader. Score the student's short answer between 0.0 and 1.0 against the reference answer and rubric. Return JSON: { "score": number, "feedback": string }. Always cite ${cite} in feedback.`,
     `Question: ${input.prompt}\nReference Answer: ${input.correctAnswer}\nRubric: ${
       input.rubric ?? "Cover the core idea accurately."
     }\nStudent Answer: ${answer}`,
@@ -714,16 +829,15 @@ export async function gradeShortAnswer(input: {
       return {
         score,
         isCorrect: score >= 0.7,
-        feedback: parsed.feedback.includes("[p.")
+        feedback: /\[(?:p\.|page|slide)/i.test(parsed.feedback)
           ? parsed.feedback.trim()
-          : `${parsed.feedback.trim()} ${formatCitation(input.pageNumber)}`,
+          : `${parsed.feedback.trim()} ${cite}`,
       };
     } catch {
       // fall through
     }
   }
 
-  // Deterministic Demo Mode rubric grader (concept keyword recall + length check)
   const expectedTerms = Array.from(
     new Set([...tokenize(input.correctAnswer), ...tokenize(input.rubric ?? "")])
   );
@@ -746,14 +860,13 @@ export async function gradeShortAnswer(input: {
   const score = Number(rawScore.toFixed(2));
   const isCorrect = score >= 0.65;
 
-  const cite = formatCitation(input.pageNumber);
   if (isCorrect) {
     return {
       score,
       isCorrect: true,
-      feedback: `Strong answer (${Math.round(score * 100)}%). You covered key concepts (${matched
+      feedback: `Strong answer (${Math.round(score * 100)}%). Covered key concepts (${matched
         .slice(0, 4)
-        .join(", ")}) matching the lecture reference ${cite}.`,
+        .join(", ")}) matching the source ${cite}.`,
     };
   }
 
@@ -761,9 +874,7 @@ export async function gradeShortAnswer(input: {
     score,
     isCorrect: false,
     feedback: `Partial/needs review (${Math.round(score * 100)}%). ${
-      matched.length > 0
-        ? `Good mention of: ${matched.slice(0, 3).join(", ")}. `
-        : ""
+      matched.length > 0 ? `Good mention of: ${matched.slice(0, 3).join(", ")}. ` : ""
     }Strengthen your response with: ${missed.slice(0, 4).join(", ")} ${cite}.`,
   };
 }
@@ -772,19 +883,20 @@ export async function gradeShortAnswer(input: {
 
 export async function answerTutorQuestion(input: {
   documentTitle: string;
+  sourceType?: SourceKind;
   pages: IndexedPage[];
   question: string;
   history: Array<{ role: "user" | "assistant"; content: string }>;
 }): Promise<TutorResponse> {
   const status = getProviderStatus();
+  const sourceType: SourceKind = input.sourceType ?? "pdf";
   const maxPage = Math.max(...input.pages.map((p) => p.pageNumber), 1);
   const ranked = rankPagesByQuery(input.pages, input.question, 4);
 
-  // Strict grounding check: if BM25 finds no meaningful lexical match, abstain explicitly
   const topScore = ranked[0]?.score ?? 0;
   const topMatches = ranked[0]?.matchedTerms.length ?? 0;
   const notCoveredMsg =
-    "This topic is not covered in the uploaded material. Try asking about a concept present in your lecture pages, or upload a document covering that subject.";
+    "This topic is not covered in the uploaded material. Try asking about a concept present in your lecture slides, or upload a document covering that subject.";
 
   if (ranked.length === 0 || (topScore < 0.85 && topMatches < 1)) {
     return {
@@ -795,17 +907,18 @@ export async function answerTutorQuestion(input: {
     };
   }
 
+  const label = sourceType === "pptx" ? "Slide" : "Page";
+  const citeFmt = sourceType === "pptx" ? "[Slide X]" : "[p. X]";
   const contextBlock = ranked
-    .map((r) => `[Page ${r.pageNumber}]\n${r.content}`)
+    .map((r) => `[${label} ${r.pageNumber}]\n${r.content}`)
     .join("\n\n---\n\n");
 
-  const systemPrompt = `You are a strictly grounded AI Study Tutor for the document "${input.documentTitle}".
+  const systemPrompt = `You are a strictly grounded AI Study Tutor for "${input.documentTitle}".
 STRICT RULES:
-1. Answer ONLY using facts present in the provided [Page X] excerpts below.
-2. Every factual claim MUST include an inline page citation in exact [p. X] format (e.g., [p. 4]).
-3. Never invent page numbers or bring in outside knowledge.
-4. If the user's question is NOT answered by the provided excerpts, respond strictly with: "${notCoveredMsg}"
-5. Be concise, clear, and structured with bullet points when helpful.
+1. Answer ONLY using facts present in the provided [${label} X] excerpts below.
+2. Every factual claim MUST include an inline citation in exact ${citeFmt} format.
+3. Never invent page/slide numbers or bring in outside knowledge.
+4. If the question is NOT answered by the excerpts, respond strictly with: "${notCoveredMsg}"
 
 SOURCE EXCERPTS:
 ${contextBlock}`;
@@ -838,15 +951,14 @@ ${contextBlock}`;
     };
   }
 
-  // Deterministic Demo Mode grounded answer synthesizing the best-matched sentences with exact [p. X] citations
   const citedSet = new Set<number>();
   const bullets: string[] = [];
 
   for (const page of ranked.slice(0, 3)) {
     if (page.score < 0.65 && bullets.length > 0) continue;
-    const sentences = extractSentences(page.content);
+    const lines = extractAllSlideLines(page.content);
     const termSet = page.matchedTerms.map((t) => t.toLowerCase());
-    const scoredSentences = sentences
+    const scoredLines = lines
       .map((s) => {
         const sl = s.toLowerCase();
         const hits = termSet.filter((t) => sl.includes(t)).length;
@@ -855,12 +967,12 @@ ${contextBlock}`;
       .filter((x) => x.hits > 0)
       .sort((a, b) => b.hits - a.hits);
 
-    const best = scoredSentences.slice(0, 2);
+    const best = scoredLines.slice(0, 2);
     if (best.length === 0) continue;
 
     citedSet.add(page.pageNumber);
     for (const item of best) {
-      bullets.push(`- ${item.sentence} ${formatCitation(page.pageNumber)}`);
+      bullets.push(`- ${item.sentence} ${formatCitation(page.pageNumber, sourceType)}`);
     }
   }
 
@@ -875,11 +987,11 @@ ${contextBlock}`;
 
   const citedPages = Array.from(citedSet).sort((a, b) => a - b);
   const intro = `Based on the uploaded lecture material (${citedPages
-    .map((p) => formatCitation(p))
+    .map((p) => formatCitation(p, sourceType))
     .join(", ")}), here is what the document states:`;
 
   return {
-    answer: `${intro}\n\n${bullets.join("\n")}\n\nClick any page citation pill above to inspect the exact source excerpt.`,
+    answer: `${intro}\n\n${bullets.join("\n")}\n\nClick any citation pill above to inspect the exact source excerpt.`,
     citedPages,
     covered: true,
     provider: "demo",

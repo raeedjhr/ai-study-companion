@@ -20,6 +20,7 @@ model Document {
   pages         DocumentPage[]
   topics        Topic[]
   cornellNote   CornellNote?
+  studyTrick    StudyTrick?
   flashcards    Flashcard[]
   examQuestions ExamQuestion[]
   chatMessages  ChatMessage[]
@@ -68,6 +69,18 @@ model CornellNote {
   document   Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
 }
 
+model StudyTrick {
+  id              String   @id @default(cuid())
+  documentId      String   @unique
+  acronymsJson    String
+  studyPlanJson   String
+  memoryHooksJson String
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  document        Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+}
+
 model Flashcard {
   id             String    @id @default(cuid())
   documentId     String
@@ -97,6 +110,9 @@ model ExamAttempt {
   id                String         @id @default(cuid())
   title             String
   mode              String         // "timed" | "adaptive"
+  scopeMode         String         @default("topic_focus") // "all_slides" | "slide_range" | "topic_focus"
+  slideStart        Int?
+  slideEnd          Int?
   documentIdsJson   String
   focusTopicId      String?
   questionCount     Int

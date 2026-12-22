@@ -255,10 +255,13 @@ export function DashboardView({
                     }}
                     contentStyle={{
                       borderRadius: "12px",
-                      border: "1px solid #e2e8f0",
-                      backgroundColor: "rgba(255,255,255,0.96)",
+                      border: "1px solid #cbd5e1",
+                      backgroundColor: "rgba(255,255,255,0.98)",
+                      color: "#0f172a",
                       fontSize: "12px",
                     }}
+                    itemStyle={{ color: "#312e81", fontWeight: 600 }}
+                    labelStyle={{ color: "#0f172a", fontWeight: 700 }}
                   />
                 </RadarChart>
               </ResponsiveContainer>
@@ -318,10 +321,13 @@ export function DashboardView({
                     }}
                     contentStyle={{
                       borderRadius: "12px",
-                      border: "1px solid #e2e8f0",
-                      backgroundColor: "rgba(255,255,255,0.96)",
+                      border: "1px solid #cbd5e1",
+                      backgroundColor: "rgba(255,255,255,0.98)",
+                      color: "#0f172a",
                       fontSize: "12px",
                     }}
+                    itemStyle={{ color: "#312e81", fontWeight: 600 }}
+                    labelStyle={{ color: "#0f172a", fontWeight: 700 }}
                   />
                   <Area
                     type="monotone"

@@ -6,7 +6,9 @@ import {
   extractTopics,
   generateCornellNotes,
   generateFlashcards,
+  generateStudyTricks,
 } from "@/lib/ai";
+import type { SourceKind } from "@/lib/slideStudyEngine";
 import { isCardDue } from "@/lib/sm2";
 
 const CreateTextDocSchema = z.object({
@@ -134,17 +136,20 @@ export async function POST(req: NextRequest) {
       });
     }
 
-    // Generate topics, Cornell notes, and starter flashcards from page-indexed text
-    const [topics, cornell] = await Promise.all([
-      extractTopics(parsedDoc.title, parsedDoc.pages),
-      generateCornellNotes(parsedDoc.title, parsedDoc.pages),
+    const sourceKind = parsedDoc.sourceType as SourceKind;
+    // Generate topics, 100% slide-grounded Cornell notes, Study Tricks, and starter flashcards
+    const [topics, cornell, tricks] = await Promise.all([
+      extractTopics(parsedDoc.title, parsedDoc.pages, sourceKind),
+      generateCornellNotes(parsedDoc.title, parsedDoc.pages, sourceKind),
+      generateStudyTricks(parsedDoc.title, parsedDoc.pages, sourceKind),
     ]);
 
     const starterCards = await generateFlashcards(
       parsedDoc.title,
       parsedDoc.pages,
       topics,
-      Math.min(12, Math.max(6, topics.length * 2))
+      Math.min(12, Math.max(6, topics.length * 2)),
+      sourceKind
     );
 
     const created = await prisma.$transaction(async (tx) => {
@@ -169,9 +174,17 @@ export async function POST(req: NextRequest) {
               summary: cornell.summary,
             },
           },
+          studyTrick: {
+            create: {
+              acronymsJson: JSON.stringify(tricks.acronyms),
+              studyPlanJson: JSON.stringify(tricks.studyPlan),
+              memoryHooksJson: JSON.stringify(tricks.memoryHooks),
+            },
+          },
         },
       });
 
+      const createdTopics = [];
       const topicIdByName = new Map<string, string>();
       for (const t of topics) {
         const createdTopic = await tx.topic.create({
@@ -182,6 +195,11 @@ export async function POST(req: NextRequest) {
             sourcePagesJson: JSON.stringify(t.sourcePages),
             masteryScore: 0,
           },
+        });
+        createdTopics.push({
+          id: createdTopic.id,
+          name: createdTopic.name,
+          masteryScore: createdTopic.masteryScore,
         });
         topicIdByName.set(t.name.toLowerCase(), createdTopic.id);
       }
@@ -200,22 +218,25 @@ export async function POST(req: NextRequest) {
         });
       }
 
-      return doc;
+      return { doc, createdTopics };
     });
 
     return NextResponse.json(
       {
         document: {
-          id: created.id,
-          title: created.title,
-          fileName: created.fileName,
-          sourceType: created.sourceType,
-          pageCount: created.pageCount,
-          wordCount: created.wordCount,
-          topicCount: topics.length,
+          id: created.doc.id,
+          title: created.doc.title,
+          fileName: created.doc.fileName,
+          sourceType: created.doc.sourceType,
+          pageCount: created.doc.pageCount,
+          wordCount: created.doc.wordCount,
+          topicCount: created.createdTopics.length,
           flashcardCount: starterCards.length,
           dueFlashcardCount: starterCards.length,
           hasCornellNote: true,
+          topics: created.createdTopics,
+          createdAt: created.doc.createdAt,
+          updatedAt: created.doc.updatedAt,
         },
       },
       { status: 201 }

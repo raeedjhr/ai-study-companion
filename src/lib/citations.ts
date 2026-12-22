@@ -12,19 +12,17 @@ export type CitationSegment =
       label: string;
       pageNumber: number;
       valid: boolean;
+      kind: "slide" | "page";
     };
 
 /**
  * Matches citation formats:
- * - [p. 3]
- * - [p.3]
- * - [p. 2, 4]
- * - [p. 2-4] or [p. 2–4]
- * - [Page 3] / [page 3]
- * - [Pages 2-4] / [Pages 2, 5]
+ * - [p. 3], [p.3], [p. 2, 4], [p. 2-4]
+ * - [Page 3], [Pages 2-4]
+ * - [Slide 3], [Slides 2-4], [Slide 2, 5]
  */
 const CITATION_REGEX =
-  /\[\s*(?:p\.?|page|pages)\s*(\d+(?:\s*(?:[-–]|,)\s*\d+)*)\s*\]/gi;
+  /\[\s*(p\.?|page|pages|slide|slides)\s*(\d+(?:\s*(?:[-–]|,)\s*\d+)*)\s*\]/gi;
 
 function expandPageNumbers(spec: string): number[] {
   const nums: number[] = [];
@@ -38,8 +36,7 @@ function expandPageNumbers(spec: string): number[] {
       if (Number.isFinite(start) && Number.isFinite(end)) {
         const lo = Math.min(start, end);
         const hi = Math.max(start, end);
-        // Guard against absurd ranges in malformed text
-        const cap = Math.min(hi, lo + 50);
+        const cap = Math.min(hi, lo + 80);
         for (let i = lo; i <= cap; i++) {
           nums.push(i);
         }
@@ -64,7 +61,7 @@ export function extractCitations(
   let match: RegExpExecArray | null;
   while ((match = CITATION_REGEX.exec(text)) !== null) {
     rawMatches.push(match[0]);
-    const pages = expandPageNumbers(match[1]);
+    const pages = expandPageNumbers(match[2]);
     for (const p of pages) {
       if (p >= 1 && p <= maxPage) {
         validSet.add(p);
@@ -83,7 +80,7 @@ export function extractCitations(
 
 /**
  * Splits text into plain text and interactive citation pill segments.
- * Multi-page citations like `[p. 2, 4]` expand into individual clickable pills.
+ * Multi-page citations like `[p. 2, 4]` or `[Slides 2-4]` expand into individual clickable pills.
  */
 export function parseCitationSegments(
   text: string,
@@ -102,26 +99,31 @@ export function parseCitationSegments(
       });
     }
 
-    const pages = expandPageNumbers(match[1]);
+    const prefix = match[1].toLowerCase();
+    const kind: "slide" | "page" = prefix.startsWith("slide") ? "slide" : "page";
+    const pages = expandPageNumbers(match[2]);
+
     if (pages.length === 1) {
       const p = pages[0];
       const valid = maxPage === undefined ? p >= 1 : p >= 1 && p <= maxPage;
       segments.push({
         type: "citation",
         raw: match[0],
-        label: `p. ${p}`,
+        label: kind === "slide" ? `Slide ${p}` : `p. ${p}`,
         pageNumber: p,
         valid,
+        kind,
       });
     } else {
       pages.forEach((p, idx) => {
         const valid = maxPage === undefined ? p >= 1 : p >= 1 && p <= maxPage;
         segments.push({
           type: "citation",
-          raw: `[p. ${p}]`,
-          label: `p. ${p}`,
+          raw: kind === "slide" ? `[Slide ${p}]` : `[p. ${p}]`,
+          label: kind === "slide" ? `Slide ${p}` : `p. ${p}`,
           pageNumber: p,
           valid,
+          kind,
         });
         if (idx < pages.length - 1) {
           segments.push({ type: "text", text: " " });
@@ -142,6 +144,10 @@ export function parseCitationSegments(
   return segments;
 }
 
-export function formatCitation(pageNumber: number): string {
-  return `[p. ${Math.max(1, Math.floor(pageNumber))}]`;
+export function formatCitation(
+  pageNumber: number,
+  sourceType?: "pdf" | "pptx" | "text"
+): string {
+  const num = Math.max(1, Math.floor(pageNumber));
+  return sourceType === "pptx" ? `[Slide ${num}]` : `[p. ${num}]`;
 }

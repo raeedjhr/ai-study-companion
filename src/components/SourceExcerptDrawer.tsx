@@ -16,6 +16,7 @@ interface SourceExcerptDrawerProps {
   open: boolean;
   documentId: string | null;
   documentTitle?: string;
+  sourceType?: "pdf" | "pptx" | "text";
   initialPageNumber: number;
   highlightQuery?: string;
   onClose: () => void;
@@ -26,10 +27,11 @@ function highlightMatches(text: string, query: string): React.ReactNode {
   if (!trimmed || trimmed.length < 2) return text;
 
   const escaped = trimmed.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const regex = new RegExp(`(${escaped})`, "gi");
-  const parts = text.split(regex);
+  const splitRegex = new RegExp(`(${escaped})`, "gi");
+  const lowerQuery = trimmed.toLowerCase();
+  const parts = text.split(splitRegex);
   return parts.map((part, idx) =>
-    regex.test(part) ? (
+    part.toLowerCase() === lowerQuery ? (
       <mark
         key={idx}
         className="rounded bg-amber-200 px-0.5 text-slate-900 dark:bg-amber-500/40 dark:text-amber-100"
@@ -46,6 +48,7 @@ export function SourceExcerptDrawer({
   open,
   documentId,
   documentTitle,
+  sourceType,
   initialPageNumber,
   highlightQuery = "",
   onClose,
@@ -53,6 +56,7 @@ export function SourceExcerptDrawer({
   const [pages, setPages] = useState<DocumentPageDTO[]>([]);
   const [loadedDocId, setLoadedDocId] = useState<string | null>(null);
   const [loadedTitle, setLoadedTitle] = useState<string>("");
+  const [loadedSourceType, setLoadedSourceType] = useState<"pdf" | "pptx" | "text">("pdf");
   const [loading, setLoading] = useState(false);
   const [activePage, setActivePage] = useState(initialPageNumber);
   const [search, setSearch] = useState(highlightQuery);
@@ -71,6 +75,7 @@ export function SourceExcerptDrawer({
 
     let cancelled = false;
     setLoading(true);
+    setPages([]);
     studyFetch(`/api/documents/${documentId}`)
       .then((res) => res.json())
       .then((data) => {
@@ -78,6 +83,7 @@ export function SourceExcerptDrawer({
         if (data.document?.pages) {
           setPages(data.document.pages);
           setLoadedTitle(data.document.title ?? "");
+          setLoadedSourceType(data.document.sourceType ?? "pdf");
           setLoadedDocId(documentId);
         }
       })
@@ -104,6 +110,10 @@ export function SourceExcerptDrawer({
 
   if (!open) return null;
 
+  const effectiveType = sourceType || loadedSourceType;
+  const unitFull = effectiveType === "pptx" ? "Slide" : "Page";
+  const unitShort = effectiveType === "pptx" ? "Slide" : "p.";
+
   const currentPage =
     pages.find((p) => p.pageNumber === activePage) ?? pages[0] ?? null;
   const currentIdx = currentPage
@@ -119,7 +129,7 @@ export function SourceExcerptDrawer({
           <div className="min-w-0 pr-3">
             <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-indigo-600 dark:text-indigo-400">
               <FileText className="h-3.5 w-3.5" />
-              Source Excerpt
+              Source {unitFull} Excerpt
             </div>
             <h3 className="mt-1 truncate text-sm font-semibold text-slate-900 dark:text-slate-100">
               {documentTitle || loadedTitle || "Uploaded Document"}
@@ -149,7 +159,7 @@ export function SourceExcerptDrawer({
                 <ChevronLeft className="h-3.5 w-3.5" /> Prev
               </button>
               <span className="rounded-md bg-indigo-100 px-2.5 py-1 text-xs font-semibold text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
-                Page {currentPage?.pageNumber ?? activePage} of {pages.length || "?"}
+                {unitFull} {currentPage?.pageNumber ?? activePage} of {pages.length || "?"}
               </span>
               <button
                 type="button"
@@ -176,18 +186,18 @@ export function SourceExcerptDrawer({
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Highlight phrase on this page…"
+              placeholder={`Highlight phrase on this ${unitFull.toLowerCase()}…`}
               className="w-full rounded-lg border border-slate-200 bg-white py-1.5 pl-8 pr-3 text-xs text-slate-800 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
             />
           </div>
         </div>
 
-        {/* Page body */}
+        {/* Body */}
         <div className="flex-1 overflow-y-auto px-5 py-4">
           {loading ? (
             <div className="flex h-40 items-center justify-center gap-2 text-sm text-slate-500">
               <Loader2 className="h-4 w-4 animate-spin" />
-              Loading page excerpt…
+              Loading {unitFull.toLowerCase()} excerpt…
             </div>
           ) : currentPage ? (
             <div className="rounded-xl border border-indigo-200/80 bg-indigo-50/30 p-4 text-sm leading-relaxed text-slate-800 whitespace-pre-wrap dark:border-indigo-900/60 dark:bg-indigo-950/20 dark:text-slate-200">
@@ -195,12 +205,12 @@ export function SourceExcerptDrawer({
             </div>
           ) : (
             <div className="rounded-xl border border-dashed border-slate-300 p-6 text-center text-sm text-slate-500 dark:border-slate-700 dark:text-slate-400">
-              Page excerpt unavailable.
+              {unitFull} excerpt unavailable.
             </div>
           )}
         </div>
 
-        {/* Page pills footer */}
+        {/* Footer quick pills */}
         {pages.length > 1 && (
           <div className="flex items-center gap-1.5 overflow-x-auto border-t border-slate-200 px-5 py-3 dark:border-slate-800">
             {pages.map((p) => (
@@ -214,7 +224,7 @@ export function SourceExcerptDrawer({
                     : "bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
                 }`}
               >
-                p. {p.pageNumber}
+                {unitShort} {p.pageNumber}
               </button>
             ))}
           </div>

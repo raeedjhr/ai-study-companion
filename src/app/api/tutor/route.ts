@@ -78,6 +78,7 @@ export async function POST(req: NextRequest) {
 
     const tutorReply = await answerTutorQuestion({
       documentTitle: doc.title,
+      sourceType: (doc.sourceType as "pdf" | "pptx" | "text") || "pdf",
       pages: doc.pages,
       question: validated.data.message,
       history: doc.chatMessages.map((m) => ({

@@ -13,7 +13,7 @@ interface CitationTextProps {
 
 /**
  * Renders inline text with bold markdown (**text**) support and turns every
- * `[p. X]` citation into an interactive clickable pill badge.
+ * `[p. X]` or `[Slide X]` citation into an interactive clickable pill badge.
  */
 export function CitationText({
   text,
@@ -49,6 +49,7 @@ export function CitationText({
         }
 
         const interactive = seg.valid && Boolean(onCitationClick);
+        const unitName = seg.kind === "slide" ? "Slide" : "Page";
         return (
           <button
             key={idx}
@@ -61,8 +62,8 @@ export function CitationText({
             }}
             title={
               seg.valid
-                ? `View source excerpt from Page ${seg.pageNumber}`
-                : `Page ${seg.pageNumber} is outside this document's range`
+                ? `View source excerpt from ${unitName} ${seg.pageNumber}`
+                : `${unitName} ${seg.pageNumber} is outside this document's range`
             }
             className={`mx-0.5 inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 align-baseline text-[11px] font-semibold transition-colors ${
               seg.valid

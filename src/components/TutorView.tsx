@@ -18,13 +18,14 @@ import type { ChatMessageDTO } from "@/types/study";
 interface TutorViewProps {
   documentId: string;
   documentTitle: string;
+  sourceType?: "pdf" | "pptx" | "text";
   maxPage: number;
   onOpenCitation: (pageNumber: number) => void;
 }
 
 const STARTER_PROMPTS = [
   "Summarize the most important concepts for an exam.",
-  "Explain overfitting vs underfitting from the notes.",
+  "What are the key differences or comparisons in this deck?",
   "What formulas or definitions appear in the lecture?",
   "How do I bake sourdough bread? (tests strict grounding)",
 ];
@@ -32,9 +33,13 @@ const STARTER_PROMPTS = [
 export function TutorView({
   documentId,
   documentTitle,
+  sourceType = "pdf",
   maxPage,
   onOpenCitation,
 }: TutorViewProps) {
+  const unitFull = sourceType === "pptx" ? "Slide" : "Page";
+  const unitPlural = sourceType === "pptx" ? "slides" : "pages";
+  const citeHint = sourceType === "pptx" ? "[Slide X]" : "[p. X]";
   const { notify } = useToast();
   const [messages, setMessages] = useState<ChatMessageDTO[]>([]);
   const [loading, setLoading] = useState(true);
@@ -132,7 +137,7 @@ export function TutorView({
               </span>
             </div>
             <p className="truncate text-[11px] text-slate-500 dark:text-slate-400">
-              Source: {documentTitle} ({maxPage} indexed pages)
+              Source: {documentTitle} ({maxPage} indexed {unitPlural})
             </p>
           </div>
         </div>
@@ -162,7 +167,7 @@ export function TutorView({
               Ask anything about your lecture
             </h3>
             <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-              Every factual claim cites exact <strong className="text-indigo-600 dark:text-indigo-400">[p. X]</strong> pages retrieved via BM25 ranking. Off-topic questions are politely declined.
+              Every factual claim cites exact <strong className="text-indigo-600 dark:text-indigo-400">{citeHint}</strong> {unitPlural} retrieved via BM25 ranking. Off-topic questions are politely declined.
             </p>
             <div className="mt-5 grid w-full grid-cols-1 gap-2 sm:grid-cols-2">
               {STARTER_PROMPTS.map((prompt) => (
@@ -229,7 +234,7 @@ export function TutorView({
                           className="inline-flex items-center gap-1 rounded-md border border-indigo-200 bg-white px-1.5 py-0.5 text-[10px] font-semibold text-indigo-700 hover:bg-indigo-50 dark:border-indigo-800 dark:bg-slate-900 dark:text-indigo-300"
                         >
                           <BookOpen className="h-2.5 w-2.5" />
-                          Page {p}
+                          {unitFull} {p}
                         </button>
                       ))}
                     </div>

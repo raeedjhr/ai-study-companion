@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/db";
 import { generateCornellNotes } from "@/lib/ai";
+import type { SourceKind } from "@/lib/slideStudyEngine";
 
 const UpdateCornellSchema = z.object({
   cues: z.array(
@@ -14,7 +15,9 @@ const UpdateCornellSchema = z.object({
   notes: z.array(
     z.object({
       heading: z.string().trim().min(1),
+      pageNumber: z.number().int().min(1).optional(),
       bullets: z.array(z.string().trim().min(1)),
+      extraExplanation: z.string().optional(),
     })
   ),
   summary: z.string().trim().min(1),
@@ -73,7 +76,11 @@ export async function POST(
       return NextResponse.json({ error: "Document not found." }, { status: 404 });
     }
 
-    const generated = await generateCornellNotes(doc.title, doc.pages);
+    const generated = await generateCornellNotes(
+      doc.title,
+      doc.pages,
+      (doc.sourceType as SourceKind) || "pdf"
+    );
 
     const saved = await prisma.cornellNote.upsert({
       where: { documentId: doc.id },

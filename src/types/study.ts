@@ -60,7 +60,9 @@ export interface CornellCue {
 
 export interface CornellNoteSection {
   heading: string;
+  pageNumber?: number;
   bullets: string[];
+  extraExplanation?: string;
 }
 
 export interface CornellNoteDTO {
@@ -69,6 +71,54 @@ export interface CornellNoteDTO {
   cues: CornellCue[];
   notes: CornellNoteSection[];
   summary: string;
+  updatedAt: string;
+}
+
+export interface StudyAcronymEntry {
+  letter: string;
+  term: string;
+  pageNumber: number;
+}
+
+export interface StudyAcronym {
+  acronym: string;
+  title: string;
+  mnemonicPhrase: string;
+  entries: StudyAcronymEntry[];
+  sourcePages: number[];
+}
+
+export interface StudyPlanStep {
+  phase: string;
+  rangeLabel: string;
+  pageNumbers: number[];
+  goal: string;
+}
+
+export interface ExamTrap {
+  label: string;
+  detail: string;
+  pageNumber: number;
+}
+
+export interface MemoryHook {
+  concept: string;
+  slideDefinition: string;
+  memoryAid: string;
+  pageNumber: number;
+}
+
+export interface StudyTricksDTO {
+  id: string;
+  documentId: string;
+  acronyms: StudyAcronym[];
+  studyPlan: {
+    recommendedOrder: StudyPlanStep[];
+    activeRecallSteps: string[];
+    spacedRepetitionTip: string;
+    examTraps: ExamTrap[];
+  };
+  memoryHooks: MemoryHook[];
   updatedAt: string;
 }
 
@@ -90,6 +140,8 @@ export interface FlashcardDTO {
   topic: { id: string; name: string } | null;
   document: { id: string; title: string; pageCount: number };
 }
+
+export type ExamScopeMode = "all_slides" | "slide_range" | "topic_focus";
 
 export interface ExamQuestionDTO {
   id: string;
@@ -117,6 +169,9 @@ export interface ExamAttemptDTO {
   id: string;
   title: string;
   mode: "timed" | "adaptive";
+  scopeMode?: ExamScopeMode;
+  slideStart?: number | null;
+  slideEnd?: number | null;
   documentIds: string[];
   documentTitles?: string[];
   focusTopicId: string | null;
@@ -185,4 +240,4 @@ export interface ChatMessageDTO {
   createdAt: string;
 }
 
-export type ActiveTab = "dashboard" | "cornell" | "flashcards" | "exam" | "tutor";
+export type ActiveTab = "dashboard" | "cornell" | "tricks" | "flashcards" | "exam" | "tutor";

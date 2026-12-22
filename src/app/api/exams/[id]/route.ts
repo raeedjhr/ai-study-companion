@@ -21,6 +21,9 @@ function formatExamAttempt(attempt: {
   id: string;
   title: string;
   mode: string;
+  scopeMode: string;
+  slideStart: number | null;
+  slideEnd: number | null;
   documentIdsJson: string;
   focusTopicId: string | null;
   questionCount: number;
@@ -59,6 +62,9 @@ function formatExamAttempt(attempt: {
     id: attempt.id,
     title: attempt.title,
     mode: attempt.mode,
+    scopeMode: attempt.scopeMode,
+    slideStart: attempt.slideStart,
+    slideEnd: attempt.slideEnd,
     documentIds: JSON.parse(attempt.documentIdsJson || "[]") as string[],
     focusTopicId: attempt.focusTopicId,
     questionCount: attempt.questionCount,

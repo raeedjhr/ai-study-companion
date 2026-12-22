@@ -70,6 +70,7 @@ export function FlashcardsView({
 
   useEffect(() => {
     loadCards();
+    setTopicFilter("all");
     setCurrentIndex(0);
     setFlipped(false);
   }, [loadCards]);
