@@ -1,0 +1,154 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Document {
+  id            String         @id @default(cuid())
+  title         String
+  fileName      String?
+  sourceType    String         // "pdf" | "pptx" | "text"
+  pageCount     Int
+  wordCount     Int
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+
+  pages         DocumentPage[]
+  topics        Topic[]
+  cornellNote   CornellNote?
+  flashcards    Flashcard[]
+  examQuestions ExamQuestion[]
+  chatMessages  ChatMessage[]
+}
+
+model DocumentPage {
+  id         String   @id @default(cuid())
+  documentId String
+  pageNumber Int
+  content    String
+  wordCount  Int
+
+  document   Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+
+  @@unique([documentId, pageNumber])
+  @@index([documentId])
+}
+
+model Topic {
+  id              String         @id @default(cuid())
+  documentId      String
+  name            String
+  description     String
+  masteryScore    Float          @default(0)
+  sourcePagesJson String         @default("[]")
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  document        Document       @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  flashcards      Flashcard[]
+  examQuestions   ExamQuestion[]
+
+  @@unique([documentId, name])
+  @@index([documentId])
+}
+
+model CornellNote {
+  id         String   @id @default(cuid())
+  documentId String   @unique
+  cuesJson   String
+  notesJson  String
+  summary    String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  document   Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+}
+
+model Flashcard {
+  id             String    @id @default(cuid())
+  documentId     String
+  topicId        String?
+  front          String
+  back           String
+  pageNumber     Int
+  repetitions    Int       @default(0)
+  interval       Int       @default(0)
+  easeFactor     Float     @default(2.5)
+  nextReviewDate DateTime  @default(now())
+  lastReviewedAt DateTime?
+  totalReviews   Int       @default(0)
+  correctReviews Int       @default(0)
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  document       Document  @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  topic          Topic?    @relation(fields: [topicId], references: [id], onDelete: SetNull)
+
+  @@index([documentId])
+  @@index([topicId])
+  @@index([nextReviewDate])
+}
+
+model ExamAttempt {
+  id                String         @id @default(cuid())
+  title             String
+  mode              String         // "timed" | "adaptive"
+  documentIdsJson   String
+  focusTopicId      String?
+  questionCount     Int
+  durationSeconds   Int
+  remainingSeconds  Int?
+  status            String         @default("in_progress") // "in_progress" | "completed"
+  scorePercent      Float?
+  correctCount      Int            @default(0)
+  currentDifficulty String         @default("medium")
+  startedAt         DateTime       @default(now())
+  completedAt       DateTime?
+
+  questions         ExamQuestion[]
+}
+
+model ExamQuestion {
+  id            String      @id @default(cuid())
+  examAttemptId String
+  documentId    String
+  topicId       String?
+  orderIndex    Int
+  type          String      // "mcq" | "short_answer"
+  difficulty    String      // "easy" | "medium" | "hard"
+  prompt        String
+  optionsJson   String?
+  correctAnswer String
+  rubric        String?
+  explanation   String
+  pageNumber    Int
+  userAnswer    String?
+  isFlagged     Boolean     @default(false)
+  isCorrect     Boolean?
+  aiFeedback    String?
+  score         Float?
+
+  examAttempt   ExamAttempt @relation(fields: [examAttemptId], references: [id], onDelete: Cascade)
+  document      Document    @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  topic         Topic?      @relation(fields: [topicId], references: [id], onDelete: SetNull)
+
+  @@index([examAttemptId])
+  @@index([topicId])
+}
+
+model ChatMessage {
+  id             String   @id @default(cuid())
+  documentId     String
+  role           String   // "user" | "assistant"
+  content        String
+  citedPagesJson String   @default("[]")
+  createdAt      DateTime @default(now())
+
+  document       Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+
+  @@index([documentId])
+}
