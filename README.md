@@ -1,6 +1,12 @@
 # AI Study Companion & Exam Simulator (StudyPilot AI)
 
+**Live Demo (Free GitHub Pages):** [https://raeedjhr.github.io/ai-study-companion/](https://raeedjhr.github.io/ai-study-companion/)
+
 A full-stack Next.js study workspace that transforms lecture PDFs, PowerPoint slides (`.pptx`), and pasted Markdown/raw notes into an interactive, page-cited learning environment.
+
+> **Deployment Modes:**
+> - **GitHub Pages Live Demo** (`NEXT_PUBLIC_STATIC_MODE=true`): Runs 100% client-side with `localStorage` persistence, pre-loaded CS229 ML lecture data, `.pptx`/`.md`/`.txt`/paste ingestion, SM-2 flashcards, adaptive exams, Weak-Topic Radar, and page-cited AI Tutor.
+> - **Full-Stack Server Mode** (local / Railway / Render): Uses Next.js Route Handlers + Prisma + SQLite + server-side `pdf-parse` + optional live OpenAI/Gemini AI providers.
 
 Built with **Next.js (App Router)**, **TypeScript (strict mode)**, **Tailwind CSS**, **Prisma + SQLite**, **Recharts**, and **Vitest**.
 

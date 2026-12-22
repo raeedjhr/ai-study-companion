@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { studyFetch } from "@/lib/studyApi";
 import {
   Download,
   Printer,
@@ -49,7 +50,7 @@ export function CornellNotesView({
     let cancelled = false;
     setLoading(true);
     setEditing(false);
-    fetch(`/api/documents/${documentId}/cornell`)
+    studyFetch(`/api/documents/${documentId}/cornell`)
       .then((res) => res.json())
       .then((data) => {
         if (cancelled) return;
@@ -77,7 +78,7 @@ export function CornellNotesView({
   const handleSave = async () => {
     try {
       setSaving(true);
-      const res = await fetch(`/api/documents/${documentId}/cornell`, {
+      const res = await studyFetch(`/api/documents/${documentId}/cornell`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -106,7 +107,7 @@ export function CornellNotesView({
   const handleRegenerate = async () => {
     try {
       setRegenerating(true);
-      const res = await fetch(`/api/documents/${documentId}/cornell`, {
+      const res = await studyFetch(`/api/documents/${documentId}/cornell`, {
         method: "POST",
       });
       const data = await res.json();

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import { studyFetch } from "@/lib/studyApi";
 import {
   Clock,
   Flag,
@@ -85,7 +86,7 @@ export function ExamSimulatorView({
   const loadHistory = useCallback(async () => {
     setLoadingHistory(true);
     try {
-      const res = await fetch("/api/exams");
+      const res = await studyFetch("/api/exams");
       const data = await res.json();
       setExams(data.exams ?? []);
     } catch {
@@ -121,7 +122,7 @@ export function ExamSimulatorView({
       }
       try {
         setCreating(true);
-        const res = await fetch("/api/exams", {
+        const res = await studyFetch("/api/exams", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(opts),
@@ -170,7 +171,7 @@ export function ExamSimulatorView({
       if (!activeExam || submitting || activeExam.status === "completed") return;
       try {
         setSubmitting(true);
-        const res = await fetch(`/api/exams/${activeExam.id}/submit`, {
+        const res = await studyFetch(`/api/exams/${activeExam.id}/submit`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -223,7 +224,7 @@ export function ExamSimulatorView({
 
   const openPastExam = async (id: string) => {
     try {
-      const res = await fetch(`/api/exams/${id}`);
+      const res = await studyFetch(`/api/exams/${id}`);
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Failed to load exam.");
       const exam: ExamAttemptDTO = data.exam;
@@ -245,7 +246,7 @@ export function ExamSimulatorView({
 
   const deletePastExam = async (id: string) => {
     try {
-      const res = await fetch(`/api/exams/${id}`, { method: "DELETE" });
+      const res = await studyFetch(`/api/exams/${id}`, { method: "DELETE" });
       if (!res.ok) throw new Error("Delete failed.");
       setExams((prev) => prev.filter((e) => e.id !== id));
       notify("Exam attempt removed.", "info");
@@ -263,7 +264,7 @@ export function ExamSimulatorView({
     }
     try {
       setCheckingAdaptive(true);
-      const res = await fetch(`/api/exams/${activeExam.id}`, {
+      const res = await studyFetch(`/api/exams/${activeExam.id}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef, useState } from "react";
+import { studyFetch } from "@/lib/studyApi";
 import { X, Upload, FileText, Loader2, ClipboardPaste } from "lucide-react";
 import { useToast } from "./ToastProvider";
 import type { DocumentSummary } from "@/types/study";
@@ -66,7 +67,7 @@ export function UploadModal({ open, onClose, onUploaded }: UploadModalProps) {
         const formData = new FormData();
         formData.append("file", file);
         if (title.trim()) formData.append("title", title.trim());
-        res = await fetch("/api/documents", {
+        res = await studyFetch("/api/documents", {
           method: "POST",
           body: formData,
         });
@@ -81,7 +82,7 @@ export function UploadModal({ open, onClose, onUploaded }: UploadModalProps) {
           setSubmitting(false);
           return;
         }
-        res = await fetch("/api/documents", {
+        res = await studyFetch("/api/documents", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ title: title.trim(), rawText: rawText.trim() }),

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
+import { studyFetch } from "@/lib/studyApi";
 import {
   LayoutDashboard,
   FileSpreadsheet,
@@ -86,7 +87,7 @@ export function StudyWorkspace() {
 
   const fetchDocuments = useCallback(async () => {
     try {
-      const res = await fetch("/api/documents");
+      const res = await studyFetch("/api/documents");
       const data = await res.json();
       const list: DocumentSummary[] = data.documents ?? [];
       setDocuments(list);
@@ -104,7 +105,7 @@ export function StudyWorkspace() {
     setLoadingAnalytics(true);
     try {
       const url = docId ? `/api/analytics?documentId=${docId}` : "/api/analytics";
-      const res = await fetch(url);
+      const res = await studyFetch(url);
       const data = await res.json();
       if (res.ok) setAnalytics(data);
     } catch {
@@ -126,7 +127,7 @@ export function StudyWorkspace() {
 
   const handleRenameDoc = async (id: string, title: string) => {
     try {
-      const res = await fetch(`/api/documents/${id}`, {
+      const res = await studyFetch(`/api/documents/${id}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ title }),
@@ -143,7 +144,7 @@ export function StudyWorkspace() {
 
   const handleDeleteDoc = async (id: string) => {
     try {
-      const res = await fetch(`/api/documents/${id}`, { method: "DELETE" });
+      const res = await studyFetch(`/api/documents/${id}`, { method: "DELETE" });
       if (!res.ok) throw new Error("Delete failed.");
       setDocuments((prev) => {
         const next = prev.filter((d) => d.id !== id);

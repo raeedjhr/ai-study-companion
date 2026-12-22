@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import { studyFetch } from "@/lib/studyApi";
 import {
   Send,
   Trash2,
@@ -44,7 +45,7 @@ export function TutorView({
   useEffect(() => {
     let cancelled = false;
     setLoading(true);
-    fetch(`/api/tutor?documentId=${documentId}`)
+    studyFetch(`/api/tutor?documentId=${documentId}`)
       .then((res) => res.json())
       .then((data) => {
         if (!cancelled) setMessages(data.messages ?? []);
@@ -82,7 +83,7 @@ export function TutorView({
     setSending(true);
 
     try {
-      const res = await fetch("/api/tutor", {
+      const res = await studyFetch("/api/tutor", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ documentId, message: trimmed }),
@@ -105,7 +106,7 @@ export function TutorView({
 
   const handleClear = async () => {
     try {
-      await fetch(`/api/tutor?documentId=${documentId}`, { method: "DELETE" });
+      await studyFetch(`/api/tutor?documentId=${documentId}`, { method: "DELETE" });
       setMessages([]);
       notify("Chat history cleared.", "info");
     } catch {

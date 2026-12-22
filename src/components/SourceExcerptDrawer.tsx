@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { studyFetch } from "@/lib/studyApi";
 import {
   X,
   ChevronLeft,
@@ -70,7 +71,7 @@ export function SourceExcerptDrawer({
 
     let cancelled = false;
     setLoading(true);
-    fetch(`/api/documents/${documentId}`)
+    studyFetch(`/api/documents/${documentId}`)
       .then((res) => res.json())
       .then((data) => {
         if (cancelled) return;

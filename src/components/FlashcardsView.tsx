@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { studyFetch } from "@/lib/studyApi";
 import {
   RotateCcw,
   Plus,
@@ -57,7 +58,7 @@ export function FlashcardsView({
   const loadCards = useCallback(async () => {
     setLoading(true);
     try {
-      const res = await fetch(`/api/flashcards?documentId=${documentId}`);
+      const res = await studyFetch(`/api/flashcards?documentId=${documentId}`);
       const data = await res.json();
       setCards(data.flashcards ?? []);
     } catch {
@@ -106,7 +107,7 @@ export function FlashcardsView({
       if (!activeCard || submittingReview) return;
       try {
         setSubmittingReview(true);
-        const res = await fetch(`/api/flashcards/${activeCard.id}/review`, {
+        const res = await studyFetch(`/api/flashcards/${activeCard.id}/review`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ rating }),
@@ -208,12 +209,12 @@ export function FlashcardsView({
       };
 
       const res = editingCard
-        ? await fetch(`/api/flashcards/${editingCard.id}`, {
+        ? await studyFetch(`/api/flashcards/${editingCard.id}`, {
             method: "PATCH",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(payload),
           })
-        : await fetch("/api/flashcards", {
+        : await studyFetch("/api/flashcards", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(payload),
@@ -232,7 +233,7 @@ export function FlashcardsView({
 
   const handleDeleteCard = async (id: string) => {
     try {
-      const res = await fetch(`/api/flashcards/${id}`, { method: "DELETE" });
+      const res = await studyFetch(`/api/flashcards/${id}`, { method: "DELETE" });
       if (!res.ok) throw new Error("Delete failed.");
       setCards((prev) => prev.filter((c) => c.id !== id));
       onDataChanged();
@@ -245,7 +246,7 @@ export function FlashcardsView({
   const handleAutoGenerate = async () => {
     try {
       setGenerating(true);
-      const res = await fetch("/api/flashcards", {
+      const res = await studyFetch("/api/flashcards", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ action: "generate", documentId, count: 6 }),
