@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import {
   BookOpen,
   FileText,
@@ -15,6 +15,7 @@ import {
   Sun,
   Sparkles,
   GraduationCap,
+  Search,
 } from "lucide-react";
 import type { DocumentSummary } from "@/types/study";
 
@@ -33,6 +34,15 @@ interface SidebarProps {
   onCloseMobile?: () => void;
 }
 
+const SUBJECT_BADGE_STYLES: Record<string, string> = {
+  ISP610: "bg-sky-100 text-sky-800 dark:bg-sky-950/80 dark:text-sky-300",
+  ISP611: "bg-violet-100 text-violet-800 dark:bg-violet-950/80 dark:text-violet-300",
+  ISP640: "bg-amber-100 text-amber-800 dark:bg-amber-950/80 dark:text-amber-300",
+  ITT569: "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300",
+  STA416: "bg-rose-100 text-rose-800 dark:bg-rose-950/80 dark:text-rose-300",
+  Custom: "bg-slate-200 text-slate-800 dark:bg-slate-800 dark:text-slate-200",
+};
+
 export function Sidebar({
   documents,
   activeDocId,
@@ -50,6 +60,30 @@ export function Sidebar({
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editTitle, setEditTitle] = useState("");
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedSubject, setSelectedSubject] = useState<string>("ALL");
+
+  const subjects = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const d of documents) {
+      if (d.subject) {
+        counts.set(d.subject, (counts.get(d.subject) ?? 0) + 1);
+      }
+    }
+    return Array.from(counts.entries()).sort((a, b) => a[0].localeCompare(b[0]));
+  }, [documents]);
+
+  const filteredDocs = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return documents.filter((d) => {
+      if (selectedSubject !== "ALL" && d.subject !== selectedSubject) return false;
+      if (q) {
+        const hay = `${d.title} ${d.subject ?? ""} ${d.fileName ?? ""}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }, [documents, selectedSubject, searchQuery]);
 
   const sourceIcon = (type: DocumentSummary["sourceType"]) => {
     if (type === "pdf") return <FileText className="h-4 w-4 text-rose-500 shrink-0" />;
@@ -83,7 +117,7 @@ export function Sidebar({
               StudyPilot AI
             </h1>
             <p className="truncate text-[11px] text-slate-500 dark:text-slate-400">
-              Companion & Exam Sim
+              Sem 5 Study Hub
             </p>
           </div>
         </div>
@@ -98,39 +132,85 @@ export function Sidebar({
         )}
       </div>
 
-      {/* Upload CTA */}
-      <div className="p-3.5">
+      {/* Upload CTA + Search + Subject Filter */}
+      <div className="space-y-2.5 p-3">
         <button
           onClick={() => {
             onOpenUpload();
             onCloseMobile?.();
           }}
-          className="flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 active:scale-[0.99]"
+          className="flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-indigo-700 active:scale-[0.99]"
         >
           <Plus className="h-4 w-4" />
           Upload Lecture / Notes
         </button>
+
+        <div className="relative">
+          <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search notes or subject…"
+            className="w-full rounded-lg border border-slate-200 bg-slate-50 py-1.5 pl-8 pr-3 text-xs text-slate-800 placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+          />
+        </div>
+
+        {subjects.length > 0 && (
+          <div className="flex flex-wrap gap-1">
+            <button
+              type="button"
+              onClick={() => setSelectedSubject("ALL")}
+              className={`rounded-md px-2 py-0.5 text-[10px] font-bold transition ${
+                selectedSubject === "ALL"
+                  ? "bg-indigo-600 text-white"
+                  : "bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300"
+              }`}
+            >
+              All ({documents.length})
+            </button>
+            {subjects.map(([subj, count]) => (
+              <button
+                key={subj}
+                type="button"
+                onClick={() => setSelectedSubject(subj)}
+                className={`rounded-md px-2 py-0.5 text-[10px] font-bold transition ${
+                  selectedSubject === subj
+                    ? "bg-indigo-600 text-white"
+                    : "bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300"
+                }`}
+              >
+                {subj} ({count})
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Document List */}
       <div className="flex-1 overflow-y-auto px-3 pb-4">
-        <div className="mb-2 flex items-center justify-between px-1.5">
+        <div className="mb-1.5 flex items-center justify-between px-1.5">
           <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
-            Study Library ({documents.length})
+            Library ({filteredDocs.length})
           </span>
         </div>
 
-        {documents.length === 0 ? (
+        {filteredDocs.length === 0 ? (
           <div className="rounded-xl border border-dashed border-slate-200 p-4 text-center text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
             <BookOpen className="mx-auto mb-2 h-6 w-6 opacity-50" />
-            No documents yet. Upload a PDF, PPTX, or paste lecture notes to get started.
+            {documents.length === 0
+              ? "No documents yet. Upload a PDF, PPTX, or paste lecture notes to get started."
+              : "No matching documents found."}
           </div>
         ) : (
           <div className="space-y-1.5">
-            {documents.map((doc) => {
+            {filteredDocs.map((doc) => {
               const isActive = doc.id === activeDocId;
               const isEditing = editingId === doc.id;
               const isConfirmDelete = confirmDeleteId === doc.id;
+              const badgeCls =
+                (doc.subject && SUBJECT_BADGE_STYLES[doc.subject]) ||
+                "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300";
 
               return (
                 <div
@@ -180,8 +260,17 @@ export function Sidebar({
                       >
                         <div className="mt-0.5">{sourceIcon(doc.sourceType)}</div>
                         <div className="min-w-0 flex-1">
+                          <div className="flex items-center gap-1.5">
+                            {doc.subject && (
+                              <span
+                                className={`shrink-0 rounded px-1.5 py-0.2 text-[9px] font-bold uppercase ${badgeCls}`}
+                              >
+                                {doc.subject}
+                              </span>
+                            )}
+                          </div>
                           <div
-                            className={`truncate text-xs font-semibold ${
+                            className={`mt-0.5 truncate text-xs font-semibold ${
                               isActive
                                 ? "text-indigo-900 dark:text-indigo-100"
                                 : "text-slate-800 dark:text-slate-200"
@@ -189,9 +278,9 @@ export function Sidebar({
                           >
                             {doc.title}
                           </div>
-                          <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+                          <div className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-[11px] text-slate-500 dark:text-slate-400">
                             <span>
-                              {doc.pageCount} {doc.sourceType === "pptx" ? "slides" : "pg"}
+                              {doc.pageCount} {doc.sourceType === "pptx" ? "sl" : "pg"}
                             </span>
                             <span>•</span>
                             <span>{doc.wordCount.toLocaleString()} w</span>
@@ -205,12 +294,10 @@ export function Sidebar({
                       </button>
 
                       {/* Inline actions */}
-                      <div className="mt-2 flex items-center justify-end gap-1 border-t border-slate-200/60 pt-1.5 opacity-100 transition-opacity sm:opacity-0 sm:group-hover:opacity-100 dark:border-slate-700/50">
+                      <div className="mt-1.5 flex items-center justify-end gap-1 border-t border-slate-200/60 pt-1 opacity-100 transition-opacity sm:opacity-0 sm:group-hover:opacity-100 dark:border-slate-700/50">
                         {isConfirmDelete ? (
                           <div className="flex items-center gap-1.5 text-[11px]">
-                            <span className="text-rose-600 dark:text-rose-400">
-                              Delete?
-                            </span>
+                            <span className="text-rose-600 dark:text-rose-400">Delete?</span>
                             <button
                               onClick={async () => {
                                 await onDeleteDoc(doc.id);
@@ -280,7 +367,11 @@ export function Sidebar({
           className="flex w-full items-center justify-between rounded-lg border border-slate-200 px-3 py-2 text-xs font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
         >
           <span className="flex items-center gap-2">
-            {darkMode ? <Sun className="h-4 w-4 text-amber-400" /> : <Moon className="h-4 w-4 text-indigo-600" />}
+            {darkMode ? (
+              <Sun className="h-4 w-4 text-amber-400" />
+            ) : (
+              <Moon className="h-4 w-4 text-indigo-600" />
+            )}
             {darkMode ? "Light Mode" : "Dark Mode"}
           </span>
           <span className="text-[10px] uppercase tracking-wide text-slate-400">
@@ -293,10 +384,7 @@ export function Sidebar({
 
   return (
     <>
-      {/* Desktop sidebar */}
       <aside className="no-print hidden h-full shrink-0 lg:block">{sidebarContent}</aside>
-
-      {/* Mobile drawer */}
       {mobileOpen && (
         <div className="no-print fixed inset-0 z-40 flex lg:hidden">
           <div className="relative z-10 h-full">{sidebarContent}</div>

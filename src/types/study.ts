@@ -6,6 +6,7 @@ export interface TopicSummary {
 
 export interface DocumentSummary {
   id: string;
+  subject?: string;
   title: string;
   fileName: string | null;
   sourceType: "pdf" | "pptx" | "text";
@@ -38,6 +39,7 @@ export interface TopicDetail {
 
 export interface DocumentDetail {
   id: string;
+  subject?: string;
   title: string;
   fileName: string | null;
   sourceType: "pdf" | "pptx" | "text";
