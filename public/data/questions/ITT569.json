@@ -1,0 +1,1413 @@
+{
+  "itt569-itt569-chapter-1-everything-is-connected-module-": [
+    {
+      "id": "itt569-ch1-q1",
+      "pageNumber": 4,
+      "topicHint": "Digital Transformation Concept",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Understand",
+      "prompt": "A traditional courier company adopts GPS trackers, automated sorting sensors, and mobile booking apps to redesign its delivery model and launch same-hour parcel services. Which concept best describes this shift?",
+      "options": [
+        "Digital transformation",
+        "Local area networking",
+        "Hardware virtualization",
+        "Manual digitization only"
+      ],
+      "correctAnswer": "Digital transformation",
+      "rubric": null,
+      "explanation": "Digital transformation is the application of digital technology to create the platform for business and industry to innovate—not merely converting paper records, but enabling new service models powered by modern digital networks [p. 4]."
+    },
+    {
+      "id": "itt569-ch1-q2",
+      "pageNumber": 8,
+      "topicHint": "Adaptive Smart Devices",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "An autonomous vehicle uses ultrasound sensors, cameras, precision GPS, and onboard computers to react to obstacles and continuously refine its driving parameters from new data. What distinguishes this capability from a basic timed device?",
+      "options": [
+        "It evaluates incoming data and modifies processes dynamically or learns from new parameters",
+        "It stores static factory instructions that remain permanently locked after initial deployment",
+        "It replaces all local sensor inputs with scheduled manual updates from an operator",
+        "It operates strictly inside a personal Bluetooth range without onboard computing power"
+      ],
+      "correctAnswer": "It evaluates incoming data and modifies processes dynamically or learns from new parameters",
+      "rubric": null,
+      "explanation": "When programmed appropriately, smart devices evaluate incoming data to adjust processes \"on the fly,\" and with sufficient data they can learn and adapt their own code based on new parameters [p. 8]."
+    },
+    {
+      "id": "itt569-ch1-q3",
+      "pageNumber": 12,
+      "topicHint": "Fog Computing vs Cloud Computing",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Analysis",
+      "prompt": "A smart factory must filter vibration anomalies from robotic arms in real time before forwarding summarized trends to remote data centers for long-term storage and online applications. Which architectural pairing matches these two responsibilities?",
+      "options": [
+        "Fog computing for edge pre-processing; the Cloud for centralized storage and analysis",
+        "Personal Area Network for remote storage; Local Area Network for global Internet routing",
+        "The Cloud for immediate edge actuation; Bluetooth PAN for multi-region WAN backup",
+        "Local Area Network for online application hosting; Fog computing for multi-layer global peering"
+      ],
+      "correctAnswer": "Fog computing for edge pre-processing; the Cloud for centralized storage and analysis",
+      "rubric": null,
+      "explanation": "Fog computing pre-processes IoT data at the network edge for immediate use, whereas the Cloud comprises connected data centers/servers used to store and analyze data, host online applications, and provide backups [p. 12]."
+    },
+    {
+      "id": "itt569-ch1-q4",
+      "pageNumber": 12,
+      "topicHint": "Network Types Classification",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Remember",
+      "prompt": "Which of the following is NOT an accurate pairing of a network type with its characteristic or example?",
+      "options": [
+        "PAN — a collection of LANs providing inter-LAN and global Internet connectivity",
+        "LAN — a network covering a small geographic area such as a home or small business",
+        "Wireless network — uses electromagnetic waves to carry signals over the network",
+        "The Edge — the physical boundary separating a corporate network from external networks"
+      ],
+      "correctAnswer": "PAN — a collection of LANs providing inter-LAN and global Internet connectivity",
+      "rubric": null,
+      "explanation": "A collection of LANs that provides inter-LAN and Internet connectivity defines a Wide Area Network (WAN), whereas a Personal Area Network (PAN) connects close-range personal devices such as a smartphone to a car via Bluetooth [p. 12]."
+    },
+    {
+      "id": "itt569-ch1-q5",
+      "pageNumber": 21,
+      "topicHint": "Sensors, Controllers, and Actuators",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "In an automated greenhouse, a soil-moisture probe reports dryness to a central unit that decides watering is needed and triggers an electrically operated water valve. Which component acts specifically as the actuator?",
+      "options": [
+        "The electrically operated water valve that converts electrical input into physical opening",
+        "The soil-moisture probe that measures water content in the surrounding greenhouse bed",
+        "The central unit that collects readings and provides Internet connectivity for monitoring",
+        "The remote analytics server that archives weekly moisture statistics for farm managers"
+      ],
+      "correctAnswer": "The electrically operated water valve that converts electrical input into physical opening",
+      "rubric": null,
+      "explanation": "Actuators take electrical input and transform it into physical action, while sensors gather environmental data and controllers collect that data, provide connectivity, and make immediate or forwarded decisions [p. 21]."
+    },
+    {
+      "id": "itt569-ch1-q6",
+      "pageNumber": 24,
+      "topicHint": "Home Gateway Functions",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Understand",
+      "prompt": "Which service is NOT performed by a Home Gateway when managing smart devices on a residential IoT network?",
+      "options": [
+        "Hosting global multi-datacenter backup archives for enterprise customers worldwide",
+        "Providing wireless connectivity and Internet access to connected smart home devices",
+        "Running an always-on IoT registration service for devices inside the local network",
+        "Offering auto-discovery for Things attached over local Ethernet and wireless links"
+      ],
+      "correctAnswer": "Hosting global multi-datacenter backup archives for enterprise customers worldwide",
+      "rubric": null,
+      "explanation": "A Home Gateway serves as the local bridge offering Internet access, wireless connectivity, local logic, an always-on IoT registration service, and auto-discovery for local Ethernet and wireless Things—not global enterprise backup hosting [p. 24]."
+    },
+    {
+      "id": "itt569-ch1-q7",
+      "pageNumber": 19,
+      "topicHint": "Sector Benefits of Connected IoT",
+      "type": "short_answer",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "[4 marks] A city council plans to roll out connected IoT devices across municipal services and partner retail districts. Explain two concrete benefits for Smart Cities and two concrete benefits for the Retail sector.",
+      "options": null,
+      "rubric": "2 marks: Two distinct smart-city benefits (e.g., traffic control, energy efficiency, or environmental monitoring); 2 marks: Two distinct retail benefits (e.g., inventory management, personalized customer experiences, or streamlined transactions).",
+      "correctAnswer": "For Smart Cities, IoT enables automated traffic control to ease congestion, improves energy efficiency (such as adaptive street lighting), and supports environmental monitoring. For Retail, IoT improves real-time inventory management, personalizes customer experiences, and streamlines checkout and payment transactions.",
+      "explanation": "IoT delivers domain-specific value: smart cities focus on traffic control, energy efficiency, and environmental monitoring, whereas retail uses connected devices to manage inventory, personalize experiences, and streamline transactions [p. 19]."
+    },
+    {
+      "id": "itt569-ch1-q8",
+      "pageNumber": 26,
+      "topicHint": "Intent-Based Networking (IBN)",
+      "type": "short_answer",
+      "difficulty": "hard",
+      "bloomLevel": "Analysis",
+      "prompt": "[4 marks] Define Intent-Based Networking (IBN) and illustrate how it enforces a security requirement for a contract employee across a corporate network, contrasting its approach with Artificial Intelligence (AI).",
+      "options": null,
+      "rubric": "2 marks: Accurate distinction between AI (devices able to \"think\"/decide independently) and IBN (software driven by rules, guidelines, or intent that modifies network/security features); 2 marks: Contract-employee example showing intent translated into automatic network-wide device configuration regardless of connection location.",
+      "correctAnswer": "AI refers to devices having the ability to \"think\" on their own, whereas Intent-Based Networking (IBN) provides software with high-level rules, guidelines, or intent so data can automatically modify network infrastructure and security features. For example, if a business declares the intent that a contract employee may access only a specific set of data and applications, the IBN system automatically configures every network device to enforce that restriction no matter where the employee connects.",
+      "explanation": "AI gives devices autonomous reasoning, while IBN translates organizational intent into automated network and security configurations applied consistently across all devices—such as restricting a contractor to approved resources from any access point [p. 26]."
+    }
+  ],
+  "itt569-itt569-chapter-2-everything-becomes-programmable": [
+    {
+      "id": "itt569-ch2-q1",
+      "pageNumber": 6,
+      "topicHint": "System vs Application Software",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Understand",
+      "prompt": "An engineer writes a dashboard program to graph greenhouse humidity readings on a laptop running Linux. How are the laptop OS and the dashboard program classified?",
+      "options": [
+        "Linux is system software mediating hardware; the dashboard is application software for a specific task",
+        "Linux is application software for user tasks; the dashboard is system software controlling hardware",
+        "Both Linux and the dashboard are firmware scripts executing directly without a programming language",
+        "Both Linux and the dashboard are interpreted Python scripts running solely inside a web browser"
+      ],
+      "correctAnswer": "Linux is system software mediating hardware; the dashboard is application software for a specific task",
+      "rubric": null,
+      "explanation": "System software operates between computer hardware and application programs, while application software is created to accomplish a specific task or collection of tasks [p. 6]."
+    },
+    {
+      "id": "itt569-ch2-q2",
+      "pageNumber": 7,
+      "topicHint": "Variable Scope",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Understand",
+      "prompt": "A temperature threshold stored at the top of an IoT monitoring script must be read by both the alarm routine and the logging routine, whereas a temporary conversion value is used only inside one function. Which variable scopes apply?",
+      "options": [
+        "Global variable for the shared threshold; local variable for the single-function conversion value",
+        "Local variable for the shared threshold; global variable for the single-function conversion value",
+        "Static constant for the conversion value; runtime pointer excluded from program execution scope",
+        "Both must be local variables because Python forbids retrieving variables across functions"
+      ],
+      "correctAnswer": "Global variable for the shared threshold; local variable for the single-function conversion value",
+      "rubric": null,
+      "explanation": "Global variables remain in scope throughout program execution and can be retrieved by any part of the program, whereas local variables exist only within the scope of a specific function or procedure [p. 7]."
+    },
+    {
+      "id": "itt569-ch2-q3",
+      "pageNumber": 8,
+      "topicHint": "Control Flow Structures",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "A microcontroller must poll a push-button sensor continuously until the button is pressed, rather than checking it a fixed number of times. Which logic structure is best suited for this task?",
+      "options": [
+        "A WHILE loop that executes as long as the button-released condition remains true",
+        "A FOR loop that increments a counter up to a fixed predetermined maximum value",
+        "An IF-THEN block alone that evaluates the button expression exactly one time",
+        "A static variable assignment that binds the pin value before execution starts"
+      ],
+      "correctAnswer": "A WHILE loop that executes as long as the button-released condition remains true",
+      "rubric": null,
+      "explanation": "A WHILE loop repeats a block of instructions while a Boolean expression remains true, whereas a FOR loop repeats a fixed number of times via a counter and IF-THEN makes a single conditional decision [p. 8]."
+    },
+    {
+      "id": "itt569-ch2-q4",
+      "pageNumber": 19,
+      "topicHint": "Python range() Function",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "A student writes `for i in range(4, 10, 2): print(i)` to sample an IoT sensor at even-second intervals. Which sequence of numbers is printed?",
+      "options": [
+        "4, 6, 8",
+        "4, 6, 8, 10",
+        "2, 4, 6, 8",
+        "4, 5, 6, 7, 8, 9"
+      ],
+      "correctAnswer": "4, 6, 8",
+      "rubric": null,
+      "explanation": "In `range(start, stop, step)`, generation begins at `4`, increments by `2`, and stops before `10` (excluding `10`), producing `4, 6, 8` [p. 19]."
+    },
+    {
+      "id": "itt569-ch2-q5",
+      "pageNumber": 21,
+      "topicHint": "Python Data Structures",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Analysis",
+      "prompt": "You receive two batches of sensor device IDs containing duplicate entries and need to quickly find IDs present in both batches without retaining duplicates. Which Python data type directly supports this?",
+      "options": [
+        "Set, an unordered collection of unique elements supporting intersection and union",
+        "List, a square-bracket sequence that preserves duplicate entries in insertion order",
+        "Tuple, a parenthesized sequence designed to store fixed duplicate-allowed records",
+        "String, an escaped character sequence used primarily to format console printouts"
+      ],
+      "correctAnswer": "Set, an unordered collection of unique elements supporting intersection and union",
+      "rubric": null,
+      "explanation": "Python sets are unordered collections of unique elements created with `{}` or `set()`, designed for membership testing, duplicate removal, and set operations such as intersection, union, difference, and symmetric difference [p. 21]."
+    },
+    {
+      "id": "itt569-ch2-q6",
+      "pageNumber": 31,
+      "topicHint": "IoT Prototyping Platforms",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "A prototype needs a compact single-board computer similar in size and power draw to a Raspberry Pi, but with higher processing power for heavier computation. Which platform from the lecture notes is the best match?",
+      "options": [
+        "Beaglebone single-board computer",
+        "Arduino microcontroller board",
+        "Blockly visual coding workspace",
+        "Meccano mechanical construction set"
+      ],
+      "correctAnswer": "Beaglebone single-board computer",
+      "rubric": null,
+      "explanation": "While Arduino is a simple microcontroller platform for switches/sensors and Raspberry Pi is a full low-cost credit-card-sized computer, the Beaglebone offers greater processing power than the Raspberry Pi in a similar size and power envelope [p. 31]."
+    },
+    {
+      "id": "itt569-ch2-q7",
+      "pageNumber": 22,
+      "topicHint": "Python Dictionaries vs Lists and Tuples",
+      "type": "short_answer",
+      "difficulty": "medium",
+      "bloomLevel": "Analysis",
+      "prompt": "[4 marks] Describe how a Python dictionary stores data and give two reasons why it is well suited for tracking labeled IoT sensor readings (e.g., mapping sensor IDs to values) compared to a plain list.",
+      "options": null,
+      "rubric": "2 marks: Explains dictionary structure (comma-separated elements, unique key paired with a value separated by a colon); 2 marks: Two practical advantages (e.g., direct lookup by meaningful unique key instead of numeric index; elements can be easily accessed, updated, and deleted as readings change).",
+      "correctAnswer": "A Python dictionary stores comma-separated elements where each item pairs a unique key with a value separated by a colon. Unlike a list accessed by positional index, a dictionary lets IoT code look up readings directly by unique sensor label and easily access, update, or delete individual sensor entries as new values arrive.",
+      "explanation": "Dictionaries organize elements as `key: value` pairs with unique keys separated from values by a colon, allowing direct access, updates, and deletions for labeled runtime data [p. 22]."
+    },
+    {
+      "id": "itt569-ch2-q8",
+      "pageNumber": 29,
+      "topicHint": "Prototyping & Crowdfunding Platforms",
+      "type": "short_answer",
+      "difficulty": "easy",
+      "bloomLevel": "Understand",
+      "prompt": "[4 marks] After building an IoT prototype, an inventor seeks funding online. Distinguish between Kickstarter, Indiegogo, and Crowdfunder in terms of the types of projects or funding models they support.",
+      "options": null,
+      "rubric": "1 mark: Kickstarter (creative projects from films/games to tech gadgets); 1 mark: Indiegogo (flexible funding options, broader range including charitable causes); 2 marks: Crowdfunder (equity crowdfunding connecting startups with investors).",
+      "correctAnswer": "Kickstarter is best known for funding creative projects ranging from films and games to tech gadgets. Indiegogo offers more flexible funding options and supports a broader range of campaigns, including charitable causes. Crowdfunder focuses on equity crowdfunding by connecting startups directly with investors.",
+      "explanation": "Online crowdfunding platforms serve different stages and goals: Kickstarter targets creative/tech projects, Indiegogo adds flexible funding and broader campaigns including charities, and Crowdfunder emphasizes equity investment for startups [p. 29]."
+    }
+  ],
+  "itt569-itt569-chapter-3-everything-generates-data-modul": [
+    {
+      "id": "itt569-ch3-q1",
+      "pageNumber": 4,
+      "topicHint": "Three Vs of Big Data",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Understand",
+      "prompt": "An autonomous vehicle fleet generates 4,000 Gb per car daily across camera video streams, LiDAR point clouds, and tabular GPS logs arriving continuously. Which Big Data characteristic specifically captures the diverse formats of these datasets?",
+      "options": [
+        "Variety",
+        "Volume",
+        "Velocity",
+        "Redundancy"
+      ],
+      "correctAnswer": "Variety",
+      "rubric": null,
+      "explanation": "Big Data is defined by volume (sheer storage size), velocity (exponential rate of generation/growth), and variety (data generated in different formats such as video, text, and sensor streams) [p. 4]."
+    },
+    {
+      "id": "itt569-ch3-q2",
+      "pageNumber": 8,
+      "topicHint": "Big Data Storage Challenges",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Analysis",
+      "prompt": "A retail enterprise accidentally saves multiple identical copies of POS sensor logs across several clusters, rapidly exhausting disk capacity and ballooning storage bills. Which Big Data storage challenge does this illustrate?",
+      "options": [
+        "Redundancy",
+        "Access control",
+        "Data mining",
+        "Horizontal scaling"
+      ],
+      "correctAnswer": "Redundancy",
+      "rubric": null,
+      "explanation": "Redundancy occurs when duplicated data consumes excessive storage space and inflates costs rapidly—distinct from management, security, analytics, and access challenges [p. 8]."
+    },
+    {
+      "id": "itt569-ch3-q3",
+      "pageNumber": 9,
+      "topicHint": "Edge Pre-processing Advantages",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Understand",
+      "prompt": "Why does fog computing reduce network bandwidth consumption compared with streaming every raw IoT sensor reading straight to the cloud?",
+      "options": [
+        "Edge devices pre-process and store substantial data locally before transmitting results",
+        "Edge devices compress every video frame permanently into read-only spreadsheet files",
+        "Fog computing replaces all cloud servers with offline personal USB flash drives",
+        "Fog computing disables real-time feedback loops to prevent device-to-server traffic"
+      ],
+      "correctAnswer": "Edge devices pre-process and store substantial data locally before transmitting results",
+      "rubric": null,
+      "explanation": "By performing substantial pre-processing and storage on end-user clients or edge devices, fog computing speeds up communication and requires less bandwidth than constantly sending raw data to the cloud [p. 9]."
+    },
+    {
+      "id": "itt569-ch3-q4",
+      "pageNumber": 11,
+      "topicHint": "Distributed Processing & Hadoop",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Analysis",
+      "prompt": "When a Hadoop cluster adds extra commodity servers to process higher workloads while automatically replicating data across nodes, which two core features are demonstrated?",
+      "options": [
+        "Scalability (horizontal scaling) and fault tolerance",
+        "Vertical cabling and manual data redundancy removal",
+        "Web scraping and RESTful API rate throttling",
+        "Local storage encryption and single-node backup"
+      ],
+      "correctAnswer": "Scalability (horizontal scaling) and fault tolerance",
+      "rubric": null,
+      "explanation": "Hadoop handles Big Data through scalability—adding machines to scale out cluster processing—and fault tolerance, achieved by automatically replicating data across clusters [p. 11]."
+    },
+    {
+      "id": "itt569-ch3-q5",
+      "pageNumber": 12,
+      "topicHint": "Transactional vs Analytical Information",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "An operations director reviews five years of regional demand trends to decide whether to construct a brand-new manufacturing plant, whereas a warehouse clerk checks today's sales logs to restock shelves. How are these two processed data types classified?",
+      "options": [
+        "Plant expansion uses analytical information; daily restocking uses transactional information",
+        "Plant expansion uses transactional information; daily restocking uses analytical information",
+        "Both rely exclusively on unstructured web-scraped social media sentiment feeds",
+        "Both qualify strictly as raw unmined sensor telemetry prior to processing"
+      ],
+      "correctAnswer": "Plant expansion uses analytical information; daily restocking uses transactional information",
+      "rubric": null,
+      "explanation": "Transactional information is captured as events happen (e.g., daily sales and inventory scheduling), whereas analytical information supports strategic managerial decisions like deciding whether to build a new plant [p. 12]."
+    },
+    {
+      "id": "itt569-ch3-q6",
+      "pageNumber": 13,
+      "topicHint": "Preparing Unstructured Data",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Remember",
+      "prompt": "Which of the following is NOT an example of a tool mentioned for extracting or preparing unstructured online data for processing?",
+      "options": [
+        "OpenRefine hardware firmware debugger",
+        "BeautifulSoup for parsing HTML and XML documents",
+        "Scrapy for web crawling and scraping frameworks",
+        "RESTful APIs such as Twitter API and YouTube Data API"
+      ],
+      "correctAnswer": "OpenRefine hardware firmware debugger",
+      "rubric": null,
+      "explanation": "To prepare unstructured data, the notes cite web-scraping tools (BeautifulSoup and Scrapy in Python) and RESTful APIs (Twitter API, YouTube Data API); OpenRefine is a data-analysis tool rather than a hardware firmware debugger [p. 13]."
+    },
+    {
+      "id": "itt569-ch3-q7",
+      "pageNumber": 13,
+      "topicHint": "Structured vs Unstructured Data",
+      "type": "short_answer",
+      "difficulty": "medium",
+      "bloomLevel": "Analysis",
+      "prompt": "[4 marks] Differentiate between structured and unstructured data, giving two concrete examples of each, and state why unstructured data poses extra challenges for traditional databases.",
+      "options": null,
+      "rubric": "2 marks: Clear definitions + 2 examples for structured (fixed format, e.g., spreadsheets/CSV/databases) and unstructured (freeform, e.g., audio, video, web pages, tweets); 2 marks: Explains lack of predefined model/format makes it harder to store, search, and analyze with traditional databases.",
+      "correctAnswer": "Structured data is generated in a fixed format (such as spreadsheets, CSV files, or database transaction records). Unstructured data is generated in a freeform style without a predefined schema (such as surveillance video, call-recording audio, web pages, or tweets). Because unstructured data lacks a predefined model or format, it is significantly harder to store, search, and analyze using traditional databases and often requires extraction tools like web scrapers or APIs first.",
+      "explanation": "Structured data follows fixed formats like spreadsheets, while unstructured data is freeform (audio, video, web pages, tweets), making it harder for traditional databases to store, search, and analyze without preparation [p. 13]."
+    },
+    {
+      "id": "itt569-ch3-q8",
+      "pageNumber": 14,
+      "topicHint": "Data Mining and Visualization Selection",
+      "type": "short_answer",
+      "difficulty": "easy",
+      "bloomLevel": "Understand",
+      "prompt": "[4 marks] Define data mining and list four criteria a data analyst should evaluate when choosing the most suitable chart or visualization tool for presenting results to decision makers.",
+      "options": null,
+      "rubric": "1 mark: Defines data mining as turning raw data into meaningful information; 3 marks: Lists 3–4 valid criteria from the notes (number of variables, number of data points per variable, whether data represents a timeline, whether items require comparisons).",
+      "correctAnswer": "Data mining is the process of turning raw data into meaningful information for managers and decision makers. When choosing the best visualization tool (such as line, column, bar, pie, or scatter charts), analysts consider four criteria: (1) the number of variables, (2) the number of data points in each variable, (3) whether the data represents a timeline, and (4) whether items require comparisons.",
+      "explanation": "Effective visualization follows data mining by matching chart types to variable count, data-point density, timeline representation, and comparison needs [p. 14]."
+    }
+  ],
+  "itt569-itt569-chapter-4-everything-can-be-automated-mod": [
+    {
+      "id": "itt569-ch4-q1",
+      "pageNumber": 4,
+      "topicHint": "Automation Definition & Use Cases",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Understand",
+      "prompt": "Which scenario best illustrates the core purpose of automation in modern IoT-enabled environments?",
+      "options": [
+        "Deploying self-driven mining robots to eliminate human exposure in hazardous tunnels",
+        "Adding extra manual checklist forms before operators flip factory power switches",
+        "Hiring additional cashiers solely to operate traditional non-networked registers",
+        "Logging building temperatures on clipboards once every shift for quarterly review"
+      ],
+      "correctAnswer": "Deploying self-driven mining robots to eliminate human exposure in hazardous tunnels",
+      "rubric": null,
+      "explanation": "Automation is any self-driven process that reduces and eventually eliminates the need for human intervention, such as robots working in dangerous mining, firefighting, or industrial cleanup settings [p. 4]."
+    },
+    {
+      "id": "itt569-ch4-q2",
+      "pageNumber": 7,
+      "topicHint": "Smart Device Criteria",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "A residential dishwasher automatically delays its heating cycle when the power utility signals peak electricity demand. What specifically qualifies this appliance as a \"smart device\"?",
+      "options": [
+        "It makes a decision or changes behavior based on an external piece of information",
+        "It consumes a fixed wattage regardless of grid conditions or user preferences",
+        "It connects solely via removable SD cards updated once per calendar year",
+        "It contains a large touchscreen display even without sensing external signals"
+      ],
+      "correctAnswer": "It makes a decision or changes behavior based on an external piece of information",
+      "rubric": null,
+      "explanation": "Whenever a device selects a course of action or alters its behavior based on an outside piece of information—like lowering power draw during peak demand—it is classified as a smart device [p. 7]."
+    },
+    {
+      "id": "itt569-ch4-q3",
+      "pageNumber": 9,
+      "topicHint": "AI vs Machine Learning",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Analysis",
+      "prompt": "A student asks how Artificial Intelligence (AI) and Machine Learning (ML) relate when designing an automated quality-inspection camera. Which statement is most accurate?",
+      "options": [
+        "AI is the overarching concept of machine intelligence; ML is a statistical subset used to achieve it",
+        "ML is the overarching concept of hardware automation; AI is a specific Python loop construct",
+        "AI and ML are completely unrelated disciplines that cannot operate on the same IoT device",
+        "ML requires explicit rule-by-rule hardcoding for every possible defect before deployment"
+      ],
+      "correctAnswer": "AI is the overarching concept of machine intelligence; ML is a statistical subset used to achieve it",
+      "rubric": null,
+      "explanation": "AI is the overarching concept of machines mimicking cognitive functions like learning and problem solving, while ML is a subset of AI using statistical techniques to learn and improve without explicit programming for each task [p. 9]."
+    },
+    {
+      "id": "itt569-ch4-q4",
+      "pageNumber": 10,
+      "topicHint": "Machine Learning Applications",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Remember",
+      "prompt": "A bank builds a behavioral profile of each cardholder's normal spending patterns to flag anomalous purchases in real time. Which Machine Learning use case is this?",
+      "options": [
+        "Credit card fraud detection",
+        "Shape recognition for sketches",
+        "Speech recognition for voice menus",
+        "Product recommendation filtering"
+      ],
+      "correctAnswer": "Credit card fraud detection",
+      "rubric": null,
+      "explanation": "Credit card fraud detection constructs a purchasing-pattern profile for a client to spot deviations, distinct from speech recognition, product recommendation, shape recognition, and facial recognition [p. 10]."
+    },
+    {
+      "id": "itt569-ch4-q5",
+      "pageNumber": 14,
+      "topicHint": "Cisco DNA & IBN Business Value",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Understand",
+      "prompt": "Which of the following is NOT a characteristic of Cisco Digital Network Architecture (Cisco DNA) as an intent-based network?",
+      "options": [
+        "Closed, manually configured hardware CLI silos isolated from software automation",
+        "Open, extensible, software-driven enterprise network architecture",
+        "Simplifies and accelerates network operations while lowering costs and risks",
+        "Translates organizational business goals into automated network execution"
+      ],
+      "correctAnswer": "Closed, manually configured hardware CLI silos isolated from software automation",
+      "rubric": null,
+      "explanation": "Cisco DNA is an open, extensible, software-driven intent-based network architecture that simplifies enterprise operations while lowering costs and reducing risks—not closed manual CLI silos [p. 14]."
+    },
+    {
+      "id": "itt569-ch4-q6",
+      "pageNumber": 13,
+      "topicHint": "Three Elements of the IBN Model",
+      "type": "short_answer",
+      "difficulty": "hard",
+      "bloomLevel": "Analysis",
+      "prompt": "[6 marks] Identify and explain the three key elements of the Intent-Based Networking (IBN) model, tracing the sequence from stating a business policy to confirming compliance on a live campus network.",
+      "options": null,
+      "rubric": "2 marks: Translation (applying business intent to network configuration/policies); 2 marks: Activation (deploying created policies across network devices after intent is specified); 2 marks: Assurance (end-to-end verification that network-wide behavior matches intent).",
+      "correctAnswer": "First, Translation converts high-level business intent into concrete network policies and configuration rules. Second, Activation occurs once intent and policies are defined, automatically deploying those configurations across the network infrastructure. Third, Assurance performs continuous end-to-end verification of network-wide behavior to confirm the deployed state actually fulfills the original intent.",
+      "explanation": "The IBN model combines automation, AI, and ML through three pillars—Translation, Activation, and Assurance—to turn business intent into verified network behavior [p. 13]."
+    },
+    {
+      "id": "itt569-ch4-q7",
+      "pageNumber": 12,
+      "topicHint": "Business Drivers for IBN",
+      "type": "short_answer",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "[4 marks] Explain two modern enterprise networking requirements that make traditional static network management insufficient and drive the adoption of Intent-Based Networking.",
+      "options": null,
+      "rubric": "2 marks each for any two well-explained requirements grounded in the notes: (1) seamlessly and securely integrating IoT devices, cloud services, and remote offices; (2) defending against an ever-changing threat landscape; (3) adapting rapidly to changes in security policies, business services/applications, or operational policies.",
+      "correctAnswer": "First, enterprise networks must seamlessly and securely integrate diverse IoT devices, cloud-based services, and remote offices under one consistent policy framework. Second, networks must remain responsive enough to adapt rapidly to changing security policies, business applications, and operational rules while defending against an ever-evolving threat landscape.",
+      "explanation": "IBN ties infrastructure management directly to business intent so networks can securely integrate IoT/cloud/remote sites, counter evolving threats, and adapt quickly to policy changes [p. 12]."
+    }
+  ],
+  "itt569-itt569-chapter-5-everything-needs-to-be-secured-": [
+    {
+      "id": "itt569-ch5-q1",
+      "pageNumber": 4,
+      "topicHint": "Personally Identifiable Information",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Remember",
+      "prompt": "A fitness wearable records a user's full name, home GPS coordinates, and email address. Why is this dataset classified as PII/SPI?",
+      "options": [
+        "It can identify, contact, or locate a specific living individual on its own or combined with other data",
+        "It contains only anonymous machine telemetry that cannot be linked back to any human user",
+        "It represents exclusively corporate patent filings regulated under industrial trade law",
+        "It is publicly exempt from confidentiality requirements under standard terms of service"
+      ],
+      "correctAnswer": "It can identify, contact, or locate a specific living individual on its own or combined with other data",
+      "rubric": null,
+      "explanation": "Personally identifiable information (PII) or sensitive personal information (SPI) is any data relating to a living individual that can identify, contact, or locate that person alone or with other data [p. 4]."
+    },
+    {
+      "id": "itt569-ch5-q2",
+      "pageNumber": 6,
+      "topicHint": "White Hat vs Black Hat Hackers",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Understand",
+      "prompt": "A cybersecurity specialist is contracted by a smart-appliance vendor to test its Wi-Fi lock firmware and report vulnerabilities so they can be patched. How is this specialist classified?",
+      "options": [
+        "White hat hacker",
+        "Black hat hacker",
+        "Ransomware broker",
+        "Dark-web data reseller"
+      ],
+      "correctAnswer": "White hat hacker",
+      "rubric": null,
+      "explanation": "White hat hackers test security defenses legitimately to help protect data, whereas black hat hackers steal identities, modify data, disable devices, sell stolen records, or disrupt organizations [p. 6]."
+    },
+    {
+      "id": "itt569-ch5-q3",
+      "pageNumber": 10,
+      "topicHint": "Physical Security Perimeters",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "A data-center architect installs biometric access readers, exit sensors, and electronic motion detectors inside the server hall, complementing exterior fences and gates. How are those interior controls categorized?",
+      "options": [
+        "Inside perimeter security",
+        "Outside perimeter security",
+        "Logical browser hardening",
+        "Network application filtering"
+      ],
+      "correctAnswer": "Inside perimeter security",
+      "rubric": null,
+      "explanation": "Inside perimeter security covers interior controls such as biometric access, exit sensors, security traps, electronic motion detectors, and indoor CCTV, whereas fences, gates, breach alarms, and guards belong to outside perimeter security [p. 10]."
+    },
+    {
+      "id": "itt569-ch5-q4",
+      "pageNumber": 13,
+      "topicHint": "Endpoint Protection Controls",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Analysis",
+      "prompt": "A company disables unneeded browser extensions, enforces HTTPS, and patches its OS monthly, yet skips running a firewall. Which security function is missing as a result?",
+      "options": [
+        "Monitoring incoming and outgoing traffic to block unauthorized access attempts against security rules",
+        "Scanning local disk files to remove dormant viruses, worms, and trojan executables",
+        "Detecting spyware programs that silently track user keystrokes and browsing activity",
+        "Verifying physical biometric badge scans at the outer corporate security gate"
+      ],
+      "correctAnswer": "Monitoring incoming and outgoing traffic to block unauthorized access attempts against security rules",
+      "rubric": null,
+      "explanation": "A firewall acts as the network barrier between a device and the Internet, monitoring incoming and outgoing traffic to block suspicious or unauthorized access attempts according to security rules [p. 13]."
+    },
+    {
+      "id": "itt569-ch5-q5",
+      "pageNumber": 15,
+      "topicHint": "Smart Home Lateral Risk",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Analysis",
+      "prompt": "Why can buying an unvetted smart doorbell camera expose a homeowner's desktop PC and financial files even if the PC itself is fully patched?",
+      "options": [
+        "A compromised sensor on the home network can serve as an entry point to connected PCs and data",
+        "Smart cameras automatically overwrite BIOS firmware on wired Ethernet computers",
+        "Home routers disable password protection whenever any camera joins Wi-Fi",
+        "Doorbell cameras broadcast desktop hard-drive contents over Bluetooth audio channels"
+      ],
+      "correctAnswer": "A compromised sensor on the home network can serve as an entry point to connected PCs and data",
+      "rubric": null,
+      "explanation": "Smart home sensors increase security risk because hackers can exploit weak devices to enter the home network and reach connected PCs and personal data; researching vendor security and encryption beforehand is essential [p. 15]."
+    },
+    {
+      "id": "itt569-ch5-q6",
+      "pageNumber": 16,
+      "topicHint": "Public Wi-Fi & Bluetooth Risks",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "Which action should an employee AVOID when connecting a laptop and smartphone at a café's public, unsecured Wi-Fi hotspot?",
+      "options": [
+        "Leaving Bluetooth switched on continuously and submitting sensitive personal data without a VPN",
+        "Establishing an encrypted Virtual Private Network (VPN) tunnel before checking work resources",
+        "Confirming that any file or media sharing enforces user authentication with encryption",
+        "Turning off Bluetooth whenever headphones or wireless accessories are not actively in use"
+      ],
+      "correctAnswer": "Leaving Bluetooth switched on continuously and submitting sensitive personal data without a VPN",
+      "rubric": null,
+      "explanation": "On public hotspots, users must avoid sending sensitive personal information, enforce authenticated encrypted sharing, use encrypted VPN tunnels, and disable Bluetooth when idle to prevent eavesdropping, remote access, malware, and battery drain [p. 16]."
+    },
+    {
+      "id": "itt569-ch5-q7",
+      "pageNumber": 11,
+      "topicHint": "Challenges of Securing IoT Devices",
+      "type": "short_answer",
+      "difficulty": "hard",
+      "bloomLevel": "Analysis",
+      "prompt": "[6 marks] Explain the three primary challenges of securing IoT devices in a corporate environment, giving a brief operational consequence for each challenge.",
+      "options": null,
+      "rubric": "2 marks: Increasing number of devices (exponential growth expands attack surface/opportunities); 2 marks: Non-traditional location of devices (devices interact with the physical world, raising physical-impact/safety stakes); 2 marks: Lack of upgradeability (remote/inaccessible deployment makes human patching or reconfiguration nearly impossible).",
+      "correctAnswer": "First, the increasing number of interconnected sensors and smart devices grows exponentially, expanding the attack surface and creating more opportunities for attackers. Second, non-traditional locations mean IoT devices interact directly with the physical world, so digital compromise can trigger physical-world disruption or harm. Third, lack of upgradeability occurs because many sensors sit in remote or inaccessible places where manual human intervention or firmware reconfiguration is nearly impossible.",
+      "explanation": "Corporate IoT security faces three structural hurdles: exponential device growth (larger attack surface), non-traditional physical-world interaction, and limited upgradeability in inaccessible locations [p. 11]."
+    },
+    {
+      "id": "itt569-ch5-q8",
+      "pageNumber": 16,
+      "topicHint": "Bluetooth Exploitation Vectors",
+      "type": "short_answer",
+      "difficulty": "easy",
+      "bloomLevel": "Remember",
+      "prompt": "[4 marks] List four ways hackers can exploit an active Bluetooth radio on a personal device in a public space, and state the simplest preventative habit.",
+      "options": null,
+      "rubric": "3 marks: Four exploitation risks (eavesdrop on devices, establish remote access controls, distribute malware, drain batteries); 1 mark: Preventative habit (turn Bluetooth off when not in use).",
+      "correctAnswer": "Hackers can exploit an enabled Bluetooth connection to (1) eavesdrop on devices, (2) establish remote access controls, (3) distribute malware, and (4) drain the device battery. The simplest preventative measure is to turn Bluetooth off whenever it is not in use.",
+      "explanation": "Public-area Bluetooth risks include eavesdropping, unauthorized remote control, malware delivery, and battery drain; disabling Bluetooth when idle eliminates unnecessary exposure [p. 16]."
+    }
+  ],
+  "itt569-itt569-chapter-6-things-and-connection-modul-2": [
+    {
+      "id": "itt569-ch6-q1",
+      "pageNumber": 5,
+      "topicHint": "Six Pillars of Cisco IoT System",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Remember",
+      "prompt": "Which of the following is NOT one of the Six Pillars of the Cisco IoT System?",
+      "options": [
+        "Relational Database Hosting",
+        "Network Connectivity",
+        "Fog Computing",
+        "Data Analytics"
+      ],
+      "correctAnswer": "Relational Database Hosting",
+      "rubric": null,
+      "explanation": "The Six Pillars of the Cisco IoT System are Network Connectivity, Fog Computing, Cybersecurity and Physical Security, Data Analytics, Management and Automation, and Application Enablement Platform [p. 5]."
+    },
+    {
+      "id": "itt569-ch6-q2",
+      "pageNumber": 9,
+      "topicHint": "Open-Loop vs Closed-Loop Control",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "A basic lawn sprinkler runs on a mechanical timer for 20 minutes every morning even during heavy rain, whereas a smart sprinkler checks soil-moisture readings to decide whether to stop watering. How are these two control systems classified?",
+      "options": [
+        "Timed sprinkler is open-loop (no feedback); moisture-regulated sprinkler is closed-loop (uses feedback)",
+        "Timed sprinkler is closed-loop (uses feedback); moisture-regulated sprinkler is open-loop (no feedback)",
+        "Both are closed-loop PID systems because both regulate water flow over a scheduled period",
+        "Both are open-loop systems because outdoor soil conditions cannot be measured by sensors"
+      ],
+      "correctAnswer": "Timed sprinkler is open-loop (no feedback); moisture-regulated sprinkler is closed-loop (uses feedback)",
+      "rubric": null,
+      "explanation": "Open-loop control systems execute a predetermined action without feedback verification, whereas closed-loop systems use feedback to compare actual output against desired output and adjust the plant iteratively [p. 9]."
+    },
+    {
+      "id": "itt569-ch6-q3",
+      "pageNumber": 10,
+      "topicHint": "P, PI, and PID Controllers",
+      "type": "mcq",
+      "difficulty": "hard",
+      "bloomLevel": "Analysis",
+      "prompt": "During a gust of wind, a drone's altitude controller evaluates three metrics: current distance from target height, how long it has stayed off-target, and how rapidly it is drifting toward or away from target. Which controller component handles that third predictive term?",
+      "options": [
+        "Derivative (D) term",
+        "Proportional (P) term",
+        "Integral (I) term",
+        "Open-loop timer term"
+      ],
+      "correctAnswer": "Derivative (D) term",
+      "rubric": null,
+      "explanation": "In a PID controller, P reacts to current error magnitude, I accumulates historical duration off-target, and D predicts future error by analyzing how fast the system approaches or departs from the target [p. 10]."
+    },
+    {
+      "id": "itt569-ch6-q4",
+      "pageNumber": 14,
+      "topicHint": "4 Essential IoT Architecture Layers",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "In a smart home using Zigbee lights and thermostats, a hub bridges those devices to the cloud over Wi-Fi using protocols like MQTT or CoAP. Which layer do the hub and protocols represent in the simplified 4-layer IoT architecture?",
+      "options": [
+        "Network/Gateway communication layer bridging sensors to the Internet",
+        "Physical perception layer containing only passive RFID tags and cameras",
+        "Application dashboard layer rendering Blynk mobile charts and AI forecasts",
+        "Offline mechanical plant layer lacking network addressing or packet rules"
+      ],
+      "correctAnswer": "Network/Gateway communication layer bridging sensors to the Internet",
+      "rubric": null,
+      "explanation": "IoT gateways act as bridges between sensors and the Internet while communication protocols (e.g., MQTT, CoAP, HTTP) structure the data—for example, a Zigbee hub connecting home devices to the cloud over Wi-Fi or 4G [p. 14]."
+    },
+    {
+      "id": "itt569-ch6-q5",
+      "pageNumber": 20,
+      "topicHint": "Data Link Layer Protocols",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Remember",
+      "prompt": "Which function is performed by Data Link layer (Layer 2) protocols such as Ethernet, IEEE 802.11, and IEEE 802.15?",
+      "options": [
+        "Exchanging frames over physical media, controlling media access, and performing error detection",
+        "Rendering real-time cloud dashboards and training predictive maintenance ML models",
+        "Translating business access policies into high-level corporate governance documents",
+        "Replacing physical copper and fiber cables with high-level RESTful web service APIs"
+      ],
+      "correctAnswer": "Exchanging frames over physical media, controlling media access, and performing error detection",
+      "rubric": null,
+      "explanation": "Layer 2 data link protocols prepare network data for physical media, control media access, exchange frames between nodes, direct packets to upper layers, and perform error detection [p. 20]."
+    },
+    {
+      "id": "itt569-ch6-q6",
+      "pageNumber": 21,
+      "topicHint": "MQTT vs REST Application Protocols",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Understand",
+      "prompt": "Two remote IoT deployments require application-layer communication. One sends compact telemetry over constrained links with minimal overhead, while the other exposes web-friendly APIs for programs over the Internet. Which protocols best fit?",
+      "options": [
+        "MQTT for lightweight messaging with minimal overhead; REST/RESTful services for web API interaction",
+        "REST for binary Layer 2 framing; MQTT for physical copper cable voltage signaling",
+        "Ethernet for remote Internet API calls; Bluetooth for high-overhead cloud database syncing",
+        "LoRaWAN for browser dashboard styling; IEEE 802.11 for application-layer JSON schemas"
+      ],
+      "correctAnswer": "MQTT for lightweight messaging with minimal overhead; REST/RESTful services for web API interaction",
+      "rubric": null,
+      "explanation": "Devices must share application-layer protocols: MQTT is a lightweight messaging protocol with minimal overhead and high integrity for remote environments, while RESTful web services are APIs enabling programs to interact over the Internet [p. 21]."
+    },
+    {
+      "id": "itt569-ch6-q7",
+      "pageNumber": 22,
+      "topicHint": "Metadata & IoT Privacy Design",
+      "type": "short_answer",
+      "difficulty": "medium",
+      "bloomLevel": "Analysis",
+      "prompt": "[4 marks] Define metadata and explain the three privacy design considerations recommended when building connected IoT systems.",
+      "options": null,
+      "rubric": "1 mark: Metadata defined as \"data about data\" (embedded or stored separately, usually unseen by users); 3 marks: 1 mark each for Transparency (informing users what/how/who uses data), Data Collection and Use (minimize collection to necessity, avoid unauthorized repurposing), and Data Access (restrict to authorized parties with strong authentication, encryption, access control).",
+      "correctAnswer": "Metadata is \"data about data,\" either embedded in a digital object or stored separately and typically invisible to end users. Three IoT privacy design considerations are: (1) Transparency — clearly informing users what data is collected, how it is used, and by whom; (2) Data Collection and Use — collecting only the minimum data needed for functionality and avoiding repurposing without consent; and (3) Data Access — restricting access to authorized parties via strong authentication, encryption, and access controls.",
+      "explanation": "Because IoT continuously creates hidden metadata, privacy design must address transparency, minimal/consented data collection, and strict authenticated access control [p. 22]."
+    },
+    {
+      "id": "itt569-ch6-q8",
+      "pageNumber": 18,
+      "topicHint": "Simplified IoT Connection Levels",
+      "type": "short_answer",
+      "difficulty": "easy",
+      "bloomLevel": "Understand",
+      "prompt": "[4 marks] List the four connection levels in the simplified IoT architecture model in increasing order of end-to-end scope, and briefly describe why a gateway is introduced at the third level.",
+      "options": null,
+      "rubric": "2 marks: All four levels in exact order (Device-to-Device, Device-to-Cloud, Device-to-Gateway-to-Cloud, Device-to-Gateway-to-Cloud-to-Application); 2 marks: Explains gateway bridges constrained/local devices to cloud connectivity (and/or feeds data upward to user applications at level 4).",
+      "correctAnswer": "The four simplified IoT connection levels are: (1) Device-to-Device, (2) Device-to-Cloud, (3) Device-to-Gateway-to-Cloud, and (4) Device-to-Gateway-to-Cloud-to-Application. A gateway is introduced at the third level to bridge local devices or sensors that cannot communicate directly over the Internet, aggregating and relaying their data up to the cloud, where level four exposes it to user-facing applications.",
+      "explanation": "Rather than referencing the full OSI or IoT World Forum stacks, designers often classify IoT connectivity by progression from direct Device-to-Device up through Cloud and Application layers [p. 18]."
+    }
+  ],
+  "itt569-itt569-chapter-7-sensors-actuators-and-microcont": [
+    {
+      "id": "itt569-ch7-q1",
+      "pageNumber": 5,
+      "topicHint": "Ohm's Law Calculation",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "A sensor circuit powered by a 12 V DC battery draws a measured current of 0.02 A through a single load resistor. Applying Ohm's Law (`R = V / I`), what is the resistance?",
+      "options": [
+        "600 Ω",
+        "240 Ω",
+        "0.24 Ω",
+        "60 Ω"
+      ],
+      "correctAnswer": "600 Ω",
+      "rubric": null,
+      "explanation": "By Ohm's Law (`R = V / I`), dividing 12 V by 0.02 A yields 600 Ω of resistance [p. 5]."
+    },
+    {
+      "id": "itt569-ch7-q2",
+      "pageNumber": 6,
+      "topicHint": "Resistor Role in LED Circuit",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Understand",
+      "prompt": "In a schematic pairing a 6 V battery with a light-emitting diode (LED), why is a 2.2 kΩ resistor placed in series with the LED?",
+      "options": [
+        "To limit electric current flow and protect the LED from being destroyed by excess current",
+        "To convert the battery's direct current into high-voltage alternating current for the LED",
+        "To store energy temporarily so the LED stays illuminated after the battery disconnects",
+        "To amplify the voltage above 6 V so the diode can reverse polarity safely"
+      ],
+      "correctAnswer": "To limit electric current flow and protect the LED from being destroyed by excess current",
+      "rubric": null,
+      "explanation": "A resistor limits or controls the flow of electric current; in the 6 V LED circuit, the 2.2 kΩ resistor prevents excessive current from destroying the LED [p. 6]."
+    },
+    {
+      "id": "itt569-ch7-q3",
+      "pageNumber": 10,
+      "topicHint": "DC vs AC Power Sources",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Remember",
+      "prompt": "Which of the following is NOT a Direct Current (DC) power source?",
+      "options": [
+        "Hydroelectric power plant generator",
+        "Photovoltaic solar cell array",
+        "Industrial thermocouple sensor",
+        "Rechargeable DC battery pack"
+      ],
+      "correctAnswer": "Hydroelectric power plant generator",
+      "rubric": null,
+      "explanation": "In DC, electron flow moves in only one direction—produced by batteries, power supplies, thermocouples, solar cells, and dynamos. Hydroelectric plants generate Alternating Current (AC), which periodically reverses direction [p. 10]."
+    },
+    {
+      "id": "itt569-ch7-q4",
+      "pageNumber": 12,
+      "topicHint": "Solenoids vs Relays",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Analysis",
+      "prompt": "An Arduino microcontroller operating at low current must safely switch on a high-current industrial pump while staying electrically isolated from the pump circuit. Which component should the engineer choose?",
+      "options": [
+        "A relay, because a small coil current magnetically opens or closes contacts carrying larger current",
+        "A photoresistor, because light intensity directly powers the industrial pump motor windings",
+        "A flex sensor, because bending resistance isolates high-voltage lines from the microcontroller",
+        "A soft potentiometer, because sliding pressure automatically energizes three-phase motors"
+      ],
+      "correctAnswer": "A relay, because a small coil current magnetically opens or closes contacts carrying larger current",
+      "rubric": null,
+      "explanation": "Relays use an energized coil's magnetic field to open or close contacts, letting a small electrical signal control a much larger current or voltage while providing isolation and protection [p. 12]."
+    },
+    {
+      "id": "itt569-ch7-q5",
+      "pageNumber": 20,
+      "topicHint": "SIK Sensors & Operating Principles",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "A robotics team builds a wearable glove to translate finger bending into robot-hand gripper motion, and adds automatic headlights that brighten at dusk. Which two sensors from the SparkFun Inventor's Kit fit these tasks?",
+      "options": [
+        "Flex sensor (resistance increases when bent) and photoresistor/LDR (resistance decreases with more light)",
+        "Soft potentiometer (linear touch) and flex sensor (resistance drops to zero in bright sunlight)",
+        "Photoresistor/LDR (measures linear finger bend) and soft potentiometer (detects dusk lighting)",
+        "Relay switch (measures bending angle) and solenoid plunger (detects ambient lux levels)"
+      ],
+      "correctAnswer": "Flex sensor (resistance increases when bent) and photoresistor/LDR (resistance decreases with more light)",
+      "rubric": null,
+      "explanation": "Flex sensors increase resistance as they bend—ideal for glove gesture control—while photoresistors (LDRs) decrease resistance as light intensity rises, enabling automatic light control [p. 20]."
+    },
+    {
+      "id": "itt569-ch7-q6",
+      "pageNumber": 18,
+      "topicHint": "Arduino IDE Sketches",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Remember",
+      "prompt": "Which file extension and two foundational functions are characteristic of programs (\"sketches\") written in the Arduino IDE?",
+      "options": [
+        "Extension `.ino`, using `setup()` and `loop()` functions",
+        "Extension `.py`, using `main()` and `range()` functions",
+        "Extension `.pcb`, using `verify()` and `upload()` functions",
+        "Extension `.sh`, using `grep()` and `kill()` functions"
+      ],
+      "correctAnswer": "Extension `.ino`, using `setup()` and `loop()` functions",
+      "rubric": null,
+      "explanation": "Arduino IDE programs are called sketches, saved with the `.ino` extension, and rely on keywords spanning structures, values, and functions such as `void`, `setup()`, and `loop()` [p. 18]."
+    },
+    {
+      "id": "itt569-ch7-q7",
+      "pageNumber": 15,
+      "topicHint": "Production Phase Steps",
+      "type": "short_answer",
+      "difficulty": "medium",
+      "bloomLevel": "Understand",
+      "prompt": "[6 marks] After completing the Design and Prototype phases of an IoT hardware device, outline the three sequential steps of the Production Phase and explain the purpose of each step.",
+      "options": null,
+      "rubric": "2 marks: Production Readiness Review (final checkpoint verifying design specs, test plans, materials, and documentation); 2 marks: Production (actual manufacturing, often automated, typically on PCBs); 2 marks: On-going Maintenance (post-production monitoring, defect fixes, updates, minor revisions, supply-chain adjustments).",
+      "correctAnswer": "The Production Phase consists of three steps: (1) Production Readiness Review — the final checkpoint before manufacturing verifying that all design specifications, test plans, materials, and documentation are complete; (2) Production — actual manufacturing of the product (commonly on printed circuit boards using automated processes); and (3) On-going Maintenance — post-production monitoring to fix defects, deploy updates/bug fixes, make minor revisions, and manage supply-chain adjustments for long-term field quality.",
+      "explanation": "Moving from breadboard prototype to commercial PCB deployment requires passing Production Readiness Review, executing Production, and sustaining On-going Maintenance [p. 15]."
+    },
+    {
+      "id": "itt569-ch7-q8",
+      "pageNumber": 14,
+      "topicHint": "Breadboards in Prototyping",
+      "type": "short_answer",
+      "difficulty": "easy",
+      "bloomLevel": "Application",
+      "prompt": "[4 marks] Identify the three steps of the Design Phase and explain why engineers build initial test circuits on a solderless breadboard before committing to a PCB layout.",
+      "options": null,
+      "rubric": "2 marks: Names all three Design Phase steps (Concept, Research, Circuit Design); 2 marks: Explains solderless breadboard enables connecting components/wires without soldering for temporary, modifiable experimentation and testing before PCB manufacturing.",
+      "correctAnswer": "The Design Phase comprises Concept (defining purpose, functions, and requirements), Research (studying existing similar designs), and Circuit Design (drawing the schematic). Engineers prototype on a solderless breadboard first because it connects components and jumper wires without soldering, making it easy to build, tweak, and test temporary circuits before investing in a permanent PCB layout.",
+      "explanation": "Standardized schematics lead into prototype testing; solderless breadboards let designers iterate and validate circuits cheaply without permanent solder joints [p. 14]."
+    }
+  ],
+  "itt569-itt569-chapter-8-software-is-everywhere-modul-2": [
+    {
+      "id": "itt569-ch8-q1",
+      "pageNumber": 5,
+      "topicHint": "Interpreted vs Compiled Languages",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Understand",
+      "prompt": "How does an interpreted language differ from a compiled language when deploying code onto an IoT device?",
+      "options": [
+        "Interpreted code is read, parsed, and executed by another program; compiled code is translated into binary executable code",
+        "Compiled code requires an interactive `>>>` shell at runtime; interpreted code produces standalone machine binaries",
+        "Interpreted languages cannot contain IF-THEN or loop structures; compiled languages support all logic structures",
+        "Compiled languages are used exclusively for browser graphics; interpreted languages work only on Arduino chips"
+      ],
+      "correctAnswer": "Interpreted code is read, parsed, and executed by another program; compiled code is translated into binary executable code",
+      "rubric": null,
+      "explanation": "Interpreted languages rely on another program (interpreter) to read, parse, and execute code on the fly, whereas compiled languages use a compiler to convert human-readable source code into a binary executable [p. 5]."
+    },
+    {
+      "id": "itt569-ch8-q2",
+      "pageNumber": 7,
+      "topicHint": "REST APIs, URI vs URL",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Analysis",
+      "prompt": "A fitness app queries a REST API using HTTP to retrieve `/steps` and receives structured data representing the user's daily target. Which statement accurately describes REST APIs and resource identifiers?",
+      "options": [
+        "REST uses HTTP calls to URIs identifying addressable entities and returns formats like XML or JSON",
+        "REST replaces HTTP completely with proprietary Bluetooth Low Energy binary packets",
+        "URLs can identify offline local entities, whereas URIs work strictly for web pages on the Internet",
+        "REST APIs accept only plain-text audio files and cannot manipulate database records"
+      ],
+      "correctAnswer": "REST uses HTTP calls to URIs identifying addressable entities and returns formats like XML or JSON",
+      "rubric": null,
+      "explanation": "REST APIs perform HTTP-based calls to unique URIs (such as `/steps`, a more general identifier than a URL) to access or manipulate resources, returning well-defined formats such as XML or JSON [p. 7]."
+    },
+    {
+      "id": "itt569-ch8-q3",
+      "pageNumber": 14,
+      "topicHint": "Linux Process & Permission Management",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "A Python sensor daemon running on a Raspberry Pi hangs and must be inspected and terminated from the Linux CLI. Which pair of commands performs these tasks?",
+      "options": [
+        "`ps` (or `top`) to inspect the PID and `kill` to terminate the process",
+        "`pwd` to inspect the PID and `passwd` to terminate the process",
+        "`dpkg` to inspect the PID and `apt` to terminate the process",
+        "`grep` to inspect the PID and `iwconfig` to terminate the process"
+      ],
+      "correctAnswer": "`ps` (or `top`) to inspect the PID and `kill` to terminate the process",
+      "rubric": null,
+      "explanation": "Linux assigns each running process a unique Process Identifier (PID); `ps`, `top`, and `kill` are the dedicated commands for viewing and managing those processes [p. 14]."
+    },
+    {
+      "id": "itt569-ch8-q4",
+      "pageNumber": 15,
+      "topicHint": "Linux Package Managers",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Remember",
+      "prompt": "Which package-management tools are installed by default on Raspbian to install, upgrade, and remove software packages along with their library dependencies?",
+      "options": [
+        "`dpkg` and `apt`",
+        "`rpm` and `yum`",
+        "`pip` and `conda`",
+        "`sh` and `bash`"
+      ],
+      "correctAnswer": "`dpkg` and `apt`",
+      "rubric": null,
+      "explanation": "Raspbian is Debian-based and includes `dpkg` and `apt` by default to automate package installation, updates, removals, and dependency resolution from remote repositories, whereas `rpm` is for Red Hat Linux [p. 15]."
+    },
+    {
+      "id": "itt569-ch8-q5",
+      "pageNumber": 21,
+      "topicHint": "Raspberry Pi Limitations vs Arduino",
+      "type": "mcq",
+      "difficulty": "hard",
+      "bloomLevel": "Analysis",
+      "prompt": "A biomedical engineering student wants to read a continuous analog sensor voltage with strict real-time timing and minimal power draw. Why might pairing an Arduino with a Raspberry Pi be necessary?",
+      "options": [
+        "The Raspberry Pi lacks analog GPIO pins, is not real-time, and can draw more power/size than needed",
+        "The Raspberry Pi cannot run Python scripts or connect to external USB peripherals",
+        "The Arduino provides an HDMI video output and 1.2 GHz quad-core Linux desktop environment",
+        "The Raspberry Pi supports only Bluetooth Low Energy and blocks wired Ethernet traffic"
+      ],
+      "correctAnswer": "The Raspberry Pi lacks analog GPIO pins, is not real-time, and can draw more power/size than needed",
+      "rubric": null,
+      "explanation": "Although powerful, the Raspberry Pi lacks analog GPIO pins, is not real-time, and may exceed size/power budgets—limitations commonly solved by pairing it with an Arduino microcontroller [p. 21]."
+    },
+    {
+      "id": "itt569-ch8-q6",
+      "pageNumber": 25,
+      "topicHint": "Packet Tracer SBC vs MCU Ports",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Remember",
+      "prompt": "When prototyping in Cisco Packet Tracer 7.0, what key I/O hardware difference separates the PT MCU emulator from the PT SBC emulator?",
+      "options": [
+        "PT MCU includes 4 analog I/O ports (plus 6 digital and 1 USB); PT SBC has 10 digital I/O ports and 2 USB ports",
+        "PT SBC includes 4 analog I/O ports and no digital ports; PT MCU provides 2 USB ports and no analog ports",
+        "Only PT SBC can execute Python programs; PT MCU supports exclusively Blockly drag-and-drop scripts",
+        "PT MCU simulates a full Linux Raspberry Pi desktop; PT SBC simulates a basic Arduino resistor board"
+      ],
+      "correctAnswer": "PT MCU includes 4 analog I/O ports (plus 6 digital and 1 USB); PT SBC has 10 digital I/O ports and 2 USB ports",
+      "rubric": null,
+      "explanation": "PT SBC emulates a Raspberry Pi with 2 USB ports and 10 digital I/O ports, whereas PT MCU emulates a microcontroller with 1 USB port, 6 digital I/O ports, and 4 analog I/O ports—both programmable with Python [p. 25]."
+    },
+    {
+      "id": "itt569-ch8-q7",
+      "pageNumber": 8,
+      "topicHint": "Secure IoT Coding Principles",
+      "type": "short_answer",
+      "difficulty": "hard",
+      "bloomLevel": "Evaluation",
+      "prompt": "[4 marks] State four software security obligations an IoT device's code must uphold to protect both itself and the wider Internet.",
+      "options": null,
+      "rubric": "1 mark each for all four principles: (1) protect itself from attacks impairing function or unauthorized unintended use; (2) protect private authentication credentials and key material from disclosure; (3) protect received, transmitted, and locally stored data from unauthorized disclosure; (4) prevent itself from being used as a vector to attack other devices/hosts on the Internet.",
+      "correctAnswer": "IoT device code must: (1) protect the device from attacks that impair its function or hijack it for unintended unauthorized purposes; (2) safeguard private authentication credentials and cryptographic key material from disclosure; (3) protect received, transmitted, and locally stored data from unauthorized access or disclosure; and (4) prevent the device from being weaponized as an attack vector against other devices or hosts on the Internet.",
+      "explanation": "Secure coding protects device integrity, credentials/keys, data confidentiality across states, and downstream hosts from lateral botnet/pivot attacks [p. 8]."
+    },
+    {
+      "id": "itt569-ch8-q8",
+      "pageNumber": 12,
+      "topicHint": "Linux Kernel, Shell, and Raspbian",
+      "type": "short_answer",
+      "difficulty": "easy",
+      "bloomLevel": "Understand",
+      "prompt": "[4 marks] Explain the relationship between a Linux distribution, the Linux kernel, and the shell (CLI), naming the Debian-based distribution tailored for the Raspberry Pi.",
+      "options": null,
+      "rubric": "1 mark: Distribution bundles kernel plus customized tools/software packages; 1 mark: Kernel is core OS component; 1 mark: Shell is text-based command interpreter (CLI); 1 mark: Names Raspbian (based on Debian).",
+      "correctAnswer": "A Linux distribution combines the core Linux kernel with customized tools and software packages (for example, Debian, Ubuntu, or Red Hat). The operating system splits into the kernel and the shell, where the shell acts as a text-based command interpreter known as the command line interface (CLI). Raspbian is the Debian-based Linux distribution created specifically for the Raspberry Pi.",
+      "explanation": "Linux requires minimal hardware resources and divides into the kernel and CLI shell; Raspbian adapts Debian specifically for Raspberry Pi deployments [p. 12]."
+    }
+  ],
+  "itt569-itt569-chapter-9-network-fog-cloud-computing-mod": [
+    {
+      "id": "itt569-ch9-q1",
+      "pageNumber": 6,
+      "topicHint": "Ethernet vs IP Protocols",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Understand",
+      "prompt": "Which distinction correctly contrasts the roles of Ethernet and Internet Protocol (IP) in moving IoT packets across networks?",
+      "options": [
+        "Ethernet governs communication between local devices; IP enables communication between remote devices",
+        "IP governs physical cable voltages inside a LAN; Ethernet routes packets across global ISP backbones",
+        "Ethernet provides cloud billing dashboards; IP assigns Bluetooth Low Energy beacon sleep timers",
+        "Both protocols function only inside single-router SOHO homes and cannot cross intermediary routers"
+      ],
+      "correctAnswer": "Ethernet governs communication between local devices; IP enables communication between remote devices",
+      "rubric": null,
+      "explanation": "Ethernet rules govern communication among local devices, while IP enables communication across remote networks—directed hop-by-hop by intermediary routers [p. 6]."
+    },
+    {
+      "id": "itt569-ch9-q2",
+      "pageNumber": 9,
+      "topicHint": "CoAP vs MQTT Comparison",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Analysis",
+      "prompt": "A utility deploys thousands of water meters behind NAT firewalls that must stream alerts to multiple dashboards simultaneously through a central broker. Which IoT protocol fits better than CoAP, and why?",
+      "options": [
+        "MQTT — it supports many-to-many brokered messaging over a long-lived outgoing TCP connection",
+        "CoAP — it mandates a central TCP broker that broadcasts UDP packets to all subscribers",
+        "MQTT — it relies on stateless one-to-one UDP client-server packets with port forwarding",
+        "CoAP — it maintains permanent outgoing TCP sessions specifically to eliminate NAT handling"
+      ],
+      "correctAnswer": "MQTT — it supports many-to-many brokered messaging over a long-lived outgoing TCP connection",
+      "rubric": null,
+      "explanation": "MQTT is a many-to-many publish/subscribe protocol using a long-lived outgoing TCP connection to a central broker (working cleanly behind NAT), whereas CoAP is primarily one-to-one client-server state transfer over UDP [p. 9]."
+    },
+    {
+      "id": "itt569-ch9-q3",
+      "pageNumber": 12,
+      "topicHint": "Bluetooth Low Energy (BLE)",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Understand",
+      "prompt": "Why can retail location beacons and fitness trackers powered by Bluetooth Low Energy (BLE) run on small batteries for several years?",
+      "options": [
+        "They connect in milliseconds at 1 Mbps and immediately return to sleep mode until reconnected",
+        "They stay continuously linked at 100 Mbps over cellular licensed spectrum without sleeping",
+        "They operate exclusively at sub-kilohertz frequencies with a 0.3 kbps transfer rate",
+        "They bypass encryption and harvest ambient Wi-Fi power over 5 GHz Ethernet ports"
+      ],
+      "correctAnswer": "They connect in milliseconds at 1 Mbps and immediately return to sleep mode until reconnected",
+      "rubric": null,
+      "explanation": "BLE operates in the 2.4 GHz ISM band with fast millisecond connections and a 1 Mbps data rate, then drops back into \"sleep mode\" between connections—extending battery life for years [p. 12]."
+    },
+    {
+      "id": "itt569-ch9-q4",
+      "pageNumber": 14,
+      "topicHint": "LoRaWAN Topology & Security",
+      "type": "mcq",
+      "difficulty": "hard",
+      "bloomLevel": "Analysis",
+      "prompt": "Which architectural and security description accurately characterizes LoRaWAN for wide-area, power-constrained IoT sensors?",
+      "options": [
+        "Extended star topology relaying through gateways at 0.3–50 kbps, using multi-layer keys across Application, Network, and Device layers",
+        "Point-to-point Bluetooth mesh operating at 1 Gbps with a single shared unencrypted public key",
+        "High-mobility cellular ring running 100 Mbps video streams with zero backend network server",
+        "Short-range indoor protocol capped at 250 kbps that lacks built-in encryption until version 2.0"
+      ],
+      "correctAnswer": "Extended star topology relaying through gateways at 0.3–50 kbps, using multi-layer keys across Application, Network, and Device layers",
+      "rubric": null,
+      "explanation": "LoRaWAN typically forms an extended star topology where gateways relay messages between end devices and a central network server at 0.3–50 kbps, protected by multi-layer encryption with unique Application, Network, and Device keys [p. 14]."
+    },
+    {
+      "id": "itt569-ch9-q5",
+      "pageNumber": 19,
+      "topicHint": "Fog Computing Safety & Security Benefits",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "A high-speed train must trigger emergency braking within milliseconds of detecting an axle fault while keeping sensitive operational telemetry off external public links. Which computing model is essential?",
+      "options": [
+        "Fog computing running applications at the network edge for immediate local decisions",
+        "Off-premise public cloud SaaS storing weekly batch reports over the Internet",
+        "Offline manual logbooks reviewed at the end of each quarterly rail inspection",
+        "Unencrypted email alerts routed through public hotspot gateways to headquarters"
+      ],
+      "correctAnswer": "Fog computing running applications at the network edge for immediate local decisions",
+      "rubric": null,
+      "explanation": "Fog computing places distributed processing at the edge so systems can take immediate real-time action (like applying train brakes), reduce network traffic burden, and keep sensitive data from leaving the edge [p. 19]."
+    },
+    {
+      "id": "itt569-ch9-q6",
+      "pageNumber": 22,
+      "topicHint": "Self-Encrypting Storage",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Understand",
+      "prompt": "An intermittently connected wildlife camera caches recordings locally before uploading. What advantage does a self-encrypting drive offer for securing data at rest?",
+      "options": [
+        "Encryption and decryption execute inside the drive controller itself, independent of the operating system",
+        "It eliminates the need for firmware updates on the camera's wireless transmission interface",
+        "It automatically transmits raw unencrypted video copies to multiple public cloud vendors",
+        "It prevents physical removal of the camera by locking its enclosure with a solenoid coil"
+      ],
+      "correctAnswer": "Encryption and decryption execute inside the drive controller itself, independent of the operating system",
+      "rubric": null,
+      "explanation": "Self-encrypting drives build encryption right into the drive controller so encryption and decryption run independently of the OS, protecting temporarily stored IoT data from tampering or theft [p. 22]."
+    },
+    {
+      "id": "itt569-ch9-q7",
+      "pageNumber": 8,
+      "topicHint": "CoAP vs MQTT Protocol Trade-offs",
+      "type": "short_answer",
+      "difficulty": "hard",
+      "bloomLevel": "Analysis",
+      "prompt": "[4 marks] Compare CoAP and MQTT across (a) communication model, (b) transport protocol, and (c) message metadata/discovery support.",
+      "options": null,
+      "rubric": "1 mark: Communication model (CoAP: one-to-one client-server state transfer; MQTT: many-to-many publish/subscribe via central broker); 1 mark: Transport protocol (CoAP: UDP; MQTT: long-lived TCP); 2 marks: Metadata/discovery (CoAP includes inbuilt content negotiation and discovery; MQTT has no built-in message-type labeling/metadata, so clients must agree on formats up front).",
+      "correctAnswer": "CoAP is primarily a one-to-one state-transfer protocol between client and server, whereas MQTT is a many-to-many publish/subscribe protocol routing messages through a central broker. CoAP sends and receives UDP packets (requiring tunneling/port forwarding or device-initiated links behind NAT), while MQTT maintains a long-lived outgoing TCP connection to the broker (which works smoothly behind NAT). Finally, CoAP provides built-in content negotiation and discovery, whereas MQTT does not label messages with types or metadata—requiring clients to know message formats up front.",
+      "explanation": "Choosing between CoAP and MQTT hinges on state-transfer vs brokered pub/sub messaging, UDP vs long-lived TCP transport (including NAT behavior), and built-in discovery vs pre-agreed message schemas [p. 8]."
+    },
+    {
+      "id": "itt569-ch9-q8",
+      "pageNumber": 11,
+      "topicHint": "ZigBee Features & Security Vulnerability",
+      "type": "short_answer",
+      "difficulty": "medium",
+      "bloomLevel": "Understand",
+      "prompt": "[4 marks] Describe two technical characteristics of ZigBee (data rate, power/range profile, or Application Profile ID) and explain the root cause of the security vulnerabilities found in ZigBee version 1.2.",
+      "options": null,
+      "rubric": "2 marks: Two accurate traits (low-energy/low-power/low-data-rate PAN; 250 kbps best for intermittent transmissions; 16-bit Application Profile ID distinguishing public/manufacturing/private domains for cross-vendor interoperability); 2 marks: Explains v1.2 flaws stemmed from design choices intended to make it easier for end users to add devices to the ZigBee network.",
+      "correctAnswer": "ZigBee is a low-energy, low-power wireless protocol for personal area networks offering a 250 kbps transfer rate suited to intermittent transmissions such as home automation or medical device data collection. It tags requests with 16-bit Application Profile IDs (public, manufacturing, or private) to distinguish domains and enable multi-vendor interoperability. However, ZigBee version 1.2 suffers serious exploitable security vulnerabilities mainly caused by design shortcuts meant to simplify onboarding when end users add a new device to the network.",
+      "explanation": "ZigBee pairs low-power 250 kbps PAN links with 16-bit interoperability profiles, yet usability shortcuts during device joining introduced major flaws in ZigBee 1.2 [p. 11]."
+    }
+  ],
+  "itt569-itt569-chapter-10-iot-applications-in-business-m": [
+    {
+      "id": "itt569-ch10-q1",
+      "pageNumber": 5,
+      "topicHint": "Converged vs Independent Networks",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Understand",
+      "prompt": "An office tower currently runs separate, isolated networks for HVAC, lighting, security cameras, and telephones. Why would migrating to a converged network benefit this building?",
+      "options": [
+        "It supports multiple services on one platform with unified security, analytics, and management",
+        "It permanently disconnects building systems from the Internet to stop all software updates",
+        "It eliminates the need for any routers, switches, or industrial Ethernet cabling inside floors",
+        "It isolates every vendor's sensors into independent silos unable to share operational data"
+      ],
+      "correctAnswer": "It supports multiple services on one platform with unified security, analytics, and management",
+      "rubric": null,
+      "explanation": "Independent networks are harder to integrate into the IoT, whereas a converged network carries multiple services (HVAC, voice, video, security, device control) on a single platform with comprehensive security, analytics, and management [p. 5]."
+    },
+    {
+      "id": "itt569-ch10-q2",
+      "pageNumber": 8,
+      "topicHint": "Data, Control, and Management Planes",
+      "type": "mcq",
+      "difficulty": "hard",
+      "bloomLevel": "Application",
+      "prompt": "In a smart parking deployment, sensors send bay availability to a server, routers pick the best mesh path, and admins log in to push firmware patches and adjust polling intervals. Which plane corresponds to each activity?",
+      "options": [
+        "Sending bay status = Data plane; choosing mesh routes = Control plane; pushing firmware patches = Management plane",
+        "Sending bay status = Management plane; choosing mesh routes = Data plane; pushing firmware patches = Control plane",
+        "Sending bay status = Control plane; choosing mesh routes = Management plane; pushing firmware patches = Data plane",
+        "All three activities execute solely within the Management plane because they alter sensor behavior"
+      ],
+      "correctAnswer": "Sending bay status = Data plane; choosing mesh routes = Control plane; pushing firmware patches = Management plane",
+      "rubric": null,
+      "explanation": "The Data plane receives and forwards payload data (parking status), the Control plane acts as the brain making forwarding/routing decisions, and the Management plane handles configuration changes and firmware/software updates [p. 8]."
+    },
+    {
+      "id": "itt569-ch10-q3",
+      "pageNumber": 12,
+      "topicHint": "Horizontal vs Vertical Markets",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Analysis",
+      "prompt": "A software firm sells an education-only search platform covering kindergartens through universities, while a cybersecurity vendor sells endpoint protection to hospitals, banks, and factories alike. How are these two markets classified?",
+      "options": [
+        "Education platform serves a vertical market; cybersecurity vendor serves a horizontal market",
+        "Education platform serves a horizontal market; cybersecurity vendor serves a vertical market",
+        "Both operate purely as horizontal markets because every customer uses a web browser",
+        "Both operate purely as vertical markets because each product relies on cloud storage"
+      ],
+      "correctAnswer": "Education platform serves a vertical market; cybersecurity vendor serves a horizontal market",
+      "rubric": null,
+      "explanation": "Vertical markets serve specialized needs within a single industry top-to-bottom (e.g., education, healthcare, automotive), contrasting with horizontal markets that cut across multiple industries [p. 12]."
+    },
+    {
+      "id": "itt569-ch10-q4",
+      "pageNumber": 13,
+      "topicHint": "Predictive Maintenance (PdM)",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Understand",
+      "prompt": "A rail operator embeds sensors in locomotives to track operating hours, machine output, and environmental stress so components are serviced right before failing. What is this Industrial Internet application called?",
+      "options": [
+        "Predictive maintenance (PdM)",
+        "Horizontal market segmentation",
+        "Context-aware digital signage",
+        "Reactive break-fix scheduling"
+      ],
+      "correctAnswer": "Predictive maintenance (PdM)",
+      "rubric": null,
+      "explanation": "Predictive maintenance (PdM) combines embedded sensors, data analytics, and sometimes AI to monitor equipment condition and detect signs of wear or failure before downtime occurs [p. 13]."
+    },
+    {
+      "id": "itt569-ch10-q5",
+      "pageNumber": 18,
+      "topicHint": "Connected Healthcare Workflow Solutions",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "A hospital wants to locate mobile infusion pumps instantly, track staff movements for infection control, and monitor multiple at-risk patients remotely without assigning one-to-one sitters. Which two Cisco workflow solutions address these needs?",
+      "options": [
+        "Context-Aware (Location-Aware) Healthcare and Virtual Patient Observation",
+        "Digital Media Suite and Smart + Connected Lighting",
+        "GridBlocks Architecture and Connected Supply Chain",
+        "Smart + Connected Parking and Secure Ops"
+      ],
+      "correctAnswer": "Context-Aware (Location-Aware) Healthcare and Virtual Patient Observation",
+      "rubric": null,
+      "explanation": "Context-Aware Healthcare uses wireless and RFID to track equipment, staff, and patients in real time, while Virtual Patient Observation uses video/audio to monitor multiple patients simultaneously and reduce one-to-one sitter demand [p. 18]."
+    },
+    {
+      "id": "itt569-ch10-q6",
+      "pageNumber": 25,
+      "topicHint": "Siloed Operational Technology (OT)",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Analysis",
+      "prompt": "A factory operates an assembly-line PLC network, a separate robotics network, and an isolated HVAC platform that cannot exchange data with each other or IT. Which of the following is NOT listed as a negative consequence of such siloed OT?",
+      "options": [
+        "Unified real-time visibility across every supplier and distributor",
+        "Inefficient operations and slow response times",
+        "Poor quality control and high overhead costs",
+        "Compromised security due to diverse unintegrated networks"
+      ],
+      "correctAnswer": "Unified real-time visibility across every supplier and distributor",
+      "rubric": null,
+      "explanation": "Siloed OT causes inefficient operations, slow response times, poor quality control, high overhead, and compromised security; unified supply-chain visibility is a benefit of *integrated* IoT manufacturing rather than siloed networks [p. 25]."
+    },
+    {
+      "id": "itt569-ch10-q7",
+      "pageNumber": 9,
+      "topicHint": "Securing IIoT Networks & Attack Pivot",
+      "type": "short_answer",
+      "difficulty": "hard",
+      "bloomLevel": "Evaluation",
+      "prompt": "[6 marks] In an industrial plant, an attacker exploits an outdated, unauthenticated temperature sensor and pivots to SCADA servers. Explain two distinct operational impacts of this attack and recommend four hardening measures from the notes.",
+      "options": null,
+      "rubric": "2 marks: Two impacts (data integrity loss via fake readings; operational downtime/production halts; lateral movement toward SCADA/data theft/sabotage); 4 marks: Four valid hardening steps (update firmware regularly/buy updatable devices, change default credentials, segment IoT onto a separate network/VLAN, limit management access to trusted sources, turn off unnecessary services, buy from reputable manufacturers).",
+      "correctAnswer": "Two major operational impacts are data integrity loss (fake temperature readings disrupt automated heating decisions) and lateral movement (pivoting from the compromised sensor into critical control servers or SCADA systems), which can also cause operational downtime and production halts. Four hardening measures are: (1) segment IoT devices onto a dedicated network or VLAN; (2) change all default usernames and passwords; (3) check for and apply firmware updates regularly (choosing easily updatable devices from reputable vendors); and (4) restrict management access to trusted sources while disabling unnecessary services.",
+      "explanation": "Compromising a single unpatched OT sensor can cause fake telemetry, downtime, and lateral movement into SCADA; layered hygiene—VLAN segmentation, credential changes, patching, and minimal attack surface—mitigates these risks [p. 9]."
+    },
+    {
+      "id": "itt569-ch10-q8",
+      "pageNumber": 23,
+      "topicHint": "Smart Grids & Prosumers",
+      "type": "short_answer",
+      "difficulty": "easy",
+      "bloomLevel": "Understand",
+      "prompt": "[4 marks] Explain two energy-sector pressures driving smart-grid adoption, and state what fundamental shift a smart grid introduces regarding electricity consumers.",
+      "options": null,
+      "rubric": "2 marks: Two energy challenges (rapidly rising consumption straining providers; pressure to adopt low-carbon sources such as solar, wind, and hydro instead of fossil fuels); 2 marks: Smart grid interconnects producers, storage, and consumers so consumers can also generate electricity for themselves and feed power back to the grid.",
+      "correctAnswer": "Two pressures driving smart grids are rapid increases in electricity consumption that strain utilities, and growing pressure to transition from fossil fuels to low-carbon sources such as solar, wind, and hydro. A smart grid creates richer interconnections among producers, storage facilities, and consumers—introducing the shift where consumers can generate electricity for themselves and supply surplus power back into the grid.",
+      "explanation": "Smart grids modernize power delivery to absorb rising demand and renewable generation while turning traditional consumers into active power contributors [p. 23]."
+    }
+  ],
+  "itt569-itt569-sow": [
+    {
+      "id": "itt569-sow-q1",
+      "pageNumber": 3,
+      "topicHint": "Assessment Weighting Breakdown",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Remember",
+      "prompt": "How are the final course marks for ITT569 distributed across Continuous Assessment and Final Assessment components?",
+      "options": [
+        "70% Continuous (10% Test, 20% Lab Assessment, 40% Presentation) and 30% Final Test",
+        "60% Continuous (20% Test, 20% Lab Assessment, 20% Presentation) and 40% Final Test",
+        "50% Continuous (10% Test, 15% Lab Assessment, 25% Presentation) and 50% Final Test",
+        "80% Continuous (20% Test, 30% Lab Assessment, 30% Presentation) and 20% Final Test"
+      ],
+      "correctAnswer": "70% Continuous (10% Test, 20% Lab Assessment, 40% Presentation) and 30% Final Test",
+      "rubric": null,
+      "explanation": "ITT569 totals 70% continuous assessment (Ujian 10%, Lab Assessment 20%, Pembentangan/Presentation 40%) plus 30% final assessment (Ujian Akhir/Final Test) [p. 3]."
+    },
+    {
+      "id": "itt569-sow-q2",
+      "pageNumber": 3,
+      "topicHint": "GenAI (KBG) Usage Limits",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Understand",
+      "prompt": "Under the ITT569 assessment policy, which assessment permits limited GenAI (KBG) usage at Tahap 2 (11–30%) and which prohibits GenAI entirely at Tahap 0 (0%)?",
+      "options": [
+        "Pembentangan (Presentation) permits Tahap 2; Ujian Akhir (Final Test) enforces Tahap 0",
+        "Lab Assessment permits Tahap 2; Pembentangan (Presentation) enforces Tahap 0",
+        "Ujian (Test) permits Tahap 2; Lab Assessment enforces Tahap 0",
+        "Ujian Akhir (Final Test) permits Tahap 2; Ujian (Test) enforces Tahap 0"
+      ],
+      "correctAnswer": "Pembentangan (Presentation) permits Tahap 2; Ujian Akhir (Final Test) enforces Tahap 0",
+      "rubric": null,
+      "explanation": "Ujian and Lab Assessment allow minimum GenAI use (Tahap 1, 0–10%), Pembentangan allows limited use (Tahap 2, 11–30%), and Ujian Akhir strictly forbids GenAI (Tahap 0, 0%) [p. 3]."
+    },
+    {
+      "id": "itt569-sow-q3",
+      "pageNumber": 1,
+      "topicHint": "Course Learning Outcomes",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Remember",
+      "prompt": "Which set of cognitive and psychomotor levels matches the three official Course Learning Outcomes (CLOs) of ITT569?",
+      "options": [
+        "Explain IoT concepts (C2), construct an IoT prototype (P5), and apply problem-solving skills (C3)",
+        "Memorize circuit laws (C1), design custom silicon wafers (P7), and publish a journal article (C6)",
+        "Manage enterprise budgets (C4), solder industrial PCBs exclusively (P3), and audit tax filings (C5)",
+        "Translate network standards (C2), administer database backups (P4), and critique hardware pricing (C5)"
+      ],
+      "correctAnswer": "Explain IoT concepts (C2), construct an IoT prototype (P5), and apply problem-solving skills (C3)",
+      "rubric": null,
+      "explanation": "ITT569 targets three CLOs: explaining IoT concepts and technologies (C2), constructing an IoT prototype (P5), and applying problem-solving skills to create real-world IoT solutions (C3) [p. 1]."
+    },
+    {
+      "id": "itt569-sow-q4",
+      "pageNumber": 2,
+      "topicHint": "Mini-Project & Practical Progression",
+      "type": "short_answer",
+      "difficulty": "medium",
+      "bloomLevel": "Understand",
+      "prompt": "[4 marks] Trace how the ITT569 Scheme of Work structures the hands-on progression from Module 1 software/simulation topics into Module 2 hardware labs and the culminating Mini Project.",
+      "options": null,
+      "rubric": "2 marks: Mentions early weeks cover Chapters 1–5 with Packet Tracer/Python/Smarthome/Wireless Security labs plus group formation and Week 6 Quiz + Mini Project Proposal submission; 2 marks: Mentions later weeks cover Chapters 6–10 with TinkerCAD circuit design, LED/buzzer, temperature/humidity, and Raspberry Pi/Arduino labs, leading into Chapter 11 solution creation and the Week 14 Mini Project Presentation.",
+      "correctAnswer": "Weeks 1–5 cover Topics 1–5 alongside foundational labs (Intro to IoT, Adding IoT and Sensors, Python & Dataset, Smarthome, and Wireless Security) while forming mini-project groups and submitting the proposal alongside the Quiz in Week 6. Weeks 7–11 shift to Topics 6–10 with hardware-oriented labs (TinkerCAD circuit design, Blinking LED & Buzzer, Temperature & Humidity, and Raspberry Pi/Arduino) and a Lab Assessment. Weeks 12–13 guide students in creating an IoT solution (Topic 11), culminating in the Mini Project Presentation in Week 14.",
+      "explanation": "The syllabus sequences conceptual and simulated labs in Weeks 1–6 before progressing to circuit/microcontroller hardware labs in Weeks 7–11 and capstone solution delivery in Weeks 12–14 [p. 2]."
+    }
+  ]
+}

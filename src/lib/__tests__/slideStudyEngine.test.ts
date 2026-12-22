@@ -4,8 +4,13 @@ import {
   buildDeckGroundedDistractors,
   buildStudyTricks,
   computeSlideCoverage,
+  deriveSlideHeading,
   ensureCompleteSlideCoverage,
+  isBoilerplateLine,
+  isLearningObjectiveLine,
+  reflowLines,
   selectSlidesForExam,
+  synthesizeExamQuestion,
 } from "../slideStudyEngine";
 
 describe("Slide-Grounded Study Engine", () => {
@@ -130,5 +135,82 @@ DNA Polymerase: Enzyme that synthesizes the new DNA strand using template base p
     const range = selectSlidesForExam(pages, 5, "slide_range", 3, 6);
     expect(range.length).toBe(5);
     expect(range.every((p) => p.pageNumber >= 3 && p.pageNumber <= 6)).toBe(true);
+  });
+
+  it("strips Cisco/Wiley/UiTM copyright footers, emails, and learning objectives", () => {
+    expect(
+      isBoilerplateLine("2 © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential")
+    ).toBe(true);
+    expect(isBoilerplateLine("Copyright © 2015 John Wiley & Sons, Inc.")).toBe(true);
+    expect(isBoilerplateLine("O N : T R A N S P O R T")).toBe(true);
+    expect(isBoilerplateLine("lecturer@uitm.edu.my")).toBe(true);
+
+    expect(
+      isLearningObjectiveLine("Explain how digital transformation affects business, industry, and our daily lives.")
+    ).toBe(true);
+    expect(
+      isLearningObjectiveLine("At the end of this lesson, students will be able to configure MQTT.")
+    ).toBe(true);
+  });
+
+  it("merges wrapped headings like 'Chapter 1: Everything is\\nConnected' and reflows wrapped prose", () => {
+    const wrappedHeading = "Chapter 1: Everything is\nConnected\nIoT links devices globally.";
+    expect(deriveSlideHeading(wrappedHeading, 1)).toBe("Chapter 1: Everything is Connected");
+
+    const reflowed = reflowLines([
+      "The Internet of Things (IoT) is the",
+      "connection of millions of smart devices to the Internet.",
+      "Sensors collect physical data from the environment.",
+    ]);
+    expect(reflowed[0]).toBe(
+      "The Internet of Things (IoT) is the connection of millions of smart devices to the Internet."
+    );
+    expect(reflowed[1]).toBe("Sensors collect physical data from the environment.");
+  });
+
+  it("synthesizes clean fallback exam questions without copyright footers, bare headings, or objectives", () => {
+    const pages = [
+      {
+        pageNumber: 1,
+        content: `Chapter 1: Everything is\nConnected\n2 © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential\nExplain how digital transformation affects business, industry, and our daily lives.`,
+        wordCount: 30,
+      },
+      {
+        pageNumber: 2,
+        content: `Digital Transformation\nDigital Transformation: The application of digital technology to provide the stage for business and industry innovation.\n1.1 Digital Transformation\n2 © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential`,
+        wordCount: 35,
+      },
+      {
+        pageNumber: 3,
+        content: `Sensors and Actuators\nSensor: A device that detects physical changes in the environment and converts them into electrical signals.\nActuator: A component that converts electrical control signals into physical movement or action.`,
+        wordCount: 35,
+      },
+      {
+        pageNumber: 4,
+        content: `Controller\nController: A microprocessor or microcontroller that processes sensor inputs and decides which actuator commands to trigger.\nFog Computing: Processing data near the network edge close to where IoT devices generate it.`,
+        wordCount: 35,
+      },
+    ];
+
+    const q = synthesizeExamQuestion({
+      page: pages[2],
+      allPages: pages,
+      topicName: "Sensors and Actuators",
+      difficulty: "medium",
+      sourceType: "pdf",
+      questionIndex: 0,
+    });
+
+    const blob = [q.prompt, q.correctAnswer, q.explanation, ...(q.options ?? [])]
+      .join(" ")
+      .toLowerCase();
+    expect(blob).not.toContain("cisco confidential");
+    expect(blob).not.toContain("all rights reserved");
+    expect(blob).not.toContain("explain how digital transformation");
+    expect(blob).not.toContain("chapter 1: everything is\n");
+    if (q.type === "mcq") {
+      expect(q.options).toHaveLength(4);
+      expect(q.options).toContain(q.correctAnswer);
+    }
   });
 });

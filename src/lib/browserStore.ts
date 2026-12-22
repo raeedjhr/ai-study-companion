@@ -12,15 +12,23 @@ import {
   tokenize,
   type IndexedPage,
 } from "./chunker";
+import {
+  selectCuratedQuestions,
+  type CuratedLecturerQuestion,
+  type SubjectQuestionBank,
+} from "./questionBank";
 import { formatCitation } from "./citations";
 import { parsePptxData } from "./pptxParser";
 import {
   buildCompleteSlideNotes,
-  buildDeckGroundedDistractors,
   buildStudyTricks,
   deriveSlideHeading,
   extractAllSlideLines,
+  extractDeckGlossary,
+  extractTestableFacts,
+  isNonTestableSlide,
   selectSlidesForExam,
+  synthesizeExamQuestion,
   type GeneratedStudyTricks,
   type SourceKind,
 } from "./slideStudyEngine";
@@ -188,6 +196,8 @@ let cachedLibrary: LibraryJSON | null = null;
 let libraryPromise: Promise<LibraryJSON> | null = null;
 const cachedSubjectPages: Record<string, Record<string, StoredPage[]>> = {};
 const subjectPagesPromises: Record<string, Promise<Record<string, StoredPage[]>>> = {};
+const cachedSubjectQuestions: Record<string, SubjectQuestionBank> = {};
+const subjectQuestionsPromises: Record<string, Promise<SubjectQuestionBank>> = {};
 let memoryOverlay: UserOverlay | null = null;
 
 function uid(prefix: string): string {
@@ -237,6 +247,30 @@ async function ensureSubjectPagesLoaded(
       });
   }
   return subjectPagesPromises[subject];
+}
+
+async function ensureSubjectQuestionsLoaded(
+  subject: string | undefined
+): Promise<SubjectQuestionBank> {
+  if (!subject || subject === "Custom") return {};
+  if (cachedSubjectQuestions[subject]) return cachedSubjectQuestions[subject];
+  if (!subjectQuestionsPromises[subject]) {
+    subjectQuestionsPromises[subject] = window
+      .fetch(`${BASE_PATH}/data/questions/${encodeURIComponent(subject)}.json`)
+      .then((res) => {
+        if (!res.ok) return {};
+        return res.json() as Promise<SubjectQuestionBank>;
+      })
+      .then((data) => {
+        cachedSubjectQuestions[subject] = data;
+        return data;
+      })
+      .catch(() => {
+        delete subjectQuestionsPromises[subject];
+        return {};
+      });
+  }
+  return subjectQuestionsPromises[subject];
 }
 
 function loadOverlay(): UserOverlay {
@@ -686,33 +720,38 @@ export async function handleStaticApiRequest(
           });
         }
 
-        // Topics spanning full deck (1..N)
+        // Topics spanning content slides (skipping cover/objectives/bio slides)
+        const contentPages = pages.filter((p) => !isNonTestableSlide(p));
+        const topicPool = contentPages.length > 0 ? contentPages : pages;
         const targetTopics = Math.min(
           7,
-          Math.max(pages.length >= 5 ? 5 : pages.length, Math.min(6, pages.length))
+          Math.max(topicPool.length >= 5 ? 5 : topicPool.length, Math.min(6, topicPool.length))
         );
-        const stride = pages.length / Math.max(1, targetTopics);
+        const stride = topicPool.length / Math.max(1, targetTopics);
         const newTopics: StoredTopic[] = [];
         const seenNames = new Set<string>();
         for (let i = 0; i < targetTopics; i++) {
           const startIdx = Math.floor(i * stride);
-          const endIdx = Math.min(pages.length - 1, Math.max(startIdx, Math.floor((i + 1) * stride) - 1));
-          const rep = pages[startIdx];
-          let name = deriveSlideHeading(rep.content, rep.pageNumber).slice(0, 48).trim();
+          const endIdx = Math.min(topicPool.length - 1, Math.max(startIdx, Math.floor((i + 1) * stride) - 1));
+          const rep = topicPool[startIdx];
+          let name = deriveSlideHeading(rep.content, rep.pageNumber).slice(0, 56).trim();
           if (seenNames.has(name.toLowerCase())) {
             name = `${name} (${rep.pageNumber})`;
           }
           seenNames.add(name.toLowerCase());
+          const firstFact = extractTestableFacts(rep)[0];
           const firstLine = extractAllSlideLines(rep.content).find((l) => l !== name);
           newTopics.push({
             id: uid("topic"),
             documentId: docId,
             name,
-            description: firstLine
-              ? firstLine.slice(0, 150)
-              : `Core ideas from ${sourceType === "pptx" ? "Slide" : "page"} ${rep.pageNumber}.`,
+            description:
+              firstFact?.text?.slice(0, 150) ||
+              (firstLine
+                ? firstLine.slice(0, 150)
+                : `Core ideas from ${sourceType === "pptx" ? "Slide" : "page"} ${rep.pageNumber}.`),
             masteryScore: 0,
-            sourcePages: pages.slice(startIdx, endIdx + 1).map((p) => p.pageNumber),
+            sourcePages: topicPool.slice(startIdx, endIdx + 1).map((p) => p.pageNumber),
           });
         }
         ov.addedTopics.push(...newTopics);
@@ -1165,40 +1204,148 @@ export async function handleStaticApiRequest(
         }
 
         const docPagesCache: Record<string, StoredPage[]> = {};
+        const docQuestionsCache: Record<string, CuratedLecturerQuestion[]> = {};
         await Promise.all(
           selectedDocs.map(async (d) => {
-            docPagesCache[d.id] = await getPagesForDoc(lib, ov, d.id);
+            const [pages, subjectBank] = await Promise.all([
+              getPagesForDoc(lib, ov, d.id),
+              ensureSubjectQuestionsLoaded(d.subject),
+            ]);
+            docPagesCache[d.id] = pages;
+            docQuestionsCache[d.id] = subjectBank[d.id] ?? [];
           })
         );
 
         const effectiveScope: ExamScopeMode =
           focusTopicId && strictFocus ? "topic_focus" : rawScope;
 
-        const targets: Array<{
-          doc: StoredDocument;
-          topic: StoredTopic | null;
-          page: StoredPage;
-        }> = [];
+        const examId = uid("exam");
+        const createdQs: StoredExamQuestion[] = [];
+        const usedPrompts = new Set<string>();
+        const runSeed = Date.now() + Math.floor(Math.random() * 100000);
+        const glossaryByDoc: Record<string, ReturnType<typeof extractDeckGlossary>> = {};
+        const factsByDoc: Record<string, ReturnType<typeof extractTestableFacts>> = {};
+
+        const getFallbackAssets = (d: StoredDocument) => {
+          const dPages = docPagesCache[d.id] ?? [];
+          if (!glossaryByDoc[d.id]) {
+            glossaryByDoc[d.id] = extractDeckGlossary(dPages);
+            factsByDoc[d.id] = dPages
+              .filter((p) => !isNonTestableSlide(p))
+              .flatMap((p) => extractTestableFacts(p));
+          }
+          return {
+            dPages,
+            glossary: glossaryByDoc[d.id],
+            allFacts: factsByDoc[d.id],
+          };
+        };
+
+        const pushSynthesized = (
+          doc: StoredDocument,
+          topic: StoredTopic | null,
+          page: StoredPage
+        ) => {
+          const { dPages, glossary, allFacts } = getFallbackAssets(doc);
+          const st: SourceKind = doc.sourceType;
+          const topicName =
+            topic?.name ?? `${st === "pptx" ? "Slide" : "Page"} ${page.pageNumber}`;
+          const diff: Difficulty =
+            topic && topic.masteryScore < 45
+              ? "easy"
+              : topic && topic.masteryScore >= 75
+              ? "hard"
+              : "medium";
+          const synthesized = synthesizeExamQuestion({
+            page,
+            allPages: dPages,
+            topicName,
+            difficulty: diff,
+            sourceType: st,
+            questionIndex: createdQs.length,
+            glossary,
+            allFacts,
+          });
+          usedPrompts.add(synthesized.prompt.trim().toLowerCase());
+          createdQs.push({
+            id: uid("eq"),
+            examAttemptId: examId,
+            documentId: doc.id,
+            topicId: topic?.id ?? null,
+            orderIndex: createdQs.length,
+            ...synthesized,
+            userAnswer: null,
+            isFlagged: false,
+            isCorrect: null,
+            aiFeedback: null,
+            score: null,
+          });
+        };
 
         if (effectiveScope === "all_slides" || effectiveScope === "slide_range") {
           const perDocBase = Math.floor(questionCount / selectedDocs.length);
           let rem = questionCount - perDocBase * selectedDocs.length;
-          for (const d of selectedDocs) {
+          for (let dIdx = 0; dIdx < selectedDocs.length; dIdx++) {
+            const d = selectedDocs[dIdx];
             const qCnt = perDocBase + (rem > 0 ? 1 : 0);
             if (rem > 0) rem -= 1;
-            const dPages = docPagesCache[d.id] ?? [];
-            const chosenPages = selectSlidesForExam(
-              dPages,
-              qCnt,
-              effectiveScope,
-              slideStart,
-              slideEnd
-            );
             const dTopics = getAllTopics(lib, ov, d.id);
-            for (const pg of chosenPages) {
+            const curatedBank = docQuestionsCache[d.id] ?? [];
+
+            const pickedCurated = selectCuratedQuestions({
+              bankForDoc: curatedBank,
+              count: qCnt,
+              scopeMode: effectiveScope,
+              slideStart,
+              slideEnd,
+              sourceType: d.sourceType,
+              seed: runSeed + dIdx * 101,
+              excludePrompts: usedPrompts,
+            });
+
+            for (const q of pickedCurated) {
               const matchingTopic =
-                dTopics.find((t) => t.sourcePages.includes(pg.pageNumber)) ?? null;
-              targets.push({ doc: d, topic: matchingTopic, page: pg as StoredPage });
+                dTopics.find((t) => t.sourcePages.includes(q.pageNumber)) ?? dTopics[0] ?? null;
+              usedPrompts.add(q.prompt.trim().toLowerCase());
+              createdQs.push({
+                id: uid("eq"),
+                examAttemptId: examId,
+                documentId: d.id,
+                topicId: matchingTopic?.id ?? null,
+                orderIndex: createdQs.length,
+                type: q.type,
+                difficulty: q.difficulty,
+                prompt: q.prompt,
+                options: q.options,
+                correctAnswer: q.correctAnswer,
+                rubric: q.rubric,
+                explanation: q.explanation,
+                pageNumber: q.pageNumber,
+                userAnswer: null,
+                isFlagged: false,
+                isCorrect: null,
+                aiFeedback: null,
+                score: null,
+              });
+            }
+
+            const remaining = qCnt - pickedCurated.length;
+            if (remaining > 0) {
+              const dPages = docPagesCache[d.id] ?? [];
+              const coveredPages = new Set(pickedCurated.map((q) => q.pageNumber));
+              const uncoveredPool = dPages.filter((p) => !coveredPages.has(p.pageNumber));
+              const chosenPages = selectSlidesForExam(
+                uncoveredPool.length >= remaining ? uncoveredPool : dPages,
+                remaining,
+                effectiveScope,
+                slideStart,
+                slideEnd
+              );
+              for (const pg of chosenPages) {
+                const matchingTopic =
+                  dTopics.find((t) => t.sourcePages.includes(pg.pageNumber)) ?? null;
+                pushSynthesized(d, matchingTopic, pg as StoredPage);
+              }
             }
           }
         } else {
@@ -1214,103 +1361,62 @@ export async function handleStaticApiRequest(
             strictFocus && Boolean(focusTopicId)
           );
 
-          for (const a of alloc) {
+          for (let aIdx = 0; aIdx < alloc.length; aIdx++) {
+            const a = alloc[aIdx];
             const topic = topicPool.find((t) => t.id === a.topicId);
             if (!topic) continue;
             const doc = selectedDocs.find((d) => d.id === topic.documentId)!;
-            const dPages = docPagesCache[doc.id] ?? [];
-            const relevant = dPages.filter((p) => topic.sourcePages.includes(p.pageNumber));
-            const usePages = relevant.length ? relevant : dPages;
-            for (let i = 0; i < a.count; i++) {
-              const pg = usePages[i % usePages.length] ?? dPages[0];
-              if (pg) targets.push({ doc, topic, page: pg });
+            const targetDiff: Difficulty =
+              topic.masteryScore < 45 ? "easy" : topic.masteryScore >= 75 ? "hard" : "medium";
+            const curatedBank = docQuestionsCache[doc.id] ?? [];
+
+            const pickedCurated = selectCuratedQuestions({
+              bankForDoc: curatedBank,
+              count: a.count,
+              scopeMode: "topic_focus",
+              allowedPages: topic.sourcePages,
+              targetDifficulty: mode === "adaptive" ? targetDiff : undefined,
+              sourceType: doc.sourceType,
+              seed: runSeed + aIdx * 131,
+              excludePrompts: usedPrompts,
+            });
+
+            for (const q of pickedCurated) {
+              usedPrompts.add(q.prompt.trim().toLowerCase());
+              createdQs.push({
+                id: uid("eq"),
+                examAttemptId: examId,
+                documentId: doc.id,
+                topicId: topic.id,
+                orderIndex: createdQs.length,
+                type: q.type,
+                difficulty: q.difficulty,
+                prompt: q.prompt,
+                options: q.options,
+                correctAnswer: q.correctAnswer,
+                rubric: q.rubric,
+                explanation: q.explanation,
+                pageNumber: q.pageNumber,
+                userAnswer: null,
+                isFlagged: false,
+                isCorrect: null,
+                aiFeedback: null,
+                score: null,
+              });
+            }
+
+            const remaining = a.count - pickedCurated.length;
+            if (remaining > 0) {
+              const dPages = docPagesCache[doc.id] ?? [];
+              const relevant = dPages.filter((p) => topic.sourcePages.includes(p.pageNumber));
+              const usePages = relevant.length ? relevant : dPages;
+              for (let i = 0; i < remaining; i++) {
+                const pg = usePages[i % usePages.length] ?? dPages[0];
+                if (pg) pushSynthesized(doc, topic, pg);
+              }
             }
           }
         }
-
-        const examId = uid("exam");
-        const createdQs: StoredExamQuestion[] = [];
-
-        targets.forEach((target, idx) => {
-          const { doc, topic, page } = target;
-          const docPages = docPagesCache[doc.id] ?? [];
-          const st: SourceKind = doc.sourceType;
-          const cite = formatCitation(page.pageNumber, st);
-          const heading = deriveSlideHeading(page.content, page.pageNumber);
-          const topicName =
-            topic?.name ?? `${st === "pptx" ? "Slide" : "Page"} ${page.pageNumber}`;
-          const lines = extractAllSlideLines(page.content).filter(
-            (l) => l.length >= 22 && !/^Speaker Notes:/i.test(l)
-          );
-          const chosen = (
-            lines[idx % Math.max(1, lines.length)] ??
-            page.content.replace(/\s+/g, " ")
-          )
-            .slice(0, 130)
-            .trim();
-
-          const diff: Difficulty =
-            topic && topic.masteryScore < 45
-              ? "easy"
-              : topic && topic.masteryScore >= 75
-              ? "hard"
-              : "medium";
-          const isShort = (idx + 1) % 4 === 0;
-
-          if (isShort) {
-            const kw = Array.from(new Set(tokenize(chosen))).slice(0, 5);
-            createdQs.push({
-              id: uid("eq"),
-              examAttemptId: examId,
-              documentId: doc.id,
-              topicId: topic?.id ?? null,
-              orderIndex: idx,
-              type: "short_answer",
-              difficulty: diff === "easy" ? "medium" : diff,
-              prompt: `In your own words, explain the key principle of "${topicName}" covered under "${heading}" ${cite}.`,
-              options: null,
-              correctAnswer: chosen,
-              rubric: `Reference key concepts such as: ${kw.join(", ")}.`,
-              explanation: `Reference answer from the uploaded material: ${chosen} ${cite}`,
-              pageNumber: page.pageNumber,
-              userAnswer: null,
-              isFlagged: false,
-              isCorrect: null,
-              aiFeedback: null,
-              score: null,
-            });
-          } else {
-            const distractors = buildDeckGroundedDistractors(
-              chosen,
-              docPages,
-              page.pageNumber,
-              topicName
-            );
-            const opts = [chosen, ...distractors].sort((a, b) => a.localeCompare(b));
-            createdQs.push({
-              id: uid("eq"),
-              examAttemptId: examId,
-              documentId: doc.id,
-              topicId: topic?.id ?? null,
-              orderIndex: idx,
-              type: "mcq",
-              difficulty: diff,
-              prompt: `Which statement accurately reflects "${heading}" (${topicName}) according to the uploaded ${
-                st === "pptx" ? "slides" : "notes"
-              }?`,
-              options: opts,
-              correctAnswer: chosen,
-              rubric: null,
-              explanation: `Correct statement directly supported by ${cite}: "${chosen}" ${cite}`,
-              pageNumber: page.pageNumber,
-              userAnswer: null,
-              isFlagged: false,
-              isCorrect: null,
-              aiFeedback: null,
-              score: null,
-            });
-          }
-        });
 
         const focusName = focusTopicId
           ? getAllTopics(lib, ov).find((t) => t.id === focusTopicId)?.name

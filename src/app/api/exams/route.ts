@@ -2,7 +2,14 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/db";
 import { allocateQuestionsByTopic, type Difficulty } from "@/lib/adaptive";
-import { generateExamQuestions, type ExamGenerationContext } from "@/lib/ai";
+import {
+  generateExamQuestions,
+  getProviderStatus,
+  type ExamGenerationContext,
+  type GeneratedExamQuestion,
+} from "@/lib/ai";
+import { selectCuratedQuestions } from "@/lib/questionBank";
+import { getCuratedBankForDocument } from "@/lib/questionBankServer";
 import { selectSlidesForExam, type SourceKind } from "@/lib/slideStudyEngine";
 import type { IndexedPage } from "@/lib/chunker";
 
@@ -146,21 +153,66 @@ export async function POST(req: NextRequest) {
     }
 
     const contexts: ExamGenerationContext[] = [];
+    const generated: GeneratedExamQuestion[] = [];
     const effectiveScope = focusTopicId && strictFocus ? "topic_focus" : scopeMode;
+    const useCuratedDemo = getProviderStatus().demoMode;
+    const usedPrompts = new Set<string>();
+    const runSeed = Date.now() + Math.floor(Math.random() * 100000);
 
     if (effectiveScope === "all_slides" || effectiveScope === "slide_range") {
       // Distribute questions across the exact selected slide pool
       const perDocBase = Math.floor(questionCount / docs.length);
       let remainder = questionCount - perDocBase * docs.length;
 
-      for (const d of docs) {
+      for (let dIdx = 0; dIdx < docs.length; dIdx++) {
+        const d = docs[dIdx];
         const qForDoc = perDocBase + (remainder > 0 ? 1 : 0);
         if (remainder > 0) remainder -= 1;
         if (qForDoc <= 0) continue;
 
+        let remainingForDoc = qForDoc;
+        const sourceType = (d.sourceType as SourceKind) || "pdf";
+
+        if (useCuratedDemo) {
+          const curatedBank = await getCuratedBankForDocument(d.id, d.title);
+          const picked = selectCuratedQuestions({
+            bankForDoc: curatedBank,
+            count: qForDoc,
+            scopeMode: effectiveScope,
+            slideStart,
+            slideEnd,
+            sourceType,
+            seed: runSeed + dIdx * 101,
+            excludePrompts: usedPrompts,
+          });
+          for (const q of picked) {
+            const matchingTopic = d.topics.find((t) => {
+              const sp = JSON.parse(t.sourcePagesJson || "[]") as number[];
+              return sp.includes(q.pageNumber);
+            });
+            usedPrompts.add(q.prompt.trim().toLowerCase());
+            generated.push({
+              documentId: d.id,
+              topicId: matchingTopic?.id ?? d.topics[0]?.id ?? null,
+              topicName: matchingTopic?.name ?? q.topicHint,
+              type: q.type,
+              difficulty: q.difficulty,
+              prompt: q.prompt,
+              options: q.options,
+              correctAnswer: q.correctAnswer,
+              rubric: q.rubric,
+              explanation: q.explanation,
+              pageNumber: q.pageNumber,
+            });
+          }
+          remainingForDoc -= picked.length;
+        }
+
+        if (remainingForDoc <= 0) continue;
+
         const targetPages = selectSlidesForExam(
           d.pages,
-          qForDoc,
+          remainingForDoc,
           effectiveScope,
           slideStart,
           slideEnd
@@ -174,12 +226,12 @@ export async function POST(req: NextRequest) {
           contexts.push({
             documentId: d.id,
             documentTitle: d.title,
-            sourceType: (d.sourceType as SourceKind) || "pdf",
+            sourceType,
             pages: d.pages,
             topicId: matchingTopic?.id ?? null,
             topicName:
               matchingTopic?.name ??
-              `${d.sourceType === "pptx" ? "Slide" : "Page"} ${pg.pageNumber}`,
+              `${sourceType === "pptx" ? "Slide" : "Page"} ${pg.pageNumber}`,
             sourcePages: [pg.pageNumber],
             count: 1,
             startDifficulty:
@@ -213,11 +265,50 @@ export async function POST(req: NextRequest) {
               questionCount
             );
 
-      for (const alloc of allocation) {
+      for (let aIdx = 0; aIdx < allocation.length; aIdx++) {
+        const alloc = allocation[aIdx];
         const topic = allTopics.find((t) => t.id === alloc.topicId);
         if (!topic) continue;
         const startDifficulty: Difficulty =
           topic.masteryScore < 45 ? "easy" : topic.masteryScore < 75 ? "medium" : "hard";
+
+        let remainingCount = alloc.count;
+        if (useCuratedDemo) {
+          const curatedBank = await getCuratedBankForDocument(
+            topic.documentId,
+            topic.documentTitle
+          );
+          const picked = selectCuratedQuestions({
+            bankForDoc: curatedBank,
+            count: alloc.count,
+            scopeMode: "topic_focus",
+            allowedPages: topic.sourcePages,
+            targetDifficulty: mode === "adaptive" ? startDifficulty : undefined,
+            sourceType: topic.sourceType,
+            seed: runSeed + aIdx * 131,
+            excludePrompts: usedPrompts,
+          });
+          for (const q of picked) {
+            usedPrompts.add(q.prompt.trim().toLowerCase());
+            generated.push({
+              documentId: topic.documentId,
+              topicId: topic.id.startsWith("doc-fallback-") ? null : topic.id,
+              topicName: topic.name,
+              type: q.type,
+              difficulty: q.difficulty,
+              prompt: q.prompt,
+              options: q.options,
+              correctAnswer: q.correctAnswer,
+              rubric: q.rubric,
+              explanation: q.explanation,
+              pageNumber: q.pageNumber,
+            });
+          }
+          remainingCount -= picked.length;
+        }
+
+        if (remainingCount <= 0) continue;
+
         contexts.push({
           documentId: topic.documentId,
           documentTitle: topic.documentTitle,
@@ -226,13 +317,16 @@ export async function POST(req: NextRequest) {
           topicId: topic.id.startsWith("doc-fallback-") ? null : topic.id,
           topicName: topic.name,
           sourcePages: topic.sourcePages,
-          count: alloc.count,
+          count: remainingCount,
           startDifficulty,
         });
       }
     }
 
-    const generated = await generateExamQuestions(contexts, allDocsPages);
+    if (contexts.length > 0) {
+      const fallbackGenerated = await generateExamQuestions(contexts, allDocsPages);
+      generated.push(...fallbackGenerated);
+    }
     if (generated.length === 0) {
       return NextResponse.json(
         { error: "Unable to generate questions from the selected documents." },

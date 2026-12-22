@@ -1,0 +1,1505 @@
+{
+  "isp640-ch01": [
+    {
+      "id": "isp640-ch01-q1",
+      "pageNumber": 4,
+      "topicHint": "IT Projects as Organizational Investments",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Understanding",
+      "prompt": "A retail bank approves funding for a new mobile loan-processing platform requiring staff time, capital expenditure, and cloud infrastructure. From an organizational perspective, why is this initiative classified as an investment?",
+      "options": [
+        "Because it consumes time, money, and resources with the expectation of value in return",
+        "Because IT initiatives permanently replace all human roles across existing departments",
+        "Because it eliminates operational dependencies between customers, suppliers, and staff",
+        "Because it guarantees immediate technical superiority regardless of business strategy"
+      ],
+      "correctAnswer": "Because it consumes time, money, and resources with the expectation of value in return",
+      "rubric": null,
+      "explanation": "IT projects are treated as organizational investments that commit time, money, and other resources (people, technology, facilities) in exchange for expected organizational value [Slide 4]."
+    },
+    {
+      "id": "isp640-ch01-q2",
+      "pageNumber": 6,
+      "topicHint": "Project Attributes & Progressive Elaboration",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "A university IT team is rolling out a new student advising portal in iterative steps because advising workflows become clearer after each prototype review. Which project attribute best describes developing the project in steps and increments?",
+      "options": [
+        "Fixed ownership",
+        "Resource leveling",
+        "Progressive elaboration",
+        "Organizational independence"
+      ],
+      "correctAnswer": "Progressive elaboration",
+      "rubric": null,
+      "explanation": "Among the core project attributes—time frame, purpose, ownership, resources, roles, risks and assumptions, interdependent tasks, and planned organizational change—progressive elaboration specifically refers to developing a project in steps and increments [Slide 6]."
+    },
+    {
+      "id": "isp640-ch01-q3",
+      "pageNumber": 8,
+      "topicHint": "Portfolio vs. Program vs. Project Management",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Analysis",
+      "prompt": "A healthcare group coordinates three interdependent initiatives—an electronic health record upgrade, a patient portal, and a billing interface—so that their combined benefits exceed what each initiative could deliver separately. How is this coordinated grouping classified?",
+      "options": [
+        "A project portfolio",
+        "A technical sub-project",
+        "A triple constraint",
+        "A program"
+      ],
+      "correctAnswer": "A program",
+      "rubric": null,
+      "explanation": "A program is a collection of projects within a project portfolio whose activities are coordinated so the combined benefits exceed the sum of the individual projects' benefits. A portfolio is broader and holds diverse projects aligned to overall strategy [Slide 8]."
+    },
+    {
+      "id": "isp640-ch01-q4",
+      "pageNumber": 10,
+      "topicHint": "Standish Group CHAOS Definition of Success",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Remembering",
+      "prompt": "According to the general definition cited in discussions of the Standish Group CHAOS studies, which of the following is NOT one of the criteria for a successful IT project?",
+      "options": [
+        "Completed strictly on the scheduled deadline",
+        "Developed using the newest emerging technology",
+        "Including all envisioned features or requirements",
+        "Completed within the approved project budget"
+      ],
+      "correctAnswer": "Developed using the newest emerging technology",
+      "rubric": null,
+      "explanation": "In the CHAOS studies context, a successful project is defined as completed on time, within budget, and delivering all envisioned features or requirements—not using the newest technology [Slide 10]."
+    },
+    {
+      "id": "isp640-ch01-q5",
+      "pageNumber": 11,
+      "topicHint": "Categories of IT Project Failure",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Analysis",
+      "prompt": "A logistics firm cancels its warehouse system rollout after senior executives repeatedly change strategic direction during development, turning the target product into a moving target. Which failure category best explains this outcome?",
+      "options": [
+        "Technology",
+        "People",
+        "Organization",
+        "Processes"
+      ],
+      "correctAnswer": "Organization",
+      "rubric": null,
+      "explanation": "Organizational failures stem from a lack of clear direction, improper strategy, or rapidly changing business environments and customer needs that create a moving target. By contrast, technology accounts for only 3% of IT project failures unless obsolete, unproven, or incompatible tools are chosen [Slide 11]."
+    },
+    {
+      "id": "isp640-ch01-q6",
+      "pageNumber": 8,
+      "topicHint": "Project Portfolio vs. Program Distinction",
+      "type": "short_answer",
+      "difficulty": "medium",
+      "bloomLevel": "Evaluation",
+      "prompt": "Distinguish between a project portfolio, a program, and project management, and give one realistic IT example showing how all three connect in an organization. [4 marks]",
+      "options": null,
+      "rubric": "1 mark: accurate definition of project portfolio (diverse projects managed collectively to align with strategy); 1 mark: accurate definition of program (coordinated projects yielding benefits greater than the sum of individual projects); 1 mark: accurate definition of project management (applying knowledge, skills, tools, and techniques to meet requirements); 1 mark: coherent IT example linking all three levels.",
+      "correctAnswer": "A project portfolio is a collection of diverse projects managed collectively to align with organizational strategy and achieve competitive advantage. A program is a subset of coordinated projects within a portfolio whose combined benefits exceed the sum of each project's individual benefits. Project management is the application of knowledge, skills, tools, and techniques to project activities to meet project requirements. For example, a bank's IT portfolio may include cybersecurity, cloud migration, and digital banking initiatives; within it, a Digital Banking Program coordinates a mobile app and an online loan portal so customers get seamless onboarding; project management guides the execution of the mobile app project itself.",
+      "explanation": "Slide 8 defines the hierarchy connecting project portfolios (strategic alignment of diverse projects), programs (coordinated projects creating synergy), and project management (applying knowledge, skills, tools, and techniques) [Slide 8]."
+    },
+    {
+      "id": "isp640-ch01-q7",
+      "pageNumber": 13,
+      "topicHint": "Improving Likelihood of IT Project Success",
+      "type": "short_answer",
+      "difficulty": "hard",
+      "bloomLevel": "Synthesis",
+      "prompt": "Your company's previous ERP implementation delivered every technical feature on spec but failed to improve operations and repeated mistakes from earlier rollouts. Using the four approaches for improving the likelihood of IT project success, recommend one concrete action under each approach. [4 marks]",
+      "options": null,
+      "rubric": "1 mark: Value-driven approach action (tie project goals to measurable business value); 1 mark: Socio-technical approach action (address people, roles, and organizational impact, not just technology); 1 mark: Project management approach action (apply structured processes/methodology, resources, expectations, efficiency/effectiveness); 1 mark: Knowledge management approach action (document and share lessons learned and best practices).",
+      "correctAnswer": "1. Value-Driven Approach: Require a clear business value statement before approving phases so the ERP is judged on organizational benefits, not merely technical delivery. 2. Socio-Technical Approach: Engage affected staff and redesign workflows alongside the software rather than treating the rollout as purely technical. 3. Project Management Approach: Establish a standardized methodology with disciplined resource allocation, stakeholder expectation management, and progress controls. 4. Knowledge Management Approach: Conduct post-project reviews to capture lessons learned, best practices, and shared knowledge so future rollouts avoid repeating past errors.",
+      "explanation": "Slide 13 outlines four complementary approaches to improve IT project success: value-driven, socio-technical, project management, and knowledge management [Slide 13]."
+    }
+  ],
+  "isp640-ch02": [
+    {
+      "id": "isp640-ch02-q1",
+      "pageNumber": 6,
+      "topicHint": "Phase Exits, Stage Gates & Kill Points",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "During a formal phase-end review of a payroll modernization project, executives conclude that rising compliance costs make the system no longer worth completing in its current form, though it might be restarted later under revised criteria. What is this decision point called?",
+      "options": [
+        "Fast tracking",
+        "Product backlog",
+        "Daily scrum",
+        "Kill point"
+      ],
+      "correctAnswer": "Kill point",
+      "rubric": null,
+      "explanation": "Kill points occur when stakeholders determine that a project is not worth completing in its current state, with the option to restart it later using different criteria. Phase exits and stage gates review deliverables to approve moving to the next phase or stage [Slide 6]."
+    },
+    {
+      "id": "isp640-ch02-q2",
+      "pageNumber": 7,
+      "topicHint": "Fast Tracking Risks",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Understanding",
+      "prompt": "To meet a regulatory launch deadline, a project manager authorizes database design to begin before formal sign-off on the requirements phase is completed. What technique is being used, and what is its key trade-off?",
+      "options": [
+        "Fast tracking; it can shorten the schedule but introduces risk that should only be accepted when manageable",
+        "Stage gating; it eliminates rework by forcing strict sequential approval before any overlap",
+        "Time boxing; it guarantees full requirements accuracy by shortening stakeholder review meetings",
+        "Kill-point review; it reduces project cost by cancelling downstream phases before testing begins"
+      ],
+      "correctAnswer": "Fast tracking; it can shorten the schedule but introduces risk that should only be accepted when manageable",
+      "rubric": null,
+      "explanation": "Fast tracking starts the next phase before approval is obtained for the current phase. It compresses the schedule but is risky and should only be used when the risk is acceptable [Slide 7]."
+    },
+    {
+      "id": "isp640-ch02-q3",
+      "pageNumber": 18,
+      "topicHint": "PRINCE2 Principles",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "Under PRINCE2, a project manager is empowered to resolve minor schedule variances independently without escalating every small decision to the project board. Which core principle does this illustrate?",
+      "options": [
+        "Product focus",
+        "Manage by exception",
+        "Adapt to the project",
+        "Lessons learned"
+      ],
+      "correctAnswer": "Manage by exception",
+      "rubric": null,
+      "explanation": "PRINCE2's Manage by Exception principle empowers project stakeholders to make decisions within agreed tolerances without asking the next higher level of authority for approval on routine issues [Slide 18]."
+    },
+    {
+      "id": "isp640-ch02-q4",
+      "pageNumber": 23,
+      "topicHint": "Waterfall Model Characteristics",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Analysis",
+      "prompt": "Why does the Waterfall development model invest heavy time and effort in early requirements and design phases?",
+      "options": [
+        "Because Waterfall prohibits working software from being tested until maintenance ends",
+        "Because stakeholders are not permitted to communicate after the analysis phase closes",
+        "Because adding a missing requirement becomes more expensive in later project phases",
+        "Because developers must deliver a brand-new working release at the end of every week"
+      ],
+      "correctAnswer": "Because adding a missing requirement becomes more expensive in later project phases",
+      "rubric": null,
+      "explanation": "In Waterfall, phases proceed sequentially and going back to a previous stage is often difficult or undesirable; early effort ensures requirements and design are right because fixing missing requirements later is more expensive [Slide 23]."
+    },
+    {
+      "id": "isp640-ch02-q5",
+      "pageNumber": 27,
+      "topicHint": "Scrum Roles & Artifacts",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Remembering",
+      "prompt": "Which of the following is NOT one of the three core roles defined in Scrum?",
+      "options": [
+        "Scrum master",
+        "Product owner",
+        "Development team",
+        "Quality auditor"
+      ],
+      "correctAnswer": "Quality auditor",
+      "rubric": null,
+      "explanation": "The three core Scrum roles are the Scrum master (similar to a project manager), the Product owner (representing the business side and prioritizing key features), and the Development team (delivering the product) [Slide 27]."
+    },
+    {
+      "id": "isp640-ch02-q6",
+      "pageNumber": 27,
+      "topicHint": "XP vs. Scrum Practices",
+      "type": "short_answer",
+      "difficulty": "medium",
+      "bloomLevel": "Analysis",
+      "prompt": "Compare how Extreme Programming (XP) and Scrum organize requirements and product delivery, referencing two specific artifacts or practices from each approach. [4 marks]",
+      "options": null,
+      "rubric": "2 marks: XP practices (user stories, modeling user stories in an object-oriented class diagram, and delivering the system in a series of versions called releases); 2 marks: Scrum practices (product backlog prioritized by the team/product owner, fixed short iterations called sprints delivering a complete product increment, and daily scrum stand-up meetings).",
+      "correctAnswer": "In Extreme Programming (XP), user requirements are first captured as user stories, then modeled in an object-oriented class diagram, and the system is delivered incrementally as a series of versions called releases. In Scrum, features needing delivery are prioritized in a product backlog overseen with the product owner representing business needs; work occurs in short iterations called sprints (typically a few weeks) that deliver a complete product increment, coordinated through brief daily scrum stand-up meetings.",
+      "explanation": "Slide 27 contrasts XP practices (user stories, class diagrams, releases) with Scrum roles and artifacts (product owner, scrum master, development team, product backlog, sprints, daily scrum) [Slide 27]."
+    },
+    {
+      "id": "isp640-ch02-q7",
+      "pageNumber": 29,
+      "topicHint": "Team Learning Record & Action Plan",
+      "type": "short_answer",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "A retailer reports soaring warehouse holding costs, and executives assume a new ERP module will fix it. Using the three columns of a Team Learning Record, classify three sample items for this case and state why a learning cycle is valuable before selecting a solution. [4 marks]",
+      "options": null,
+      "rubric": "1 mark: valid entry under 'What we know (Facts)'; 1 mark: valid entry under 'What we think we know (Assumptions)'; 1 mark: valid entry under 'What we don't know (Questions to be Answered)'; 1 mark: explanation that learning cycles challenge framing assumptions and build shared understanding before committing to a solution.",
+      "correctAnswer": "Facts (What we know): Warehouse holding costs are excessively high and inventory turnover needs to improve. Assumptions (What we think we know): Management assumes the issue is caused by inefficiency and that a new ERP module will reduce inventory levels. Questions to be Answered (What we don't know): Why are inventory levels so high, what are current stock counts, and what is the desired inventory level? Learning cycles are valuable because they challenge framing assumptions, uncover gaps in knowledge, and help teams discover stronger solutions rather than jumping prematurely to technology.",
+      "explanation": "Slide 29 presents the Team Learning Record structure separating known facts, assumptions, and open questions before taking action [Slide 29]."
+    }
+  ],
+  "isp640-ch03-1": [
+    {
+      "id": "isp640-ch03-1-q1",
+      "pageNumber": 4,
+      "topicHint": "MOV Criteria",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Understanding",
+      "prompt": "Which set of criteria must a project's Measurable Organizational Value (MOV) satisfy to serve as a valid measure of project success?",
+      "options": [
+        "Measurable, provides value, agreed upon, and verifiable",
+        "Technical, confidential, vendor-neutral, and low-cost",
+        "Complex, open-ended, department-specific, and permanent",
+        "Scheduled, budgeted, outsourced, and quality-audited"
+      ],
+      "correctAnswer": "Measurable, provides value, agreed upon, and verifiable",
+      "rubric": null,
+      "explanation": "A project's MOV must align with the organization's vision, mission, and strategy, and must be measurable, provide value, be agreed upon, and be verifiable [Slide 4]."
+    },
+    {
+      "id": "isp640-ch03-1-q2",
+      "pageNumber": 14,
+      "topicHint": "MOV Roles: Sponsor vs. PM",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "During a project kickoff workshop, the project manager asks the marketing vice president (sponsor) to set the target customer-retention percentage for the MOV, rather than inventing the metric alone. Why is this approach appropriate?",
+      "options": [
+        "Only external vendors are allowed to verify whether an organizational metric is financially realistic",
+        "The project sponsor is required to code the tracking dashboard before the project team is hired",
+        "The project manager is prohibited from participating in stakeholder discussions about business value",
+        "The project manager guides the MOV process, while the project sponsor identifies and specifies the metrics and acceptable target values"
+      ],
+      "correctAnswer": "The project manager guides the MOV process, while the project sponsor identifies and specifies the metrics and acceptable target values",
+      "rubric": null,
+      "explanation": "The project manager's responsibility is to guide the MOV development process, whereas the project sponsor must identify and specify the metrics and their acceptable values [Slide 14]."
+    },
+    {
+      "id": "isp640-ch03-1-q3",
+      "pageNumber": 20,
+      "topicHint": "Cross-Functional Business Case Team",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Understanding",
+      "prompt": "Which of the following is NOT listed as an advantage of forming a cross-functional team to develop a business case?",
+      "options": [
+        "Access to real costs across departments",
+        "Eliminating the need to analyze alternative options",
+        "Stronger credibility and ownership",
+        "Bridge building and alignment with organizational goals"
+      ],
+      "correctAnswer": "Eliminating the need to analyze alternative options",
+      "rubric": null,
+      "explanation": "Cross-functional business case teams bring credibility, alignment with organizational goals, access to real costs, ownership, agreement, and bridge building—they do not eliminate the need to identify and evaluate alternatives [Slide 20]."
+    },
+    {
+      "id": "isp640-ch03-1-q4",
+      "pageNumber": 25,
+      "topicHint": "Breakeven Point Calculation",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "A sporting-goods firm invests $100,000 to launch an e-commerce site selling custom golf putters. Each putter sells for $30.00 and costs $25.00 in total materials, labor, and overhead. How many putters must be sold to reach the breakeven point?",
+      "options": [
+        "3,333 units",
+        "4,000 units",
+        "20,000 units",
+        "25,000 units"
+      ],
+      "correctAnswer": "20,000 units",
+      "rubric": null,
+      "explanation": "Net profit margin per unit = $30.00 − $25.00 = $5.00. Breakeven Point = Initial Investment / Net Profit Margin = $100,000 / $5.00 = 20,000 units [Slide 25]."
+    },
+    {
+      "id": "isp640-ch03-1-q5",
+      "pageNumber": 29,
+      "topicHint": "Financial vs. Scoring Models",
+      "type": "mcq",
+      "difficulty": "hard",
+      "bloomLevel": "Analysis",
+      "prompt": "An IT steering committee compares three ERP options where strategic fit and user satisfaction matter as much as ROI. Why might the committee use a weighted scoring model rather than relying solely on financial metrics?",
+      "options": [
+        "Scoring models eliminate all subjectivity by relying exclusively on audited cash flows",
+        "Scoring models automatically ignore risk criteria so high-risk projects rank first",
+        "Scoring models combine qualitative and quantitative criteria while offsetting financial models' short-run bias",
+        "Scoring models guarantee positive net present value regardless of the discount rate chosen"
+      ],
+      "correctAnswer": "Scoring models combine qualitative and quantitative criteria while offsetting financial models' short-run bias",
+      "rubric": null,
+      "explanation": "Weighted scoring models combine qualitative and quantitative criteria, though weights and scores can be subjective. They complement financial models, which can be biased toward the short run [Slide 29]."
+    },
+    {
+      "id": "isp640-ch03-1-q6",
+      "pageNumber": 26,
+      "topicHint": "Financial Models: Payback & ROI",
+      "type": "short_answer",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "An automated invoicing project requires an initial investment of $100,000, is expected to generate $115,000 in total benefits over its life, and returns $20,000 in net cash flow per year. Calculate both the Project ROI and the Payback Period, and briefly state one key limitation of relying only on financial numbers. [4 marks]",
+      "options": null,
+      "rubric": "1.5 marks: accurate ROI calculation (($115,000 − $100,000) / $100,000 = 15%); 1.5 marks: accurate Payback Period calculation ($100,000 / $20,000 = 5 years); 1 mark: valid limitation (e.g., financial models can be biased toward the short run or overlook qualitative/intangible criteria).",
+      "correctAnswer": "Project ROI = (Total Expected Benefits − Total Expected Costs) / Total Expected Costs = ($115,000 − $100,000) / $100,000 = 15%. Payback Period = Initial Investment / Net Cash Flow = $100,000 / $20,000 = 5 years. A key limitation is that financial models can be biased toward the short run and ignore qualitative or strategic factors, so decision makers often pair them with scoring models and past experience.",
+      "explanation": "Slide 26 illustrates the Project ROI formula alongside the payback calculation from Slide 24, and Slide 29 notes why financial models are complemented by broader evaluation [Slide 26]."
+    },
+    {
+      "id": "isp640-ch03-1-q7",
+      "pageNumber": 28,
+      "topicHint": "Net Present Value (NPV) Interpretation",
+      "type": "short_answer",
+      "difficulty": "hard",
+      "bloomLevel": "Evaluation",
+      "prompt": "Using the discounted cash flow table with an 8% discount rate—Year 0: ($200,000), Year 1: $60,185, Year 2: $64,300, Year 3: $79,383, Year 4: $73,503—compute the Net Present Value (NPV) and explain why NPV provides a stronger investment signal than simple payback. [4 marks]",
+      "options": null,
+      "rubric": "2 marks: accurate NPV sum (-200,000 + 60,185 + 64,300 + 79,383 + 73,503 = $77,371) and note that positive NPV supports acceptance; 2 marks: clear explanation that NPV discounts future net cash flows using a discount rate to account for the time value of money, whereas simple payback does not.",
+      "correctAnswer": "NPV = -$200,000 + $60,185 + $64,300 + $79,383 + $73,503 = $77,371. Because the NPV is positive, the project is financially acceptable at the 8% discount rate. NPV is stronger than simple payback because it incorporates the time value of money by discounting each future net cash flow by (1 + r)^t, reflecting the opportunity cost of waiting for returns across the project's cash-flow periods.",
+      "explanation": "Slide 28 demonstrates summing discounted cash flows at an 8% discount rate to obtain an NPV of $77,371, reflecting the time value of money [Slide 28]."
+    }
+  ],
+  "isp640-ch04": [
+    {
+      "id": "isp640-ch04-q1",
+      "pageNumber": 7,
+      "topicHint": "Project Governance",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Understanding",
+      "prompt": "Which statement best defines the primary purpose of project governance within an organization?",
+      "options": [
+        "It replaces the project manager's daily scheduling tasks with executive micromanagement",
+        "It eliminates the need for a formal project charter or authorization process",
+        "It isolates the project team from senior leadership so technical staff work without oversight",
+        "It flows from organizational governance to ensure strategy alignment and real value from invested resources"
+      ],
+      "correctAnswer": "It flows from organizational governance to ensure strategy alignment and real value from invested resources",
+      "rubric": null,
+      "explanation": "Project governance flows from organizational governance and provides a framework covering structure, authorization, oversight and accountability, decision making, and resources to ensure strategic alignment and value [p. 7]."
+    },
+    {
+      "id": "isp640-ch04-q2",
+      "pageNumber": 13,
+      "topicHint": "Project-Based Organization Trade-Offs",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Analysis",
+      "prompt": "A software company creates fully dedicated teams for every client project. Communication and authority are crisp, yet teams rebuild similar authentication utilities independently and feel disconnected from the rest of the firm. Which organizational structure is shown?",
+      "options": [
+        "Project-based organization",
+        "Functional organization",
+        "Weak matrix organization",
+        "Informal grapevine organization"
+      ],
+      "correctAnswer": "Project-based organization",
+      "rubric": null,
+      "explanation": "A project-based organization delivers clear authority, improved communication, and high integration, but suffers from project isolation, duplication of effort, and 'projectitis' [p. 13]."
+    },
+    {
+      "id": "isp640-ch04-q3",
+      "pageNumber": 14,
+      "topicHint": "Matrix Organization Challenges",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "An analyst reports simultaneously to the Finance Director and an ERP Project Manager, frequently receiving conflicting deadlines and asking, 'Who's my boss?' Which structure most likely causes this disadvantage?",
+      "options": [
+        "Functional organization",
+        "Matrix organization",
+        "Project-based organization",
+        "Pure outsourcing model"
+      ],
+      "correctAnswer": "Matrix organization",
+      "rubric": null,
+      "explanation": "While a matrix organization improves integration, communication, and project focus, its disadvantages include a higher potential for conflict, poorer response time, and team members wondering 'Who's my boss?' [p. 14]."
+    },
+    {
+      "id": "isp640-ch04-q4",
+      "pageNumber": 21,
+      "topicHint": "Cost-Reimbursable Contract Types",
+      "type": "mcq",
+      "difficulty": "hard",
+      "bloomLevel": "Application",
+      "prompt": "A buyer reimburses a cloud vendor for all direct and indirect costs incurred plus a fee calculated as an agreed-upon percentage of those total costs. Which contract type is this?",
+      "options": [
+        "Fixed-Price (Lump-Sum) contract",
+        "Cost-Plus-Fixed-Fee (CPFF) contract",
+        "Cost-Plus-Percentage Cost (CPPC) contract",
+        "Cost-Plus-Incentive-Fee (CPIF) contract"
+      ],
+      "correctAnswer": "Cost-Plus-Percentage Cost (CPPC) contract",
+      "rubric": null,
+      "explanation": "Under Cost-Plus-Fee (CPF) or Cost-Plus-Percentage Cost (CPPC), the seller receives incurred costs plus a percentage fee of those costs. CPFF pays a fixed fee regardless of cost changes (unless scope changes), and CPIF adds an incentive bonus for meeting objectives [p. 21]."
+    },
+    {
+      "id": "isp640-ch04-q5",
+      "pageNumber": 24,
+      "topicHint": "Role of the Project Charter",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Remembering",
+      "prompt": "Which of the following is NOT a typical function of a project charter?",
+      "options": [
+        "Serving as an agreement and communication tool for stakeholders",
+        "Documenting the project's MOV and governance structure",
+        "Showing explicit commitment to the project",
+        "Replacing all buyer-seller legal procurement contracts with vendors"
+      ],
+      "correctAnswer": "Replacing all buyer-seller legal procurement contracts with vendors",
+      "rubric": null,
+      "explanation": "The project charter serves as a stakeholder agreement and communication tool that documents the MOV, defines infrastructure and governance, summarizes the project plan, and shows explicit commitment—it does not replace legally binding vendor contracts [p. 24]."
+    },
+    {
+      "id": "isp640-ch04-q6",
+      "pageNumber": 12,
+      "topicHint": "Comparing Organizational Structures",
+      "type": "short_answer",
+      "difficulty": "medium",
+      "bloomLevel": "Analysis",
+      "prompt": "Compare a functional organization with a project-based organization by stating one advantage and one disadvantage of each. [4 marks]",
+      "options": null,
+      "rubric": "1 mark: functional advantage (increased flexibility, breadth/depth of knowledge and experience, or less duplication); 1 mark: functional disadvantage (unclear authority/responsibility, poor response time, or poor integration); 1 mark: project-based advantage (clear authority/responsibility, improved communication, or high integration); 1 mark: project-based disadvantage (project isolation, duplication of effort, or 'projectitis').",
+      "correctAnswer": "A functional organization offers increased flexibility, deep specialized knowledge, and less duplication of effort, but suffers from unclear project authority and responsibility, poor response time, and weak cross-functional integration. A project-based organization provides clear authority and responsibility, improved communication, and high integration, but risks project isolation, duplication of effort across teams, and 'projectitis' (excessive focus on a single project at the expense of the wider organization).",
+      "explanation": "Page 12 details the advantages and disadvantages of the functional organization, contrasting directly with the project-based structure on page 13 [p. 12]."
+    },
+    {
+      "id": "isp640-ch04-q7",
+      "pageNumber": 22,
+      "topicHint": "Procurement Contracts Comparison",
+      "type": "short_answer",
+      "difficulty": "hard",
+      "bloomLevel": "Evaluation",
+      "prompt": "Explain why a Time and Materials (T&M) contract is considered a hybrid between fixed-price and cost-reimbursable contracts, and give one situation where each of the three main contract categories fits best. [4 marks]",
+      "options": null,
+      "rubric": "1 mark: clear explanation of why T&M is hybrid (open-ended total cost like cost-reimbursable, yet can set unit rates like fixed-price); 1 mark: appropriate scenario for Fixed-Price; 1 mark: appropriate scenario for Cost-Reimbursable; 1 mark: appropriate scenario for T&M.",
+      "correctAnswer": "A Time and Materials (T&M) contract is a hybrid because the buyer pays for both time and materials with an open-ended total cost (resembling cost-reimbursable), while unit labor or material rates can be predetermined (resembling fixed-price). Fixed-Price fits well-defined deliverables where total cost can be negotiated upfront (e.g., installing standard office hardware). Cost-Reimbursable suits uncertain or evolving scope where actual direct and indirect costs plus a fee must be covered (e.g., custom R&D prototyping). T&M works well for short-term specialist support or phased enhancements where exact duration is uncertain but hourly rates are agreed.",
+      "explanation": "Page 22 explains why Time and Materials (T&M) contracts behave as a hybrid of cost-reimbursable and fixed-price contracts depending on unit rates and open-ended total cost [p. 22]."
+    }
+  ],
+  "isp640-ch05": [
+    {
+      "id": "isp640-ch05-q1",
+      "pageNumber": 6,
+      "topicHint": "Scope Management Processes",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Understanding",
+      "prompt": "In which scope management process do the project team and sponsor formally confirm and accept that the project's scope is accurate, complete, and supports the MOV?",
+      "options": [
+        "Validate Scope",
+        "Create the Work Breakdown Structure",
+        "Collect Requirements",
+        "Control Scope"
+      ],
+      "correctAnswer": "Validate Scope",
+      "rubric": null,
+      "explanation": "Validate Scope provides confirmation and formal acceptance that the scope is accurate, complete, and supports the MOV, with agreement from both the project team and sponsor [Slide 6]."
+    },
+    {
+      "id": "isp640-ch05-q2",
+      "pageNumber": 11,
+      "topicHint": "Project-Oriented vs. Product-Oriented Scope",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "A business analyst draws a Use Case Diagram to refine system boundaries and clarify what features a new e-commerce application must provide. Which type of scope is this diagram primarily supporting?",
+      "options": [
+        "Project-oriented scope",
+        "Out-of-scope baseline",
+        "Product-oriented scope",
+        "Procurement scope"
+      ],
+      "correctAnswer": "Product-oriented scope",
+      "rubric": null,
+      "explanation": "Product-oriented scope covers the specific features and functionality of the application system and commonly uses a Use Case Diagram. Project-oriented scope supports PLC/methodology processes using a Deliverable Structure Chart (DSC) [Slide 11]."
+    },
+    {
+      "id": "isp640-ch05-q3",
+      "pageNumber": 17,
+      "topicHint": "Scope Grope, Scope Creep & Scope Leap",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Analysis",
+      "prompt": "Halfway through building an internal HR portal, the company merges with a competitor and leadership completely shifts the firm's strategic focus, altering the entire backdrop of the project. What scope issue has occurred?",
+      "options": [
+        "Scope grope",
+        "Scope creep",
+        "Scope validation",
+        "Scope leap"
+      ],
+      "correctAnswer": "Scope leap",
+      "rubric": null,
+      "explanation": "Scope leap is a dramatic shift in the strategic focus or tactical direction of the organization. Scope grope occurs early when the team cannot define scope, and scope creep is the gradual growth of requirements over the project life cycle [Slide 17]."
+    },
+    {
+      "id": "isp640-ch05-q4",
+      "pageNumber": 22,
+      "topicHint": "Deliverables vs. Milestones",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Understanding",
+      "prompt": "Which of the following is an example of a milestone rather than a deliverable?",
+      "options": [
+        "A completed Test Results Report",
+        "Formal client sign-off approving the test results",
+        "A client presentation slide deck",
+        "An interactive user interface prototype"
+      ],
+      "correctAnswer": "Formal client sign-off approving the test results",
+      "rubric": null,
+      "explanation": "Deliverables are tangible, verifiable work products (reports, prototypes, presentations), whereas milestones are significant events or achievements such as acceptance/sign-off of deliverables or phase completion [Slide 22]."
+    },
+    {
+      "id": "isp640-ch05-q5",
+      "pageNumber": 35,
+      "topicHint": "Estimation Techniques: Poker Planning",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Remembering",
+      "prompt": "How does Poker Planning estimate the effort required for a task, deliverable, or user story?",
+      "options": [
+        "It adapts the Delphi technique using numbered cards representing days to reach consensus over a few rounds",
+        "A single executive assigns a top-down deadline without consulting developers",
+        "It picks quick numbers informally without comparing past or peer estimates",
+        "It enforces a strict non-negotiable time box without estimating task complexity"
+      ],
+      "correctAnswer": "It adapts the Delphi technique using numbered cards representing days to reach consensus over a few rounds",
+      "rubric": null,
+      "explanation": "Poker Planning is a variation of the Delphi technique where a moderator describes a task, feature, deliverable, or user story and participants use cards representing estimates in days to reach consensus in a few rounds [Slide 35]."
+    },
+    {
+      "id": "isp640-ch05-q6",
+      "pageNumber": 17,
+      "topicHint": "Diagnosing Scope Risks & Controls",
+      "type": "short_answer",
+      "difficulty": "medium",
+      "bloomLevel": "Analysis",
+      "prompt": "Distinguish between scope grope, scope creep, and scope leap, and identify the two formal tracking documents used to control proposed scope changes. [4 marks]",
+      "options": null,
+      "rubric": "1 mark: accurate definition of scope grope (early inability to define scope); 1 mark: accurate definition of scope creep (gradual increase in requirements over the lifecycle); 1 mark: accurate definition of scope leap (dramatic strategic/tactical shift); 1 mark: naming both Scope Change Request Form and Scope Change Request Log.",
+      "correctAnswer": "Scope grope occurs early in a project when the team and sponsor struggle to clearly define what the project should accomplish. Scope creep describes the gradual expansion of requirements throughout the project lifecycle. Scope leap is a dramatic shift in the organization's strategic focus or tactical direction that changes the environment of the project. To manage changes formally, teams use a Scope Change Request Form and a Scope Change Request Log.",
+      "explanation": "Slide 17 defines scope grope, scope creep, and scope leap, and identifies the Scope Change Request Form and Scope Change Request Log for change control [Slide 17]."
+    },
+    {
+      "id": "isp640-ch05-q7",
+      "pageNumber": 34,
+      "topicHint": "Top-Down vs. Bottom-Up vs. Delphi Estimation",
+      "type": "short_answer",
+      "difficulty": "hard",
+      "bloomLevel": "Evaluation",
+      "prompt": "Compare top-down estimation with bottom-up estimation (including the role of the WBS and analogous estimation), and explain why Delphi can reduce bias when experts disagree. [4 marks]",
+      "options": null,
+      "rubric": "1.5 marks: top-down (senior/middle managers set overall schedule/cost, broken down later into WBS tasks); 1.5 marks: bottom-up (built from WBS starting with the people doing the work, aggregating detailed tasks/costs, optionally using analogous estimation from similar past projects); 1 mark: Delphi reduces bias/dominance via anonymous expert estimates iterated until consensus.",
+      "correctAnswer": "In top-down estimation, top and middle managers set the overall project schedule or budget, and lower-level managers later decompose it into specific WBS activities. In bottom-up estimation, schedules and budgets are built upward from the WBS by the people actually performing the work, aggregating detailed task durations and costs (and potentially incorporating analogous estimation from similar past projects). The Delphi technique mitigates social pressure and bias by gathering anonymous estimates from multiple experts, comparing them, and iterating additional rounds until consensus is reached.",
+      "explanation": "Slide 34 describes bottom-up estimation (including analogous estimation from the WBS), contrasting with top-down (Slide 33) and Delphi consensus (Slide 31) [Slide 34]."
+    }
+  ],
+  "isp640-ch06-1": [
+    {
+      "id": "isp640-ch06-1-q1",
+      "pageNumber": 11,
+      "topicHint": "Critical Path Identification (AON)",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "In the intranet project AON network with five possible paths—Path 1 (18 days), Path 2 (17 days), Path 3 (16 days), Path 4: A-B-D-G-I-J (19 days), and Path 5 (17 days)—what is the shortest time in which the project can be completed, and how much slack does Activity I have?",
+      "options": [
+        "16 days; 3 days of slack",
+        "17 days; 2 days of slack",
+        "19 days; 0 days of slack",
+        "19 days; 1 day of slack"
+      ],
+      "correctAnswer": "19 days; 0 days of slack",
+      "rubric": null,
+      "explanation": "The critical path is the longest path (Path 4: A+B+D+G+I+J = 2+5+3+3+5+1 = 19 days), which defines the shortest possible project duration. Activities on the critical path, including Activity I, have zero slack [Slide 11]."
+    },
+    {
+      "id": "isp640-ch06-1-q2",
+      "pageNumber": 14,
+      "topicHint": "PERT Expected Duration Calculation",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "A network migration activity has an optimistic estimate of 4 days, a most likely estimate of 5 days, and a pessimistic estimate of 9 days. Using the PERT formula (a + 4b + c) / 6, what is its expected duration?",
+      "options": [
+        "5.0 days",
+        "5.5 days",
+        "6.0 days",
+        "6.5 days"
+      ],
+      "correctAnswer": "5.5 days",
+      "rubric": null,
+      "explanation": "PERT expected duration = (4 + 4×5 + 9) / 6 = (4 + 20 + 9) / 6 = 33 / 6 = 5.5 days, matching Activity I in the PERT analysis table [Slide 14]."
+    },
+    {
+      "id": "isp640-ch06-1-q3",
+      "pageNumber": 18,
+      "topicHint": "Lead vs. Lag Time",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Understanding",
+      "prompt": "An IT deployment schedule instructs technicians to wait 24 hours after painting the server room walls before installing the raised flooring so the paint can dry. What scheduling adjustment is this?",
+      "options": [
+        "Lead time",
+        "Resource leveling",
+        "Crashing",
+        "Lag time"
+      ],
+      "correctAnswer": "Lag time",
+      "rubric": null,
+      "explanation": "Lag (or negative lead) adds a waiting buffer before the next task begins—just like waiting one day after painting walls before laying carpet. Lead starts the next task before the predecessor finishes [Slide 18]."
+    },
+    {
+      "id": "isp640-ch06-1-q4",
+      "pageNumber": 20,
+      "topicHint": "CCPM: Student's Syndrome & Parkinson's Law",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Analysis",
+      "prompt": "A developer is given a generous 10-day estimate for a 5-day module to provide safety, yet waits until day 6 to begin coding and still delivers late. Which Critical Chain phenomenon best explains procrastinating until the last minute?",
+      "options": [
+        "Student's Syndrome",
+        "Parkinson's Law",
+        "Resource leveling",
+        "Analogous estimation"
+      ],
+      "correctAnswer": "Student's Syndrome",
+      "rubric": null,
+      "explanation": "Student's Syndrome refers to procrastinating until the last minute before starting work. By contrast, Parkinson's Law states that work expands to fill the time available [Slide 20]."
+    },
+    {
+      "id": "isp640-ch06-1-q5",
+      "pageNumber": 29,
+      "topicHint": "Project Budget Cost Categories",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "An organization spent $60,000 on an earlier failed attempt to build a customer portal before restarting the project with a new team. How should that prior expenditure be classified?",
+      "options": [
+        "Prorated cost",
+        "Contingency reserve",
+        "Sunk cost",
+        "Indirect overhead cost"
+      ],
+      "correctAnswer": "Sunk cost",
+      "rubric": null,
+      "explanation": "Sunk costs are costs incurred prior to the current project, such as spending from a failed earlier attempt that is later restarted [Slide 29]."
+    },
+    {
+      "id": "isp640-ch06-1-q6",
+      "pageNumber": 21,
+      "topicHint": "Critical Chain Buffers",
+      "type": "short_answer",
+      "difficulty": "hard",
+      "bloomLevel": "Understanding",
+      "prompt": "Critical Chain Project Management (CCPM) asks teams for 50% confidence task estimates instead of padded estimates. Describe the three types of buffers CCPM places in the schedule and describe how the project buffer is monitored. [4 marks]",
+      "options": null,
+      "rubric": "1 mark: Feeding buffers (protect critical tasks from delays in non-critical feeder tasks); 1 mark: Resource buffers (reduce resource contention/multitasking); 1 mark: End-of-project buffers (equal to half the safety time removed from individual tasks); 1 mark: monitoring shifts from tracking every individual task to watching consumption of the project buffer.",
+      "correctAnswer": "CCPM replaces individual task padding with three targeted buffers: (1) Feeding buffers prevent bottlenecks when non-critical tasks feed into tasks on the critical path; (2) Resource buffers reduce resource contention so dedicated people are ready when needed; and (3) End-of-project buffers are placed at the end of the project, equal to one-half of the safety time removed from individual tasks. Instead of penalizing every task that misses its 50% estimate, managers track the project buffer—the project is late only if it consumes more than the allotted project buffer.",
+      "explanation": "Slide 21 explains CCPM's 50% confidence task estimates and how feeding buffers, resource buffers, and end-of-project buffers protect the overall schedule [Slide 21]."
+    },
+    {
+      "id": "isp640-ch06-1-q7",
+      "pageNumber": 30,
+      "topicHint": "Resource Leveling & Baseline Plan",
+      "type": "short_answer",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "Explain what resource leveling checks for during budget and schedule finalization, and describe what happens once the project schedule and plan are formally accepted. [4 marks]",
+      "options": null,
+      "rubric": "2 marks: resource leveling ensures resources are not over-allocated (e.g., preventing one team member from being assigned to two simultaneous tasks); 2 marks: once accepted by sponsor, PM, and team, the plan becomes the baseline plan, giving the PM and team authority to execute and hold a Kickoff Meeting.",
+      "correctAnswer": "Resource leveling reviews task assignments to verify that resources are properly allocated and not over-allocated—for instance, catching cases where the same developer is scheduled on two overlapping tasks simultaneously. Because several iterations may be needed to satisfy stakeholders, finalizing the plan confirms feasibility. Once accepted, the project plan becomes the baseline plan, formally authorizing the project manager and team to execute the work and hold a Kickoff Meeting.",
+      "explanation": "Slide 30 summarizes finalizing the schedule and budget, leveling over-allocated resources, establishing the baseline plan, and authorizing execution with a Kickoff Meeting [Slide 30]."
+    }
+  ],
+  "isp640-ch07": [
+    {
+      "id": "isp640-ch07-q1",
+      "pageNumber": 6,
+      "topicHint": "PMBOK Definition of Risk",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Understanding",
+      "prompt": "Why does the PMBOK Guide describe a project risk as having either a negative or a positive effect on project objectives?",
+      "options": [
+        "Because risk management applies only after the project delivers a defect-free system",
+        "Because all negative risks automatically turn into cost savings once logged in a register",
+        "Because risks represent uncertain events or conditions that can appear as threats or opportunities",
+        "Because stakeholder tolerances treat schedule overruns as positive business outcomes"
+      ],
+      "correctAnswer": "Because risks represent uncertain events or conditions that can appear as threats or opportunities",
+      "rubric": null,
+      "explanation": "PMBOK defines risk as an uncertain event or condition that, if it occurs, has a positive (opportunity) or negative (threat) effect on objectives such as scope, schedule, cost, and quality [Slide 6]."
+    },
+    {
+      "id": "isp640-ch07-q2",
+      "pageNumber": 11,
+      "topicHint": "Nominal Group Technique (NGT)",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "A project manager wants to identify risks in a team where two outspoken engineers usually dominate meetings. Which technique begins with silent idea writing, collects items round-robin, clarifies them as a group, and silently ranks them twice?",
+      "options": [
+        "Brainstorming",
+        "Tornado Graph analysis",
+        "Risk Audit",
+        "Nominal Group Technique (NGT)"
+      ],
+      "correctAnswer": "Nominal Group Technique (NGT)",
+      "rubric": null,
+      "explanation": "NGT has each member silently write ideas, share them one at a time in round-robin fashion, discuss and clarify them, silently rank and prioritize them, discuss rankings, and silently rank a second time [Slide 11]."
+    },
+    {
+      "id": "isp640-ch07-q3",
+      "pageNumber": 17,
+      "topicHint": "Expected Value Payoff Table",
+      "type": "mcq",
+      "difficulty": "hard",
+      "bloomLevel": "Application",
+      "prompt": "A schedule risk payoff table lists five outcomes: 5% chance of $200k payoff, 20% chance of $150k, 50% chance of $100k, 20% chance of $0, and 5% chance of −$40k. What is the expected value of this project?",
+      "options": [
+        "$88 thousand",
+        "$92 thousand",
+        "$100 thousand",
+        "$120 thousand"
+      ],
+      "correctAnswer": "$88 thousand",
+      "rubric": null,
+      "explanation": "Expected value = (0.05×$200k) + (0.20×$150k) + (0.50×$100k) + (0.20×$0) + (0.05×−$40k) = $10k + $30k + $50k + $0 − $2k = $88 thousand [Slide 17]."
+    },
+    {
+      "id": "isp640-ch07-q4",
+      "pageNumber": 29,
+      "topicHint": "Monte Carlo Simulation",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Understanding",
+      "prompt": "What does a Monte Carlo simulation do when analyzing quantitative project risk?",
+      "options": [
+        "It randomly generates values from specified probability distributions across many trials and records outcomes",
+        "It assigns every task a single deterministic duration without variation",
+        "It interviews senior sponsors anonymously to reach a qualitative consensus ranking",
+        "It transfers financial risk to a third-party insurer before project execution begins"
+      ],
+      "correctAnswer": "It randomly generates values from specified probability distributions across many trials and records outcomes",
+      "rubric": null,
+      "explanation": "Monte Carlo simulation randomly generates specific values for variables following defined probability distributions, runs multiple trials or iterations, and records the distribution of outcomes [Slide 29]."
+    },
+    {
+      "id": "isp640-ch07-q5",
+      "pageNumber": 34,
+      "topicHint": "Opportunity Risk Response Strategies",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "Two firms form a joint partnership with a cloud vendor to capitalize on a new AI analytics opportunity that neither could capture alone. Which positive-risk (opportunity) strategy does this represent?",
+      "options": [
+        "Exploitation",
+        "Sharing of ownership",
+        "Enhancement",
+        "Acceptance"
+      ],
+      "correctAnswer": "Sharing of ownership",
+      "rubric": null,
+      "explanation": "Sharing of ownership uses joint partnerships or joint ventures with customers or vendors to capture a positive risk (opportunity). Exploitation seeks to ensure the opportunity happens, enhancement raises probability/impact, and acceptance stays open to taking advantage if it arises [Slide 34]."
+    },
+    {
+      "id": "isp640-ch07-q6",
+      "pageNumber": 35,
+      "topicHint": "Threat Response Strategies & Reserves",
+      "type": "short_answer",
+      "difficulty": "medium",
+      "bloomLevel": "Analysis",
+      "prompt": "Differentiate between management reserves and contingency reserves, and briefly describe three active strategies for responding to negative project risks (threats). [4 marks]",
+      "options": null,
+      "rubric": "1 mark: management reserves (released by senior management) vs. contingency reserves (part of the project's budget); 3 marks: accurate description of avoidance, mitigate (reduce likelihood and/or impact), and transfer (e.g., insurance).",
+      "correctAnswer": "Contingency reserves are built directly into the project's budget to cover identified risks, whereas management reserves are held outside the baseline budget and released only by senior management. Three active threat-response strategies are: (1) Avoidance—changing plans to eliminate the risk; (2) Mitigation—taking steps to reduce the risk's likelihood, impact, or both; and (3) Transfer—shifting the risk impact to a third party, such as purchasing insurance.",
+      "explanation": "Slide 35 distinguishes senior-management-controlled management reserves from budgeted contingency reserves and outlines avoidance, mitigation, and transfer threat strategies [Slide 35]."
+    },
+    {
+      "id": "isp640-ch07-q7",
+      "pageNumber": 37,
+      "topicHint": "Risk Response Plan & Monitoring",
+      "type": "short_answer",
+      "difficulty": "hard",
+      "bloomLevel": "Application",
+      "prompt": "A cloud cutover project identifies a key threat: 'legacy database migration fails during weekend downtime.' State the four required components of a Risk Response Plan for this threat and distinguish an internal risk review from an external risk audit. [4 marks]",
+      "options": null,
+      "rubric": "2 marks: four Risk Response Plan elements applied coherently (trigger, risk owner, response strategy, adequate resources); 2 marks: distinction between risk reviews (internal to the project team) and risk audits (external to the project team).",
+      "correctAnswer": "The Risk Response Plan needs four elements: (1) Trigger—e.g., data validation error rate exceeds threshold during dry-run migration; (2) Owner—the database lead responsible for monitoring and executing the response; (3) Response—e.g., mitigation/contingency rollback to the legacy database if errors persist; and (4) Adequate resources—reserved backup storage and standby engineers during the cutover window. Risk reviews are conducted internally by the project team, whereas risk audits are performed by parties external to the project team.",
+      "explanation": "Slide 37 specifies the four essential elements of a Risk Response Plan: trigger, risk owner, response strategy, and adequate resources [Slide 37]."
+    }
+  ],
+  "isp640-ch08": [
+    {
+      "id": "isp640-ch08-q1",
+      "pageNumber": 5,
+      "topicHint": "The Informal Organization",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Understanding",
+      "prompt": "Why can the informal organization exert greater day-to-day influence than the formal org chart on an IT project?",
+      "options": [
+        "Because it is officially documented in procurement contracts signed by the sponsor",
+        "Because it bypasses formal lines of authority, with power shaped by connectedness in the 'grapevine'",
+        "Because it strictly prohibits negative relationships from forming between departments",
+        "Because it removes the need for any stakeholder analysis or communication plan"
+      ],
+      "correctAnswer": "Because it bypasses formal lines of authority, with power shaped by connectedness in the 'grapevine'",
+      "rubric": null,
+      "explanation": "The informal organization bypasses formal communication and authority lines; power reflects how well connected someone is in the 'grapevine,' making it complex due to positive and negative relationships built over time [Slide 5]."
+    },
+    {
+      "id": "isp640-ch08-q2",
+      "pageNumber": 10,
+      "topicHint": "Stakeholder Analysis Matrix",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "In a stakeholder analysis table, a marketing manager whose own project was passed over is scored Interest = −1 and Influence = 4, labeled a 'Foe,' and may withhold promised staff. What is the recommended strategy?",
+      "options": [
+        "Exclude the manager from all project status updates until go-live",
+        "Increase the manager's influence score to 10 so they can approve code changes",
+        "Maintain open communication and use the project sponsor's influence as necessary",
+        "Reassign the manager as the sole owner of the project's Earned Value tracking"
+      ],
+      "correctAnswer": "Maintain open communication and use the project sponsor's influence as necessary",
+      "rubric": null,
+      "explanation": "In the stakeholder analysis example, the 'Foe' marketing manager (−1 interest, 4 influence) is managed by maintaining open communication to build/maintain the best possible relationship and using the project sponsor's influence as needed [Slide 10]."
+    },
+    {
+      "id": "isp640-ch08-q3",
+      "pageNumber": 32,
+      "topicHint": "Cost Variance (CV) & CPI Calculation",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "At the end of Month 1, an IT project has Planned Value (PV) = $10,000, Actual Cost (AC) = $8,000, and Earned Value (EV) = $6,000. What are the project's Cost Variance (CV) and Cost Performance Index (CPI)?",
+      "options": [
+        "CV = +$2,000; CPI = 1.25 (under budget)",
+        "CV = −$2,000; CPI = 0.75 (over budget)",
+        "CV = −$4,000; CPI = 0.60 (over budget)",
+        "CV = +$2,000; CPI = 0.80 (under budget)"
+      ],
+      "correctAnswer": "CV = −$2,000; CPI = 0.75 (over budget)",
+      "rubric": null,
+      "explanation": "CV = EV − AC = $6,000 − $8,000 = −$2,000 (over budget). CPI = EV / AC = $6,000 / $8,000 = 0.75, meaning only $0.75 of budgeted work was completed for every $1 spent [Slide 32]."
+    },
+    {
+      "id": "isp640-ch08-q4",
+      "pageNumber": 39,
+      "topicHint": "Estimate at Completion (EAC - Typical Variances)",
+      "type": "mcq",
+      "difficulty": "hard",
+      "bloomLevel": "Application",
+      "prompt": "A project has BAC = $40,000, AC = $8,000, EV = $6,000, and CPI = 0.75. Assuming current cost variances are typical and will continue for the rest of the project, what is the Estimate at Completion (EAC)?",
+      "options": [
+        "$42,000.00",
+        "$45,333.33",
+        "$53,333.33",
+        "$64,000.00"
+      ],
+      "correctAnswer": "$53,333.33",
+      "rubric": null,
+      "explanation": "EAC (typical variances) = AC + (BAC − EV) / CPI = $8,000 + ($40,000 − $6,000) / 0.75 = $8,000 + $45,333.33 = $53,333.33 [Slide 39]."
+    },
+    {
+      "id": "isp640-ch08-q5",
+      "pageNumber": 48,
+      "topicHint": "Progress Reporting Categories",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Remembering",
+      "prompt": "Which reporting category specifically focuses on predicting the future status or progress of a project?",
+      "options": [
+        "Forecast reporting",
+        "Status reporting",
+        "Progress reporting",
+        "Reviews"
+      ],
+      "correctAnswer": "Forecast reporting",
+      "rubric": null,
+      "explanation": "Forecast reporting predicts future project status or progress, while status reports compare current progress to the baseline, progress reports summarize what has been accomplished, and reviews confirm work meets standards [Slide 48]."
+    },
+    {
+      "id": "isp640-ch08-q6",
+      "pageNumber": 36,
+      "topicHint": "Interpreting Earned Value Variance & Indices",
+      "type": "short_answer",
+      "difficulty": "medium",
+      "bloomLevel": "Analysis",
+      "prompt": "Using PV = $10,000, AC = $8,000, and EV = $6,000 at Month 1, explain why paying an $8,000 invoice against a $10,000 monthly budget is NOT good news. Calculate SV and SPI to support your diagnosis. [4 marks]",
+      "options": null,
+      "rubric": "1 mark: explains that comparing AC directly to PV ignores actual work accomplished; 1 mark: SV = EV − PV = $6,000 − $10,000 = −$4,000 (behind schedule); 1 mark: SPI = EV / PV = $6,000 / $10,000 = 0.60; 1 mark: interprets SPI (only $0.60 of planned work completed per $1.00 expected) and notes project is also over budget (CV = −$2,000, CPI = 0.75).",
+      "correctAnswer": "Spending $8,000 instead of the planned $10,000 looks favorable only if you ignore what work was delivered. Earned Value reveals that only $6,000 worth of work was completed. SV = EV − PV = $6,000 − $10,000 = −$4,000 (behind schedule). SPI = EV / PV = $6,000 / $10,000 = 0.60, meaning only $0.60 of work was completed for every $1.00 scheduled. Simultaneously, the project is over budget (paying $8,000 for $6,000 of work; CPI = 0.75).",
+      "explanation": "Slide 36 calculates SPI = 0.60 alongside SV = -$4,000, demonstrating why looking solely at AC ($8,000) versus PV ($10,000) masks serious schedule and cost slippage [Slide 36]."
+    },
+    {
+      "id": "isp640-ch08-q7",
+      "pageNumber": 47,
+      "topicHint": "EV Using Percent Complete & TCPI",
+      "type": "short_answer",
+      "difficulty": "hard",
+      "bloomLevel": "Application",
+      "prompt": "Calculate the cumulative Earned Value for three tasks—Task C (PV $2,000, 75% complete), Task D (PV $800, 50% complete), and Task E (PV $1,200, 50% complete)—and explain what the Burn-Down Chart offers Agile teams compared with traditional status reports. [4 marks]",
+      "options": null,
+      "rubric": "2 marks: accurate EV per task (Task C: $1,500; Task D: $400; Task E: $600) and cumulative total ($2,500); 2 marks: clear explanation of Agile burn-down chart (visually shows remaining/completed work over time, work delivered per iteration, and helps predict completion).",
+      "correctAnswer": "Using EV = PV × Percent Complete: Task C = $2,000 × 0.75 = $1,500; Task D = $800 × 0.50 = $400; Task E = $1,200 × 0.50 = $600. Cumulative EV across these three tasks = $2,500. In Agile methods such as Scrum or XP, a burn-down chart visually displays how scope, features, or work are being completed over time, illustrates how much work can be delivered in a single iteration, and helps predict when remaining project work will finish.",
+      "explanation": "Slide 47 illustrates EV = PV × Percent Complete, complementing the Agile burn-down tracking concept introduced earlier in the chapter [Slide 47]."
+    }
+  ],
+  "isp640-ch09": [
+    {
+      "id": "isp640-ch09-q1",
+      "pageNumber": 9,
+      "topicHint": "Quality Gurus & Philosophies",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Remembering",
+      "prompt": "Which quality guru introduced the Quality Trilogy consisting of quality planning, quality improvement, and quality control?",
+      "options": [
+        "Frederick W. Taylor",
+        "W. Edwards Deming",
+        "Philip Crosby",
+        "Joseph Juran"
+      ],
+      "correctAnswer": "Joseph Juran",
+      "rubric": null,
+      "explanation": "Joseph Juran is associated with the Quality Trilogy (quality planning, quality improvement, and quality control). Deming developed the 14 Points, Crosby championed conformance to requirements and top-down management commitment, and Taylor pioneered Scientific Management [Slide 9]."
+    },
+    {
+      "id": "isp640-ch09-q2",
+      "pageNumber": 12,
+      "topicHint": "CMMI Concepts",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Analysis",
+      "prompt": "An engineering director compares the actual defect rate recorded on a recent release against the expected defect rate predicted by the organization's standard process. Which pair of CMMI concepts is being compared?",
+      "options": [
+        "Process performance versus process capability",
+        "Process maturity versus process ownership",
+        "Verification versus validation",
+        "Scientific management versus craftsmanship"
+      ],
+      "correctAnswer": "Process performance versus process capability",
+      "rubric": null,
+      "explanation": "In CMMI, process capability is the expected results achieved by following a process, while process performance is the actual results achieved—allowing actual performance to be compared directly against expected capability [Slide 12]."
+    },
+    {
+      "id": "isp640-ch09-q3",
+      "pageNumber": 15,
+      "topicHint": "CMMI Maturity Levels",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "A software firm establishes basic policies for Requirements Management, Software Project Planning, Configuration Management, and Quality Assurance so past successes can be replicated by other teams. Which CMMI level has it reached?",
+      "options": [
+        "Level 1: Initial",
+        "Level 3: Defined",
+        "Level 2: Repeatable",
+        "Level 4: Managed"
+      ],
+      "correctAnswer": "Level 2: Repeatable",
+      "rubric": null,
+      "explanation": "CMMI Level 2 (Repeatable) puts basic project controls in place—including Requirements Management, Software Project Planning, Tracking and Oversight, Subcontract Management, Quality Assurance, and Configuration Management—so successes can be repeated [Slide 15]."
+    },
+    {
+      "id": "isp640-ch09-q4",
+      "pageNumber": 18,
+      "topicHint": "CMMI Level 5: Optimizing",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Remembering",
+      "prompt": "Which of the following is NOT a Key Process Area of CMMI Level 5 (Optimizing)?",
+      "options": [
+        "Process Change Management",
+        "Technology Change Management",
+        "Defect Prevention",
+        "Software Subcontract Management"
+      ],
+      "correctAnswer": "Software Subcontract Management",
+      "rubric": null,
+      "explanation": "CMMI Level 5 (Optimizing) covers Process Change Management, Technology Change Management, and Defect Prevention. Software Subcontract Management belongs to Level 2 (Repeatable) [Slide 18]."
+    },
+    {
+      "id": "isp640-ch09-q5",
+      "pageNumber": 22,
+      "topicHint": "Verification vs. Validation",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "A QA team conducts technical walk-throughs and management reviews of the design documentation to confirm the team is following prescribed engineering procedures. What QA activity is this?",
+      "options": [
+        "Validation",
+        "Verification",
+        "Pareto charting",
+        "Defect prevention"
+      ],
+      "correctAnswer": "Verification",
+      "rubric": null,
+      "explanation": "Verification focuses on process-related activities such as technical walk-throughs, business reviews, and management reviews. Validation is product-oriented (testing) to confirm fitness and suitability of deliverables [Slide 22]."
+    },
+    {
+      "id": "isp640-ch09-q6",
+      "pageNumber": 22,
+      "topicHint": "QA Verification vs. Validation Distinction",
+      "type": "short_answer",
+      "difficulty": "medium",
+      "bloomLevel": "Analysis",
+      "prompt": "Distinguish between verification and validation in Project Quality Assurance, giving one concrete IT project example of each. [4 marks]",
+      "options": null,
+      "rubric": "1 mark: verification is process-focused; 1 mark: concrete verification example (e.g., code walk-through, business review, management review); 1 mark: validation is product-focused (fitness/suitability); 1 mark: concrete validation example (e.g., system/user testing against scope requirements).",
+      "correctAnswer": "Verification is a process-oriented QA activity checking whether project processes are properly executed, such as conducting a technical walk-through, business review, or management review of architecture documents. Validation is a product-oriented QA activity confirming the fitness and suitability of project deliverables, such as executing system and user acceptance tests to ensure the software functions as intended and includes all features defined in the scope document.",
+      "explanation": "Slide 22 distinguishes process-oriented verification (walk-throughs, business and management reviews) from product-oriented validation (testing against scope) [Slide 22]."
+    },
+    {
+      "id": "isp640-ch09-q7",
+      "pageNumber": 23,
+      "topicHint": "Quality Control Tools & Continuous Improvement",
+      "type": "short_answer",
+      "difficulty": "hard",
+      "bloomLevel": "Application",
+      "prompt": "Name two Quality Control (QC) tools attributed to Walter Shewhart and Kaoru Ishikawa respectively, state what each helps a project team diagnose, and explain why continuous improvement relies on knowledge management. [4 marks]",
+      "options": null,
+      "rubric": "1.5 marks: Control Charts (Walter Shewhart) for monitoring statistical process control/variability; 1.5 marks: Cause-and-Effect / Fishbone / Ishikawa Diagram (Kaoru Ishikawa) for identifying root causes of quality problems; 1 mark: continuous improvement leverages knowledge management to document and disseminate lessons learned and best practices incrementally.",
+      "correctAnswer": "Walter Shewhart introduced Control Charts, which help teams monitor whether a process remains in statistical control over time. Kaoru Ishikawa created Cause-and-Effect (Fishbone) Diagrams, which help teams systematically analyze and trace root causes of defects or quality issues. Continuous improvement relies on knowledge management so teams can capture, share, and apply lessons learned and best practices across projects to make processes steadily more efficient, effective, stable, and adaptable.",
+      "explanation": "Slide 23 highlights Shewhart's Control Charts and Ishikawa's Cause-and-Effect Diagrams as core Quality Control tools supporting continuous improvement [Slide 23]."
+    }
+  ],
+  "isp640-ch10": [
+    {
+      "id": "isp640-ch10-q1",
+      "pageNumber": 4,
+      "topicHint": "Management vs. Leadership",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Understanding",
+      "prompt": "How does leadership differ from management in project environments?",
+      "options": [
+        "Management brings order via policies and procedures, while leadership centers on vision, change, and motivating people",
+        "Management centers on inspiring vision and change, while leadership enforces rigid administrative compliance procedures",
+        "Leadership replaces all planning and monitoring tasks with improvisation, while management avoids guiding team members",
+        "Management applies exclusively to Agile sprint teams, while leadership applies exclusively to traditional Waterfall projects"
+      ],
+      "correctAnswer": "Management brings order via policies and procedures, while leadership centers on vision, change, and motivating people",
+      "rubric": null,
+      "explanation": "Management emphasizes policies, procedures, planning, organizing, controlling, staffing, and monitoring to bring order and predictability; leadership focuses on vision, change, direction, alignment, and motivating people [Slide 4]."
+    },
+    {
+      "id": "isp640-ch10-q2",
+      "pageNumber": 10,
+      "topicHint": "Kouzes & Posner's Five Practices",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "A project manager delegates architectural decisions to senior engineers, builds trust across departments, and encourages team ownership rather than hoarding authority. Which of Kouzes and Posner's Five Practices is demonstrated?",
+      "options": [
+        "Model the Way",
+        "Challenge the Process",
+        "Encourage the Heart",
+        "Enable Others to Act"
+      ],
+      "correctAnswer": "Enable Others to Act",
+      "rubric": null,
+      "explanation": "Enable Others to Act involves encouraging collaboration, building trust, empowering team members, and giving power away rather than hanging onto it so followers develop into leaders [Slide 10]."
+    },
+    {
+      "id": "isp640-ch10-q3",
+      "pageNumber": 17,
+      "topicHint": "Goleman's Six Leadership Styles",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "A technical lead with a 'Do as I do, now!' mindset sets demanding speed standards, quickly replaces underperformers, and takes over tasks personally when teammates fall behind. Which leadership style is being used, and when is it appropriate?",
+      "options": [
+        "Affiliative; appropriate when a team lacks structure and needs strict daily compliance",
+        "Pacesetting; appropriate for quick results from a highly motivated, self-directed, and competent team",
+        "Democratic; appropriate during an urgent outage requiring immediate executive commands",
+        "Coaching; appropriate when employees are resistant to change and the leader lacks domain expertise"
+      ],
+      "correctAnswer": "Pacesetting; appropriate for quick results from a highly motivated, self-directed, and competent team",
+      "rubric": null,
+      "explanation": "The Pacesetting style ('Do as I do, now!') can micromanage and lower morale, but works when quick results are needed from a highly motivated, self-directed, competent team [Slide 17]."
+    },
+    {
+      "id": "isp640-ch10-q4",
+      "pageNumber": 30,
+      "topicHint": "Ethical vs. Hypocritical vs. Neutral Leadership",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Analysis",
+      "prompt": "A division vice president repeatedly preaches integrity at town halls yet rewards managers who falsify milestone reports to meet quarterly targets and refuses to discipline wrongdoing. Which leadership category best describes this behavior?",
+      "options": [
+        "Ethically neutral leadership",
+        "Ethical leadership",
+        "Hypocritical leadership",
+        "Coaching leadership"
+      ],
+      "correctAnswer": "Hypocritical leadership",
+      "rubric": null,
+      "explanation": "A hypocritical leader talks about integrity and ethical conduct while acting unethically, encouraging wrongdoing, rewarding bottom-line results by any means, or failing to discipline misconduct [Slide 30]."
+    },
+    {
+      "id": "isp640-ch10-q5",
+      "pageNumber": 39,
+      "topicHint": "Work Groups vs. Real Teams",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Understanding",
+      "prompt": "According to Katzenbach and Smith, which characteristic distinguishes a real team from a work group?",
+      "options": [
+        "Members share common performance goals, joint work products, and hold themselves mutually accountable",
+        "Members meet solely to share information and best practices without joint deliverables",
+        "Individual accountability completely replaces collective responsibility for outcomes",
+        "A team must always have more than thirty members with identical skill sets"
+      ],
+      "correctAnswer": "Members share common performance goals, joint work products, and hold themselves mutually accountable",
+      "rubric": null,
+      "explanation": "Work groups interact to share information with individual performance and no mutual accountability; real teams are small groups with complementary skills committed to common goals, approach, and mutual accountability [Slide 39]."
+    },
+    {
+      "id": "isp640-ch10-q6",
+      "pageNumber": 20,
+      "topicHint": "Emotional Intelligence Capabilities",
+      "type": "short_answer",
+      "difficulty": "medium",
+      "bloomLevel": "Understanding",
+      "prompt": "List the four capabilities of Emotional Intelligence (EI) and explain why EI enables a project manager to flex across leadership styles effectively. [4 marks]",
+      "options": null,
+      "rubric": "2 marks: accurately lists all four EI capabilities (Self-Awareness, Self-Management, Social Awareness, Social Skills); 2 marks: explains that EI allows leaders to regulate reactions (avoiding flaring up/coercing under pressure) and switch smoothly among styles to suit the situation.",
+      "correctAnswer": "The four capabilities of Emotional Intelligence are Self-Awareness, Self-Management, Social Awareness, and Social Skills. Unlike IQ, EI can be learned and strengthened at any age. It allows a project manager to recognize their own emotional triggers and others' needs so they avoid abruptly turning coercive under stress and instead switch smoothly among styles (such as authoritative, democratic, affiliative, and coaching) that fit the situation.",
+      "explanation": "Slide 20 lists the four Emotional Intelligence capabilities—Self-Awareness, Self-Management, Social Awareness, and Social Skills—supporting flexible leadership [Slide 20]."
+    },
+    {
+      "id": "isp640-ch10-q7",
+      "pageNumber": 37,
+      "topicHint": "Ethical Decision-Making Process",
+      "type": "short_answer",
+      "difficulty": "hard",
+      "bloomLevel": "Application",
+      "prompt": "A vendor offers a project manager free conference passes right before bid evaluation. Identify the type of ethical dilemma this creates and outline four steps from the ethical decision-making process to resolve it properly. [4 marks]",
+      "options": null,
+      "rubric": "1 mark: correctly identifies conflict of interest (gift/favor potentially affecting impartiality and eroding trust); 3 marks: accurately cites and applies at least four steps (Gather the Facts, Define the Ethical Issue, Identify the Affected Stakeholders, Identify the Consequences, Identify the Obligations, Consider Your Character and Integrity).",
+      "correctAnswer": "This creates a Conflict of Interest dilemma because accepting a gift from a prospective vendor can call the project manager's impartiality into question and weaken stakeholder trust. Following the ethical decision-making process: (1) Gather the Facts (policy limits, timing of the bid, value of passes); (2) Define the Ethical Issue (risk of perceived bribery or biased evaluation); (3) Identify Affected Stakeholders (sponsor, competing vendors, team, organization); and (4) Identify Consequences and Obligations (declining the gift upholds fiduciary duty, fairness, and integrity).",
+      "explanation": "Slide 37 outlines the six-step process for making sound ethical decisions when facing dilemmas such as vendor conflicts of interest [Slide 37]."
+    }
+  ],
+  "isp640-ch11": [
+    {
+      "id": "isp640-ch11-q1",
+      "pageNumber": 7,
+      "topicHint": "Compliance vs. Acceptance in Change",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Understanding",
+      "prompt": "Why do IT projects that rely on forcing short-term user compliance instead of earning genuine acceptance frequently fail to deliver full benefits?",
+      "options": [
+        "Compliance always takes longer to initiate than participatory change acceptance",
+        "Genuine acceptance guarantees zero training costs and removes all technical bugs",
+        "Users may resist, comply temporarily while creating workarounds, or adopt only part of the change",
+        "Forcing compliance violates Scrum's product backlog prioritization rules"
+      ],
+      "correctAnswer": "Users may resist, comply temporarily while creating workarounds, or adopt only part of the change",
+      "rubric": null,
+      "explanation": "Assuming compliance is easier and permanent often backfires: the change may not occur, people comply temporarily and then work around it, or they accept only a portion—preventing full project benefits [Slide 7]."
+    },
+    {
+      "id": "isp640-ch11-q2",
+      "pageNumber": 13,
+      "topicHint": "Kubler-Ross Five Stages of Grieving",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "When a legacy order-entry system is scheduled for retirement, veteran clerks propose keeping the old system running alongside the new one for 'just one more year' to extend the status quo. Which stage of grieving does this represent?",
+      "options": [
+        "Denial",
+        "Anger",
+        "Acceptance",
+        "Bargaining"
+      ],
+      "correctAnswer": "Bargaining",
+      "rubric": null,
+      "explanation": "In the five stages of grieving, bargaining involves trying to make deals to avoid the change or finding ways to extend the status quo. Denial is shock/disbelief, anger blames others, depression recognizes inevitability, and acceptance moves forward [Slide 13]."
+    },
+    {
+      "id": "isp640-ch11-q3",
+      "pageNumber": 16,
+      "topicHint": "Change Management Strategies",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "A change manager focuses on group norms, core values, beliefs, and established working relationships to shift team culture gradually during a CRM rollout. Which change strategy is being used?",
+      "options": [
+        "Normative-Reeducation approach",
+        "Rational-Empirical approach",
+        "Power-Coercive approach",
+        "Environmental-Adaptive approach"
+      ],
+      "correctAnswer": "Normative-Reeducation approach",
+      "rubric": null,
+      "explanation": "The Normative-Reeducation approach centers on core values, beliefs, and established relationships that shape a group's culture. Rational-Empirical relies on logic ('picture, purpose, part to play'), Power-Coercive enforces compliance through authority, and Environmental-Adaptive relies on people's ability to adapt [Slide 16]."
+    },
+    {
+      "id": "isp640-ch11-q4",
+      "pageNumber": 19,
+      "topicHint": "Overt vs. Covert Resistance",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Understanding",
+      "prompt": "Which of the following is an example of covert resistance rather than overt resistance to an IT project?",
+      "options": [
+        "Submitting a formal memo criticizing missing reporting features",
+        "Foot dragging, politicking, or quietly undermining adoption behind the scenes",
+        "Voicing concerns openly during a requirements review meeting",
+        "Documenting slow system response times in an acceptance test log"
+      ],
+      "correctAnswer": "Foot dragging, politicking, or quietly undermining adoption behind the scenes",
+      "rubric": null,
+      "explanation": "Covert resistance takes hidden forms such as sabotage, foot dragging, and politicking. Overt resistance is visible, appearing in memos, meetings, or raised concerns [Slide 19]."
+    },
+    {
+      "id": "isp640-ch11-q5",
+      "pageNumber": 23,
+      "topicHint": "Views of Organizational Conflict",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Remembering",
+      "prompt": "Which view of conflict holds that conflict is not only inevitable but actually necessary for high performance, encouraging a 'devil's advocate' role?",
+      "options": [
+        "Traditional view",
+        "Contemporary view",
+        "Interactionist view",
+        "Avoidance view"
+      ],
+      "correctAnswer": "Interactionist view",
+      "rubric": null,
+      "explanation": "The Interactionist view treats conflict as necessary for performance (e.g., playing devil's advocate). The Traditional view says all conflict should be avoided, and the Contemporary view treats it as inevitable with both positive and negative effects [Slide 23]."
+    },
+    {
+      "id": "isp640-ch11-q6",
+      "pageNumber": 15,
+      "topicHint": "Change Roles & Best Practices",
+      "type": "short_answer",
+      "difficulty": "medium",
+      "bloomLevel": "Understanding",
+      "prompt": "Identify the three key groups assessed in a change management plan (sponsor, change agents, targets of change) and explain two best practices for sustaining organizational adoption. [4 marks]",
+      "options": null,
+      "rubric": "2 marks: correctly identifies Sponsor (initiating vs. sustaining), Change Agents (PM and project team), and Targets of Change (users, customers, etc.); 2 marks: two concrete best practices from the lecture (e.g., WIIFM communication, quick wins, burning platform, support needs, visible sponsorship, allowing venting, listening).",
+      "correctAnswer": "A change management plan assesses three groups: (1) Sponsors—distinguishing initiating from sustaining sponsors; (2) Change Agents—the project manager and team driving implementation; and (3) Targets of Change—the users, customers, or affected stakeholders. Two key best practices include providing consistent two-way communication that answers 'WIIFM' (What's In It For Me) and celebrating measurable progress via Quick Wins (along with establishing a 'Burning Platform,' ensuring visible sponsorship, defining support channels, and listening).",
+      "explanation": "Slide 15 defines the three change assessment roles (sponsor, change agents, targets of change) that underpin change management best practices [Slide 15]."
+    },
+    {
+      "id": "isp640-ch11-q7",
+      "pageNumber": 24,
+      "topicHint": "Conflict Resolution Approaches",
+      "type": "short_answer",
+      "difficulty": "hard",
+      "bloomLevel": "Evaluation",
+      "prompt": "During testing, the security lead and the delivery manager clash sharply over whether to delay launch by two weeks to patch a medium-severity vulnerability. Distinguish between Forcing, Compromise, and Collaboration as conflict resolution approaches, and recommend the best fit if long-term project goals and team trust both matter. [4 marks]",
+      "options": null,
+      "rubric": "3 marks: accurate definitions of Forcing (dominant authority resolves conflict), Compromise (bargaining/give-and-take), and Collaboration (confronting and solving by incorporating viewpoints); 1 mark: justified recommendation (Collaboration to protect security goals and team relationships, or noting time pressure may affect choice).",
+      "correctAnswer": "Forcing uses dominant authority to impose a unilateral decision. Compromise relies on bargaining so each side gives up something (e.g., launching with a partial patch and delaying full release by one week). Collaboration confronts the issue directly and synthesizes both perspectives to find an integrative solution (e.g., triaging the exploitability together and adding targeted compensating controls or rapid patching). Because both launch objectives and ongoing team relationships matter—assuming no extreme crisis forcing immediate action—Collaboration is the strongest approach.",
+      "explanation": "Slide 24 defines five approaches to conflict—avoidance, accommodation, forcing, compromise, and collaboration—guiding selection based on goals and relationships [Slide 24]."
+    }
+  ],
+  "isp640-isp640-sow": [
+    {
+      "id": "isp640-sow-q1",
+      "pageNumber": 1,
+      "topicHint": "Course Outcomes & Focus",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Understanding",
+      "prompt": "Which of the following is NOT one of the three official Course Outcomes for ISP640 (Computing Project Management)?",
+      "options": [
+        "Determine solutions related to computing project management",
+        "Display oral and written communication skills to present analysis and planning",
+        "Demonstrate leadership and team responsibilities in group project management",
+        "Build and deploy a commercial mobile application on public app stores"
+      ],
+      "correctAnswer": "Build and deploy a commercial mobile application on public app stores",
+      "rubric": null,
+      "explanation": "ISP640's three Course Outcomes cover determining computing project management solutions (C5), displaying oral and written communication skills for analysis and planning (A5), and demonstrating leadership and team responsibilities (A3)—not commercial app deployment [p. 1]."
+    },
+    {
+      "id": "isp640-sow-q2",
+      "pageNumber": 2,
+      "topicHint": "Assessment Weighting Breakdown",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Remembering",
+      "prompt": "How is the total 100% assessment grade distributed in ISP640?",
+      "options": [
+        "Final Assessment 40%, Mid Term Test 20%, Group Project 40%",
+        "Final Assessment 50%, Mid Term Test 20%, Group Project 30%",
+        "Final Assessment 30%, Mid Term Test 30%, Group Project 40%",
+        "Final Assessment 40%, Mid Term Test 10%, Group Project 50%"
+      ],
+      "correctAnswer": "Final Assessment 40%, Mid Term Test 20%, Group Project 40%",
+      "rubric": null,
+      "explanation": "The syllabus specifies Final Assessment 40%, Mid Term Test 20%, and Group Project 40% (comprising Business Case/Proposal 10%, Project Plan 20%, and Presentation 10%) [p. 2]."
+    },
+    {
+      "id": "isp640-sow-q3",
+      "pageNumber": 6,
+      "topicHint": "Mid Term Test Coverage & Format",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Understanding",
+      "prompt": "Which chapters and question structure make up the ISP640 Mid Term Test (Assessment 1)?",
+      "options": [
+        "Chapters 1–6; 20 MCQs (40 marks) and 3 subjective questions (60 marks)",
+        "Chapters 1–5; 10 MCQs (20 marks) and 2 subjective questions (30 marks)",
+        "Chapters 6–11; 10 MCQs (20 marks) and 2 subjective questions (30 marks)",
+        "Chapters 1–3; 15 MCQs (30 marks) and 1 essay question (20 marks)"
+      ],
+      "correctAnswer": "Chapters 1–5; 10 MCQs (20 marks) and 2 subjective questions (30 marks)",
+      "rubric": null,
+      "explanation": "The Mid Term Test (20% of course grade) covers Chapters 1–5 with 10 Multiple Choice Questions (20 marks) and 2 Subjective Questions (30 marks) for 50 total marks [p. 6]."
+    },
+    {
+      "id": "isp640-sow-q4",
+      "pageNumber": 10,
+      "topicHint": "Final Assessment Coverage & Format",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Remembering",
+      "prompt": "Which chapter range is examined in the ISP640 Final Assessment (Assessment 4, 40%), and what is its mark structure?",
+      "options": [
+        "Chapters 1–11; 25 MCQs (50 marks) and 2 subjective questions (50 marks)",
+        "Chapters 5–10; 10 MCQs (20 marks) and 4 subjective questions (80 marks)",
+        "Chapters 6–11; 20 MCQs (40 marks) and 3 subjective questions (60 marks)",
+        "Chapters 7–11; 20 MCQs (40 marks) and 2 subjective questions (60 marks)"
+      ],
+      "correctAnswer": "Chapters 6–11; 20 MCQs (40 marks) and 3 subjective questions (60 marks)",
+      "rubric": null,
+      "explanation": "Assessment 4 (Final Assessment, 40%) examines Chapters 6–11 in a 3-hour test consisting of 20 Multiple Choice Questions (40 marks) and 3 Subjective Questions (60 marks), totaling 100 marks [p. 10]."
+    },
+    {
+      "id": "isp640-sow-q5",
+      "pageNumber": 11,
+      "topicHint": "CLO-to-Assessment Alignment",
+      "type": "short_answer",
+      "difficulty": "medium",
+      "bloomLevel": "Analysis",
+      "prompt": "Map each of the three ISP640 Course Learning Outcomes (CLOs) to its corresponding assessment tasks and percentage weights in the Course Assessment Plan. [4 marks]",
+      "options": null,
+      "rubric": "1.5 marks: CLO1 (C5 solutions) mapped to Mid Term Test (20%) and Final Test (40%) = 60%; 1.5 marks: CLO2 (A5 oral/written communication) mapped to Group Project Proposal (10%) and Presentation (10%) = 20%; 1 mark: CLO3 (A3 leadership/team responsibilities) mapped to Project Plan/Report (20%), summing cleanly to 100%.",
+      "correctAnswer": "CLO1 (Determine solutions related to computing project management, C5) is assessed via the Mid Term Test (20%) and Final Test (40%), totaling 60%. CLO2 (Display oral and written communication skills to present analysis and planning, A5) is assessed via the group project proposal (10%) and presentation (10%), totaling 20%. CLO3 (Demonstrate leadership and team responsibilities, A3) is assessed via the project-based report/Project Plan (20%). Overall: 20% + 40% + 10% + 10% + 20% = 100%.",
+      "explanation": "Page 11 contains the Course Assessment Plan mapping CLO1, CLO2, and CLO3 to their respective taxonomic domains and assessment weights totaling 100% [p. 11]."
+    }
+  ],
+  "isp640-marchewka-excerpts": [
+    {
+      "id": "isp640-excerpts-q1",
+      "pageNumber": 1,
+      "topicHint": "MOV Must Avoid Technology Vendor/Language Details",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Evaluation",
+      "prompt": "A project team proposes this MOV: 'Build a Java-based relational database application using Vendor X cloud servers to grow revenue.' What core MOV flaw does this statement violate?",
+      "options": [
+        "An MOV must omit any mention of business revenue, percentages, or customer-level outcomes",
+        "An MOV must always be written in a multi-year table format rather than a concise sentence",
+        "An MOV must focus on organizational value and never specify particular technologies or vendors",
+        "An MOV must list at least three hardware and software specifications before funding starts"
+      ],
+      "correctAnswer": "An MOV must focus on organizational value and never specify particular technologies or vendors",
+      "rubric": null,
+      "explanation": "The MOV must never prescribe specific technologies, database vendors, or programming languages—it defines the organizational value to achieve, leaving technical design choices to the project team [p. 1]."
+    },
+    {
+      "id": "isp640-excerpts-q2",
+      "pageNumber": 2,
+      "topicHint": "Purpose of the Business Case",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Understanding",
+      "prompt": "Which statement correctly describes the role of a business case in the project life cycle?",
+      "options": [
+        "It acts as the detailed task-level budget, resource roster, and execution schedule after approval",
+        "It replaces cross-functional collaboration by assigning project justification to a single analyst",
+        "It is compiled only after system deployment to track ongoing support tickets and maintenance costs",
+        "It is the first deliverable, analyzing value, feasibility, costs, benefits, and risks for funding"
+      ],
+      "correctAnswer": "It is the first deliverable, analyzing value, feasibility, costs, benefits, and risks for funding",
+      "rubric": null,
+      "explanation": "A business case is the first deliverable in the project life cycle (and a key PRINCE2 theme). It is not a budget or project plan; it equips senior management to decide whether the project should be funded to proceed to detailed planning [p. 2]."
+    },
+    {
+      "id": "isp640-excerpts-q3",
+      "pageNumber": 4,
+      "topicHint": "Status Quo Alternative & Feasibility Types",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Analysis",
+      "prompt": "Why should a business case always include maintaining the status quo ('do nothing') among its evaluated alternatives?",
+      "options": [
+        "Because it ensures objective comparison across options, including the true cost of doing nothing over time",
+        "Because maintaining the status quo guarantees zero ongoing maintenance or downtime costs",
+        "Because executives are required by policy to approve status quo before custom builds",
+        "Because it removes the need to perform technical or organizational feasibility checks"
+      ],
+      "correctAnswer": "Because it ensures objective comparison across options, including the true cost of doing nothing over time",
+      "rubric": null,
+      "explanation": "Doing nothing is always an option—and occasionally the best one. Evaluating the status quo fairly requires estimating the realistic costs of maintaining current hardware/software, potential failures, and downtime [p. 4]."
+    },
+    {
+      "id": "isp640-excerpts-q4",
+      "pageNumber": 5,
+      "topicHint": "TCO vs. TBO & Intangible Benefits",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "A firm calculates initial server purchase costs and developer fees for a new intranet, but overlooks user downtime during migration and lost productivity during the learning curve. Which cost category within Total Cost of Ownership (TCO) was omitted?",
+      "options": [
+        "Direct or up-front costs",
+        "Indirect costs",
+        "Ongoing support costs",
+        "Tangible benefits"
+      ],
+      "correctAnswer": "Indirect costs",
+      "rubric": null,
+      "explanation": "Within TCO, indirect costs include initial loss of productivity, user time lost during system downtime, auditing equipment, quality assurance, and post-implementation reviews—beyond direct up-front and ongoing costs [p. 5]."
+    },
+    {
+      "id": "isp640-excerpts-q5",
+      "pageNumber": 11,
+      "topicHint": "Balanced IT Project Portfolio",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Evaluation",
+      "prompt": "What risk faces an organization whose IT project portfolio consists almost exclusively of low-risk, proven-technology projects?",
+      "options": [
+        "Immediate negative NPV across every project regardless of discount rate",
+        "Catastrophic technical failure from unproven cutting-edge systems",
+        "Strategic stagnation and limited professional growth for employees",
+        "Elimination of the executive project selection committee"
+      ],
+      "correctAnswer": "Strategic stagnation and limited professional growth for employees",
+      "rubric": null,
+      "explanation": "Just like financial portfolio theory, a firm should balance project risk and technology novelty: too few risky/innovative projects can lead to strategic stagnation and stunted staff growth, whereas too many can put the firm in a precarious position [p. 11]."
+    },
+    {
+      "id": "isp640-excerpts-q6",
+      "pageNumber": 5,
+      "topicHint": "Quantifying Intangible Benefits & TCO",
+      "type": "short_answer",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "An organization plans to replace a printed corporate phone directory with an online intranet directory. Classify one direct cost, one ongoing cost, and one indirect cost under TCO, and show how an intangible benefit can be linked to a tangible benefit. [4 marks]",
+      "options": null,
+      "rubric": "1 mark: valid direct/up-front cost; 1 mark: valid ongoing cost; 1 mark: valid indirect cost; 1 mark: links intangible benefit (e.g., improved communication) to a tangible cost saving (reduced paper, printing, and labor costs).",
+      "correctAnswer": "Under TCO: a direct/up-front cost could be initial software development or server hardware; an ongoing cost could be annual maintenance, upgrades, or staff support; an indirect cost could be temporary user productivity loss during transition or system downtime. While improved internal communication is an intangible benefit, it can be quantified by linking it to tangible savings—such as eliminating paper, printing, and labor costs required to produce and distribute the printed directory.",
+      "explanation": "Page 5 defines Total Cost of Ownership (direct, ongoing, and indirect costs) and illustrates linking intangible benefits to tangible cost savings [p. 5]."
+    },
+    {
+      "id": "isp640-excerpts-q7",
+      "pageNumber": 12,
+      "topicHint": "MOV vs. Triple Constraint Paradox",
+      "type": "short_answer",
+      "difficulty": "hard",
+      "bloomLevel": "Evaluation",
+      "prompt": "Evaluate this claim: 'As long as an IT project finishes on time, under budget, and with zero defects, it must be considered a project success.' Use the relationship between project objectives and MOV to defend your position. [4 marks]",
+      "options": null,
+      "rubric": "2 marks: explains that scope, schedule, budget, and quality objectives are important but NOT sufficient conditions for success; 2 marks: clearly illustrates both sides—an on-time/under-budget/defect-free project fails if it delivers no organizational value, while a late/over-budget project can still succeed if it achieves its MOV and delivers value.",
+      "correctAnswer": "That claim is flawed. Scope, schedule, budget, and quality objectives are important, but they are not sufficient conditions for project success. A project can finish early, under budget, and completely defect-free yet still be judged a failure if it provides no measurable organizational value (MOV) to the organization. Conversely, a project that runs late and over budget can still be considered successful if it ultimately delivers strong, verifiable value aligned with organizational strategy.",
+      "explanation": "Page 12 states clearly that scope, schedule, budget, and quality are important but not sufficient conditions for success without measurable organizational value [p. 12]."
+    }
+  ]
+}

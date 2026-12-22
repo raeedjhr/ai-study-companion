@@ -1,0 +1,1827 @@
+{
+  "sta416-1-sta416-chapter-1-introduction-to-statistics": [
+    {
+      "id": "sta416-d1-q1",
+      "pageNumber": 8,
+      "topicHint": "Descriptive vs Inferential Statistics",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "Out of 350 randomly selected students in the faculty FSKM, Shah Alam, 180 students have the first name Mohd. Which statement represents an inferential statistic rather than a descriptive statistic?",
+      "options": [
+        "51% of all FSKM students have the first name Mohd.",
+        "51% of the 350 surveyed students have the first name Mohd.",
+        "180 out of the 350 sampled students share the first name Mohd.",
+        "170 of the surveyed students do not have the first name Mohd."
+      ],
+      "correctAnswer": "51% of all FSKM students have the first name Mohd.",
+      "rubric": null,
+      "explanation": "Generalizing from the 350-student sample to the entire FSKM population is an inference, whereas summarizing only the 350 surveyed students is descriptive [Slide 8]."
+    },
+    {
+      "id": "sta416-d1-q2",
+      "pageNumber": 12,
+      "topicHint": "Discrete vs Continuous Variables",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Understanding",
+      "prompt": "A researcher records four variables for a household survey. Which of the following is a discrete quantitative variable?",
+      "options": [
+        "Total monthly water bill measured in ringgit and sen",
+        "Number of motor accidents reported on a highway last year",
+        "Distance driven by the head of household to work in kilometres",
+        "Time taken for a commuter to reach the nearest train station"
+      ],
+      "correctAnswer": "Number of motor accidents reported on a highway last year",
+      "rubric": null,
+      "explanation": "Discrete variables take countable integer values such as counts of accidents, houses, or cars, whereas distance, time, and continuous measurements arise from measuring processes [Slide 12]."
+    },
+    {
+      "id": "sta416-d1-q3",
+      "pageNumber": 16,
+      "topicHint": "Levels of Measurement (Interval Scale)",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Analysis",
+      "prompt": "Why is temperature measured on the Fahrenheit scale classified as interval data rather than ratio data?",
+      "options": [
+        "Its values cannot be ranked from coldest to warmest.",
+        "Differences between consecutive degrees are not consistent across the scale.",
+        "Zero degrees Fahrenheit does not represent the complete absence of temperature.",
+        "Fahrenheit readings can only be classified into non-numeric labels."
+      ],
+      "correctAnswer": "Zero degrees Fahrenheit does not represent the complete absence of temperature.",
+      "rubric": null,
+      "explanation": "Interval data have equal, consistent units and can be added or subtracted (and even negative), but lack a true zero point, so ratios like \"twice as hot\" are meaningless [Slide 16]."
+    },
+    {
+      "id": "sta416-d1-q4",
+      "pageNumber": 19,
+      "topicHint": "Scales of Measurement Classification",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "Which of the following is NOT correctly matched with its highest level of measurement?",
+      "options": [
+        "Postcode — Nominal",
+        "Letter Grade (A, B, C, D, E, F) — Ordinal",
+        "Temperature (°F) — Interval",
+        "Age — Interval"
+      ],
+      "correctAnswer": "Age — Interval",
+      "rubric": null,
+      "explanation": "Age possesses all four scale properties including a true absolute zero and meaningful ratios, so it belongs to the ratio scale rather than the interval scale [Slide 19]."
+    },
+    {
+      "id": "sta416-d1-q5",
+      "pageNumber": 35,
+      "topicHint": "Systematic Sampling Calculation",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Application",
+      "prompt": "A researcher wants a systematic sample of size n = 4 from an ordered population list of N = 12 households. If the random starting element from the first k units is r = 2, which household numbers are selected?",
+      "options": [
+        "2, 4, 6, 8",
+        "2, 5, 8, 11",
+        "2, 6, 10, 12",
+        "3, 6, 9, 12"
+      ],
+      "correctAnswer": "2, 5, 8, 11",
+      "rubric": null,
+      "explanation": "The sampling interval is k = N / n = 12 / 4 = 3. Starting at r = 2 and adding k = 3 repeatedly yields positions 2, 5, 8, and 11 [Slide 35]."
+    },
+    {
+      "id": "sta416-d1-q6",
+      "pageNumber": 45,
+      "topicHint": "Probability Sampling Techniques",
+      "type": "short_answer",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "[4 marks] Identify the probability sampling technique used in each scenario below: (a) A quality inspector selects and weighs every 20th detergent bottle on a filling line. (b) A researcher randomly chooses 2 out of 10 hospitals in a city and collects 24-hour emergency records from every patient treated at those 2 hospitals.",
+      "options": null,
+      "correctAnswer": "(a) Systematic sampling, because after selecting a random starting bottle among the first 20, every 20th bottle is chosen at a fixed interval. (b) Cluster sampling, because the hospitals act as clusters, 2 clusters are randomly selected, and every element within those selected clusters is surveyed.",
+      "rubric": "1 mark: identifying (a) as systematic sampling; 1 mark: justifying fixed kth-unit selection; 1 mark: identifying (b) as cluster sampling; 1 mark: justifying selection of entire randomly chosen groups (clusters).",
+      "explanation": "Systematic sampling chooses every kth unit from a sequence, whereas cluster sampling randomly selects whole groups and observes every element within them [Slide 45]."
+    },
+    {
+      "id": "sta416-d1-q7",
+      "pageNumber": 52,
+      "topicHint": "Quota Sampling Calculation",
+      "type": "short_answer",
+      "difficulty": "medium",
+      "bloomLevel": "Analysis",
+      "prompt": "[4 marks] A university has 10,000 students comprising 4,500 freshers, 3,000 juniors, and 2,500 seniors. A researcher plans to select a quota sample of 1,000 students. Calculate how many students must be sampled from each group and identify the key difference between quota sampling and stratified random sampling.",
+      "options": null,
+      "correctAnswer": "Proportions are 45% freshers, 30% juniors, and 25% seniors, so the sample must include 450 freshers, 300 juniors, and 250 seniors. Unlike stratified random sampling (which selects respondents randomly within each stratum), quota sampling fills each subgroup quota using non-probability convenience or judgmental selection.",
+      "rubric": "2 marks: correctly calculating 450 freshers, 300 juniors, and 250 seniors; 2 marks: stating that quota sampling uses non-probability (convenience/judgmental) selection within subgroups whereas stratified sampling uses random selection.",
+      "explanation": "Quota sampling mirrors population subgroup proportions (45%-30%-25%) just like stratified sampling, but relies on convenience or judgmental selection instead of random sampling [Slide 52]."
+    }
+  ],
+  "sta416-2-sta416-chapter-1-organizing-data": [
+    {
+      "id": "sta416-d2-q1",
+      "pageNumber": 5,
+      "topicHint": "Categorical Frequency Distribution",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Application",
+      "prompt": "For the 25 army inductee blood types recorded as A, B, B, AB, O, O, O, B, AB, B, B, B, O, A, O, A, O, O, O, AB, AB, A, O, B, A, what is the relative percentage of blood type O?",
+      "options": [
+        "20%",
+        "28%",
+        "36%",
+        "40%"
+      ],
+      "correctAnswer": "36%",
+      "rubric": null,
+      "explanation": "Counting the observations yields A = 5 (20%), B = 7 (28%), AB = 4 (16%), and O = 9. Thus blood type O accounts for (9 / 25) × 100% = 36% of the inductees [Slide 5]."
+    },
+    {
+      "id": "sta416-d2-q2",
+      "pageNumber": 11,
+      "topicHint": "Contingency Table Counts",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "A survey covers 530 staff at Company Y. Out of 145 professional staff, 40 are women, while 140 non-professional staff are men. How many women are non-professional staff?",
+      "options": [
+        "105",
+        "140",
+        "245",
+        "385"
+      ],
+      "correctAnswer": "245",
+      "rubric": null,
+      "explanation": "Total non-professional staff is 530 − 145 = 385. Subtracting the 140 male non-professional staff gives 385 − 140 = 245 female non-professional staff [Slide 11]."
+    },
+    {
+      "id": "sta416-d2-q3",
+      "pageNumber": 14,
+      "topicHint": "Class Boundaries and Midpoints",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Application",
+      "prompt": "A grouped frequency distribution uses inclusive integer class limits 30–49 and 50–69. What are the class boundaries and class midpoint of the first class?",
+      "options": [
+        "Boundaries 29.5–49.5 and midpoint 39.5",
+        "Boundaries 30.0–49.0 and midpoint 39.5",
+        "Boundaries 29.5–49.5 and midpoint 40.0",
+        "Boundaries 30.5–50.5 and midpoint 40.5"
+      ],
+      "correctAnswer": "Boundaries 29.5–49.5 and midpoint 39.5",
+      "rubric": null,
+      "explanation": "Halfway between 49 and 50 is 49.5, giving boundaries 29.5–49.5. The midpoint is (30 + 49) / 2 = (29.5 + 49.5) / 2 = 39.5 [Slide 14]."
+    },
+    {
+      "id": "sta416-d2-q4",
+      "pageNumber": 17,
+      "topicHint": "Class Width Determination",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "The record high temperatures for 50 states range from a minimum of 100 to a maximum of 134. When constructing a grouped frequency distribution with 7 classes, what class width is used?",
+      "options": [
+        "4",
+        "4.86",
+        "5",
+        "6"
+      ],
+      "correctAnswer": "5",
+      "rubric": null,
+      "explanation": "Range = 134 − 100 = 34. Dividing by 7 gives 34 / 7 ≈ 4.86, which is always rounded up to the next whole number, giving a class width of 5 [Slide 17]."
+    },
+    {
+      "id": "sta416-d2-q5",
+      "pageNumber": 22,
+      "topicHint": "Ogive Axes Specification",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Remembering",
+      "prompt": "Which combination of axes is plotted when constructing a standard cumulative frequency ogive?",
+      "options": [
+        "Class midpoints on the x-axis and frequency on the y-axis",
+        "Class labels on the x-axis and percentage frequency on the y-axis",
+        "Lower class limits on the x-axis and relative frequency on the y-axis",
+        "Upper class boundaries on the x-axis and cumulative frequency on the y-axis"
+      ],
+      "correctAnswer": "Upper class boundaries on the x-axis and cumulative frequency on the y-axis",
+      "rubric": null,
+      "explanation": "An ogive (cumulative frequency polygon) plots cumulative frequencies on the vertical y-axis against upper class boundaries along the horizontal x-axis [Slide 22]."
+    },
+    {
+      "id": "sta416-d2-q6",
+      "pageNumber": 19,
+      "topicHint": "Histogram vs Frequency Polygon vs Ogive",
+      "type": "short_answer",
+      "difficulty": "medium",
+      "bloomLevel": "Understanding",
+      "prompt": "[4 marks] Compare a histogram, a frequency polygon, and an ogive in terms of the values plotted on the horizontal (x) axis and vertical (y) axis for each graph.",
+      "options": null,
+      "correctAnswer": "A histogram plots class boundaries on the x-axis against frequency (or relative frequency) on the y-axis. A frequency polygon plots class midpoints on the x-axis against frequency (or relative frequency) on the y-axis. An ogive plots class boundaries (upper boundaries) on the x-axis against cumulative frequency (or cumulative relative frequency) on the y-axis.",
+      "rubric": "1 mark: histogram axes (class boundaries vs frequency/relative frequency); 1 mark: frequency polygon axes (class midpoints vs frequency/relative frequency); 1 mark: ogive axes (class boundaries vs cumulative frequency); 1 mark: clear comparison distinguishing midpoints and cumulative frequencies.",
+      "explanation": "All three represent grouped quantitative data, but differ in whether midpoints or boundaries appear on the x-axis and whether frequencies are cumulative on the y-axis [Slide 19]."
+    },
+    {
+      "id": "sta416-d2-q7",
+      "pageNumber": 28,
+      "topicHint": "Stem-and-Leaf Plot Properties",
+      "type": "short_answer",
+      "difficulty": "easy",
+      "bloomLevel": "Analysis",
+      "prompt": "[4 marks] State two advantages of using a stem-and-leaf plot over a grouped frequency distribution for small ratio-scale datasets, and outline the three manual steps to construct one.",
+      "options": null,
+      "correctAnswer": "Advantages: (1) it retains the actual data values in graphical form, helps identify skewness, and depicts extreme outliers; (2) it is quick and suitable for small quantitative datasets. Manual steps: Step 1, arrange the data values from smallest to largest; Step 2, assign the leading digit(s) as the stem and the trailing digit as the leaf; Step 3, display the stems and leaves with a key.",
+      "rubric": "2 marks: two valid advantages (e.g., retains skewness visibility, identifies outliers, suits small ratio data); 2 marks: correctly stating the three ordered construction steps (sort data, separate leading stem and trailing leaf, display plot).",
+      "explanation": "Stem-and-leaf plots reveal skewness and outliers while preserving raw values, and are constructed by sorting, splitting digits into stem/leaf, and displaying [Slide 28]."
+    }
+  ],
+  "sta416-3-sta416-chapter-1-numerical-measures": [
+    {
+      "id": "sta416-d3-q1",
+      "pageNumber": 6,
+      "topicHint": "Mean of Ungrouped Data",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Application",
+      "prompt": "The number of days off per year for nine sampled individuals is 20, 26, 40, 36, 23, 42, 35, 24, and 30. What is the sample mean?",
+      "options": [
+        "29.67 days",
+        "30.00 days",
+        "30.67 days",
+        "34.50 days"
+      ],
+      "correctAnswer": "30.67 days",
+      "rubric": null,
+      "explanation": "The sum of the nine values is 276, so x̄ = 276 / 9 = 30.6667 ≈ 30.67 days [Slide 6]."
+    },
+    {
+      "id": "sta416-d3-q2",
+      "pageNumber": 10,
+      "topicHint": "Median of Even-Sized Dataset",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Application",
+      "prompt": "Annual tornado counts over an 8-year period are 684, 764, 656, 702, 856, 1133, 1132, and 1303. What is the median number of tornadoes?",
+      "options": [
+        "764",
+        "810",
+        "856",
+        "903.75"
+      ],
+      "correctAnswer": "810",
+      "rubric": null,
+      "explanation": "Ordering the 8 values gives 656, 684, 702, 764, 856, 1132, 1133, 1303. The median is the average of the 4th and 5th values: (764 + 856) / 2 = 810 [Slide 10]."
+    },
+    {
+      "id": "sta416-d3-q3",
+      "pageNumber": 26,
+      "topicHint": "Sample Variance (Ungrouped)",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "Given the sample dataset 10, 12, 14, 15, 17, 18, 18, and 24 (n = 8, x̄ = 16), what is the sample variance s²?",
+      "options": [
+        "4.31",
+        "16.25",
+        "18.57",
+        "21.67"
+      ],
+      "correctAnswer": "18.57",
+      "rubric": null,
+      "explanation": "The sum of squared deviations Σ(x − 16)² is 36 + 16 + 4 + 1 + 1 + 4 + 4 + 64 = 130. Dividing by n − 1 = 7 gives s² = 130 / 7 ≈ 18.57 (whereas 16.25 divides by n = 8) [Slide 26]."
+    },
+    {
+      "id": "sta416-d3-q4",
+      "pageNumber": 35,
+      "topicHint": "Coefficient of Variation Comparison",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Analysis",
+      "prompt": "Over a 3-month period, car sales have mean 87 and standard deviation 5, while sales commissions have mean $5,225 and standard deviation $773. Which conclusion correctly compares their relative variations?",
+      "options": [
+        "Commissions are more variable because CV = 14.79% exceeds car sales CV = 5.75%.",
+        "Car sales are more variable because 5 / 87 is larger than 773 / 5,225.",
+        "Both variables have identical relative variation since standard deviation scales with the mean.",
+        "Commissions are more consistent because $5,225 is much larger than 87."
+      ],
+      "correctAnswer": "Commissions are more variable because CV = 14.79% exceeds car sales CV = 5.75%.",
+      "rubric": null,
+      "explanation": "CV(sales) = (5 / 87) × 100% = 5.75% and CV(commissions) = (773 / 5,225) × 100% = 14.79%. The higher percentage indicates greater relative dispersion in commissions [Slide 35]."
+    },
+    {
+      "id": "sta416-d3-q5",
+      "pageNumber": 37,
+      "topicHint": "Skewness and Central Tendency Relationship",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Understanding",
+      "prompt": "Which of the following is NOT true about skewness and the relationship among the mean, median, and mode?",
+      "options": [
+        "When a distribution is symmetrical, Mean = Median = Mode and skewness equals 0.",
+        "When a distribution is skewed to the right, Mean > Median > Mode.",
+        "When a distribution is skewed to the left, skewness is negative and Mean < Median < Mode.",
+        "When a distribution is positively skewed, the mode is larger than the mean."
+      ],
+      "correctAnswer": "When a distribution is positively skewed, the mode is larger than the mean.",
+      "rubric": null,
+      "explanation": "In a positively (right-) skewed distribution, extreme high values pull the mean upward so that Mean > Median > Mode; the mode is smaller than the mean [Slide 37]."
+    },
+    {
+      "id": "sta416-d3-q6",
+      "pageNumber": 20,
+      "topicHint": "Grouped Mean, Median, and Mode",
+      "type": "short_answer",
+      "difficulty": "hard",
+      "bloomLevel": "Application",
+      "prompt": "[4 marks] Travel times to work (in minutes) are grouped as: 1–10 (f = 8), 11–20 (f = 14), 21–30 (f = 12), 31–40 (f = 9), and 41–50 (f = 7). Calculate the grouped mean, median, and mode.",
+      "options": null,
+      "correctAnswer": "Total n = 50 with class size C = 10. Using midpoints 5.5, 15.5, 25.5, 35.5, 45.5 gives Σfx = 1,205, so Mean = 1,205 / 50 = 24.1 minutes. Median class is 21–30 (boundary 20.5, cumulative frequency before = 22, f_m = 12), so Median = 20.5 + ((25 − 22) / 12) × 10 = 23.0 minutes. Modal class is 11–20 (boundary 10.5, Δ1 = 14 − 8 = 6, Δ2 = 14 − 12 = 2), so Mode = 10.5 + (6 / (6 + 2)) × 10 = 18.0 minutes.",
+      "rubric": "1 mark: mean = 24.1 (correct Σfx = 1,205 and n = 50); 1.5 marks: median = 23.0 (correct median class 21–30 and boundary 20.5); 1.5 marks: mode = 18.0 (correct modal class 11–20, Δ1 = 6, Δ2 = 2).",
+      "explanation": "For grouped data with class width 10 and boundaries shifted by 0.5, the exact measures are Mean = 24.1, Median = 23.0, and Mode = 18.0, showing slight positive skewness [Slide 20]."
+    },
+    {
+      "id": "sta416-d3-q7",
+      "pageNumber": 38,
+      "topicHint": "Skewness Calculation and Interpretation",
+      "type": "short_answer",
+      "difficulty": "medium",
+      "bloomLevel": "Analysis",
+      "prompt": "[4 marks] For Class Melati students' CGPA, Mean = 3.12, Median = 3.10, Mode = 2.12, and Variance = 0.2755. Compute the coefficient of skewness using both formulas (mode-based and median-based) and comment on the distribution shape.",
+      "options": null,
+      "correctAnswer": "Standard deviation s = √0.2755 ≈ 0.5249. Using the mode formula: Sk = (3.12 − 2.12) / 0.5249 ≈ +1.9052. Using the median formula: Sk = 3(3.12 − 3.10) / 0.5249 ≈ +0.1143. Because both values are positive (and Mean > Median > Mode), the CGPA distribution for Class Melati is positively skewed (skewed to the right).",
+      "rubric": "1 mark: computing s = √0.2755 ≈ 0.5249; 1 mark: mode-based skewness ≈ 1.9052; 1 mark: median-based skewness ≈ 0.1143; 1 mark: concluding positively skewed / skewed to the right.",
+      "explanation": "Taking the square root of variance gives s ≈ 0.5249; both positive skewness values indicate a right-skewed distribution for Class Melati [Slide 38]."
+    }
+  ],
+  "sta416-4-sta416-chapter-2-scatter-plot-and-correlation": [
+    {
+      "id": "sta416-d4-q1",
+      "pageNumber": 6,
+      "topicHint": "Correlation vs Regression",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Understanding",
+      "prompt": "How does regression analysis extend beyond correlation analysis when studying two quantitative variables?",
+      "options": [
+        "Regression models the relationship with an equation to predict the dependent variable.",
+        "Regression produces a single index restricted to the interval [−1, 1].",
+        "Regression ignores whether variables move positively or negatively together.",
+        "Regression can only be applied when the two variables are categorical."
+      ],
+      "correctAnswer": "Regression models the relationship with an equation to predict the dependent variable.",
+      "rubric": null,
+      "explanation": "Correlation summarizes the degree and direction of association with a single value, whereas regression builds a predictive model explaining how changes in x influence y [Slide 6]."
+    },
+    {
+      "id": "sta416-d4-q2",
+      "pageNumber": 11,
+      "topicHint": "Interpreting Correlation Strength",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Application",
+      "prompt": "Using the course guideline for interpreting the correlation coefficient r, how is a value of r = −0.64 classified?",
+      "options": [
+        "No linear correlation",
+        "Moderate negative correlation",
+        "Weak negative correlation",
+        "Strong negative correlation"
+      ],
+      "correctAnswer": "Moderate negative correlation",
+      "rubric": null,
+      "explanation": "The stated thresholds define moderate correlation as −0.7 ≤ r ≤ −0.5 (or 0.5 ≤ r ≤ 0.7), placing r = −0.64 in the moderate negative category [Slide 11]."
+    },
+    {
+      "id": "sta416-d4-q3",
+      "pageNumber": 14,
+      "topicHint": "Product-Moment Correlation Calculation",
+      "type": "mcq",
+      "difficulty": "hard",
+      "bloomLevel": "Application",
+      "prompt": "For six car rental companies, cars owned (ten thousands, x) and revenue (billions, y) are (63.0, 7.0), (29.0, 3.9), (20.8, 2.1), (19.1, 2.8), (13.4, 1.4), and (8.5, 1.5). What is the sample correlation coefficient r?",
+      "options": [
+        "0.8421",
+        "0.9105",
+        "0.9643",
+        "0.9820"
+      ],
+      "correctAnswer": "0.9820",
+      "rubric": null,
+      "explanation": "With n = 6, Σx = 153.8, Σy = 18.7, Σx² = 5,859.26, Σy² = 80.67, and Σxy = 682.77, the PPMCC formula gives r = 0.98198 ≈ 0.9820 (0.9643 is r²) [Slide 14]."
+    },
+    {
+      "id": "sta416-d4-q4",
+      "pageNumber": 15,
+      "topicHint": "Negative Correlation Interpretation",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "In the study of seven students' absences (x) and final grades (y): (6, 82), (2, 86), (15, 43), (9, 74), (12, 58), (5, 90), and (8, 78), the computed correlation is r = −0.9442. What does this signify?",
+      "options": [
+        "Strong negative linear relationship between absences and final grades",
+        "Weak negative linear relationship between absences and final grades",
+        "Moderate positive linear relationship between absences and final grades",
+        "No linear relationship because r is less than −0.7"
+      ],
+      "correctAnswer": "Strong negative linear relationship between absences and final grades",
+      "rubric": null,
+      "explanation": "Since r = −0.9442 is strictly less than −0.7, it indicates a strong negative linear relationship: more absences correspond to lower final grades [Slide 15]."
+    },
+    {
+      "id": "sta416-d4-q5",
+      "pageNumber": 19,
+      "topicHint": "Spearman Rank Correlation Procedure",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Understanding",
+      "prompt": "When computing Spearman's rank correlation coefficient (TSRCC), which statement correctly describes the ranking step?",
+      "options": [
+        "Combine all X and Y values into one pool before assigning ranks.",
+        "Rank X and Y separately and assign tied values the average of their tied ranks.",
+        "Square the raw X and Y values directly before subtracting them.",
+        "Drop any tied observations from the sample before calculating d²."
+      ],
+      "correctAnswer": "Rank X and Y separately and assign tied values the average of their tied ranks.",
+      "rubric": null,
+      "explanation": "Each variable must be ranked independently from lowest to highest, ties receive the average rank, and the sum of differences d = rank(X) − rank(Y) always equals zero [Slide 19]."
+    },
+    {
+      "id": "sta416-d4-q6",
+      "pageNumber": 22,
+      "topicHint": "Spearman Rank Correlation Calculation",
+      "type": "short_answer",
+      "difficulty": "hard",
+      "bloomLevel": "Application",
+      "prompt": "[4 marks] Two students rated 8 textbooks on a 0–20 scale as (Student 1, Student 2): A(4, 4), B(10, 6), C(18, 20), D(20, 14), E(12, 16), F(2, 8), G(5, 11), and H(9, 7). Calculate Spearman's rank correlation coefficient r_s and interpret its strength and direction.",
+      "options": null,
+      "correctAnswer": "Ranking from lowest to highest gives Student 1 ranks [2, 5, 7, 8, 6, 1, 3, 4] and Student 2 ranks [1, 2, 8, 6, 7, 4, 5, 3]. The rank differences d are [1, 3, −1, 2, −1, −3, −2, 1] (Σd = 0), so Σd² = 1 + 9 + 1 + 4 + 1 + 9 + 4 + 1 = 30. With n = 8, r_s = 1 − (6 × 30) / [8(64 − 1)] = 1 − 180 / 504 = 0.6429, indicating a moderate positive rank correlation between the two students' ratings.",
+      "rubric": "1 mark: correct separate rankings of Student 1 and Student 2; 1 mark: correct Σd² = 30; 1 mark: applying formula to obtain r_s = 0.6429; 1 mark: interpreting as moderate positive correlation.",
+      "explanation": "With no ties and Σd² = 30 over n = 8 pairs, r_s = 1 − 180/504 ≈ 0.6429, which falls in the 0.5 ≤ r ≤ 0.7 moderate positive range [Slide 22]."
+    },
+    {
+      "id": "sta416-d4-q7",
+      "pageNumber": 8,
+      "topicHint": "Scatter Plot Features",
+      "type": "short_answer",
+      "difficulty": "easy",
+      "bloomLevel": "Understanding",
+      "prompt": "[4 marks] Explain why drawing a scatter plot is recommended before computing a linear correlation coefficient, and name the four main relationship patterns a scatter plot can reveal.",
+      "options": null,
+      "correctAnswer": "A scatter plot visually reveals association features—direction, form, strength, and unusual points/outliers—ensuring a linear summary measure like r is appropriate (for instance, avoiding misinterpreting a curved relationship as zero correlation). The four main patterns are: (1) positive linear, (2) negative linear, (3) nonlinear (curvilinear), and (4) no relationship.",
+      "rubric": "2 marks: explaining why visual inspection of direction, form, strength, or unusual features matters before computing r; 2 marks: naming all four patterns (positive linear, negative linear, nonlinear, no relationship).",
+      "explanation": "Scatter plots are the starting point for examining quantitative pairs because they show direction, form, strength, and unusual features directly [Slide 8]."
+    }
+  ],
+  "sta416-5-sta416-chapter-2-regression-and-coef-of-determ": [
+    {
+      "id": "sta416-d5-q1",
+      "pageNumber": 4,
+      "topicHint": "Residuals and Method of Least Squares",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Understanding",
+      "prompt": "In simple linear regression, what does the method of least squares minimize to obtain the line of best fit?",
+      "options": [
+        "The sum of the raw vertical distances from each point to the line",
+        "The sum of the horizontal distances from each point to the y-axis",
+        "The product of the sample means of x and y",
+        "The sum of the squares of the vertical distances (residuals) from each point to the line"
+      ],
+      "correctAnswer": "The sum of the squares of the vertical distances (residuals) from each point to the line",
+      "rubric": null,
+      "explanation": "A residual is the vertical difference between the actual y value and the predicted value; least squares chooses the line that minimizes the sum of squared residuals [Slide 4]."
+    },
+    {
+      "id": "sta416-d5-q2",
+      "pageNumber": 6,
+      "topicHint": "Interpreting the y-Intercept",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Analysis",
+      "prompt": "When is it appropriate to state that the y-intercept a has NO practical interpretation in a fitted regression model?",
+      "options": [
+        "Whenever x = 0 does not fall within the observed range of the dataset",
+        "Whenever the slope b is negative",
+        "Whenever the correlation coefficient r is greater than 0.7",
+        "Whenever the dependent variable is measured in currency units"
+      ],
+      "correctAnswer": "Whenever x = 0 does not fall within the observed range of the dataset",
+      "rubric": null,
+      "explanation": "The intercept represents the predicted value of y when x = 0; if x = 0 lies outside the dataset range, extrapolating to x = 0 gives a no practical interpretation [Slide 6]."
+    },
+    {
+      "id": "sta416-d5-q3",
+      "pageNumber": 3,
+      "topicHint": "Condition for Meaningful Regression",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Understanding",
+      "prompt": "What statistical condition should be verified before using the simple linear regression line to make predictions?",
+      "options": [
+        "The correlation coefficient r is significant.",
+        "The sample size n is always an odd integer.",
+        "Both x and y have equal standard deviations.",
+        "The slope b is strictly positive."
+      ],
+      "correctAnswer": "The correlation coefficient r is significant.",
+      "rubric": null,
+      "explanation": "Determining a regression line and making predictions when r is not significant is statistically meaningless [Slide 3]."
+    },
+    {
+      "id": "sta416-d5-q4",
+      "pageNumber": 9,
+      "topicHint": "Least-Squares Prediction",
+      "type": "mcq",
+      "difficulty": "hard",
+      "bloomLevel": "Application",
+      "prompt": "For the seven students' absences (x) and final grades (y): (6, 82), (2, 86), (15, 43), (9, 74), (12, 58), (5, 90), and (8, 78), the regression line is ŷ = 102.49 − 3.62x. What is the predicted final grade for a student with 3 absences?",
+      "options": [
+        "86.25%",
+        "91.63%",
+        "95.25%",
+        "98.87%"
+      ],
+      "correctAnswer": "91.63%",
+      "rubric": null,
+      "explanation": "Substituting x = 3 into ŷ = 102.4925 − 3.6219(3) yields 102.4925 − 10.8657 = 91.6269 ≈ 91.63% [Slide 9]."
+    },
+    {
+      "id": "sta416-d5-q5",
+      "pageNumber": 12,
+      "topicHint": "Coefficient of Determination (r²)",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "In the Car Rental Companies example where r = 0.9820, what is the coefficient of determination r² and how should it be interpreted?",
+      "options": [
+        "98.20% of the variation in number of cars is explained by revenue.",
+        "0.9820% of the total variation in revenue is explained by the number of cars owned.",
+        "3.57% of the total variation in revenue is explained by the number of cars owned.",
+        "96.43% of the total variation in revenue is explained by the number of cars owned."
+      ],
+      "correctAnswer": "96.43% of the total variation in revenue is explained by the number of cars owned.",
+      "rubric": null,
+      "explanation": "Squaring r = 0.98198 gives r² = 0.9643, meaning 96.43% of total variation in the dependent variable (revenue) is explained by x (cars owned) [Slide 12]."
+    },
+    {
+      "id": "sta416-d5-q6",
+      "pageNumber": 7,
+      "topicHint": "Car Rental Regression & Prediction",
+      "type": "short_answer",
+      "difficulty": "hard",
+      "bloomLevel": "Application",
+      "prompt": "[4 marks] Using the Car Rental data (x = cars in ten thousands, y = revenue in billions): (63.0, 7.0), (29.0, 3.9), (20.8, 2.1), (19.1, 2.8), (13.4, 1.4), (8.5, 1.5), compute the slope b and y-intercept a, interpret b, and predict revenue for an agency with 200,000 cars.",
+      "options": null,
+      "correctAnswer": "With n = 6, Σx = 153.8, Σy = 18.7, Σx² = 5,859.26, Σxy = 682.77: b = [6(682.77) − 153.8(18.7)] / [6(5,859.26) − 153.8²] = 1,220.56 / 11,501.12 ≈ 0.1061, and a = (18.7 − 0.106125 × 153.8) / 6 ≈ 0.3963. Interpretation: for each additional 10,000 cars owned, mean annual revenue increases by about 0.1061 billion (RM/USD 106.1 million). For 200,000 cars, x = 20, so ŷ = 0.3963 + 0.1061(20) ≈ 2.52 billion.",
+      "rubric": "1 mark: slope b ≈ 0.1061; 1 mark: intercept a ≈ 0.3963; 1 mark: contextual interpretation of b per 10,000 cars; 1 mark: converting 200,000 cars to x = 20 and predicting ŷ ≈ 2.52 billion.",
+      "explanation": "Always align units before predicting: 200,000 automobiles equals x = 20 (in ten thousands), giving a predicted revenue of 2.52 billion [Slide 7]."
+    },
+    {
+      "id": "sta416-d5-q7",
+      "pageNumber": 13,
+      "topicHint": "Unexplained Variation in Regression",
+      "type": "short_answer",
+      "difficulty": "medium",
+      "bloomLevel": "Analysis",
+      "prompt": "[4 marks] For the Absences/Final Grades dataset, r = −0.9442. Calculate the coefficient of determination r² and the percentage of unexplained variation, and interpret both in the context of the study.",
+      "options": null,
+      "correctAnswer": "r² = (−0.9442)² ≈ 0.8915 (89.15%). Thus, 89.15% of the total variation in students' final grades is explained by the number of absences. The remaining 1 − 0.8915 = 0.1085 (10.85%) of the variation in final grades is unexplained and due to other factors not included in the regression model.",
+      "rubric": "1 mark: computing r² ≈ 0.8915 (89.15%); 1 mark: computing unexplained share ≈ 10.85%; 1 mark: contextual interpretation of explained variation; 1 mark: attributing remainder to other factors.",
+      "explanation": "Squaring r removes the negative sign because r² measures the proportion of variance in final grades accounted for by absences [Slide 13]."
+    }
+  ],
+  "sta416-6-sta416-chapter-3-probability-and-counting-rule": [
+    {
+      "id": "sta416-d6-q1",
+      "pageNumber": 2,
+      "topicHint": "Sample Space and Events",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Application",
+      "prompt": "When rolling a balanced six-sided die, let A be the event of obtaining an even number and B be the event of obtaining a number greater than 2. Which set represents the event A ∩ B?",
+      "options": [
+        "{2, 4, 6}",
+        "{4, 6}",
+        "{2, 3, 4, 5, 6}",
+        "{3, 5}"
+      ],
+      "correctAnswer": "{4, 6}",
+      "rubric": null,
+      "explanation": "Given A = {2, 4, 6} and B = {3, 4, 5, 6} from S = {1, 2, 3, 4, 5, 6}, the outcomes belonging to both A and B are {4, 6} [Slide 2]."
+    },
+    {
+      "id": "sta416-d6-q2",
+      "pageNumber": 3,
+      "topicHint": "Set Operations (Union and Intersection)",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Analysis",
+      "prompt": "If event A is a subset of event B (A ⊂ B) inside a sample space S, which pair of identities always holds?",
+      "options": [
+        "A ∪ B = A and A ∩ B = B",
+        "A ∪ B = S and A ∩ B = ∅",
+        "A ∪ B = B and A ∩ B = A",
+        "A ∪ ∅ = ∅ and A ∩ ∅ = A"
+      ],
+      "correctAnswer": "A ∪ B = B and A ∩ B = A",
+      "rubric": null,
+      "explanation": "Because every outcome in A is already inside B, combining them adds nothing beyond B (A ∪ B = B) and their overlap is exactly A (A ∩ B = A) [Slide 3]."
+    },
+    {
+      "id": "sta416-d6-q3",
+      "pageNumber": 4,
+      "topicHint": "De Morgan Laws and Complements",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Understanding",
+      "prompt": "Which set identity correctly expresses the event that NEITHER A NOR B occurs?",
+      "options": [
+        "A′ ∪ B′ = (A ∩ B)′",
+        "A ∩ B = ∅",
+        "A′ ∪ A = S",
+        "A′ ∩ B′ = (A ∪ B)′"
+      ],
+      "correctAnswer": "A′ ∩ B′ = (A ∪ B)′",
+      "rubric": null,
+      "explanation": "Neither A nor B occurring means not A and not B (A′ ∩ B′), which by De Morgan's law equals the complement of their union, (A ∪ B)′ [Slide 4]."
+    },
+    {
+      "id": "sta416-d6-q4",
+      "pageNumber": 4,
+      "topicHint": "Mutually Exclusive (Disjoint) Events",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Understanding",
+      "prompt": "Which of the following is NOT true for two mutually exclusive events A and B in a sample space S?",
+      "options": [
+        "A ∪ B must equal the entire sample space S.",
+        "A ∩ B = ∅",
+        "P(A ∩ B) = 0",
+        "A and B have no outcomes in common."
+      ],
+      "correctAnswer": "A ∪ B must equal the entire sample space S.",
+      "rubric": null,
+      "explanation": "Disjoint events simply share no outcomes (A ∩ B = ∅); their union only equals S if they are also exhaustive, such as A and A′ [Slide 4]."
+    },
+    {
+      "id": "sta416-d6-q5",
+      "pageNumber": 10,
+      "topicHint": "Addition Rule of Probability",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Application",
+      "prompt": "For two non-mutually exclusive events with P(A) = 0.45, P(B) = 0.30, and P(A ∩ B) = 0.12, what is P(A ∪ B)?",
+      "options": [
+        "0.63",
+        "0.75",
+        "0.87",
+        "0.135"
+      ],
+      "correctAnswer": "0.63",
+      "rubric": null,
+      "explanation": "Using the general additive rule P(A ∪ B) = P(A) + P(B) − P(A ∩ B) gives 0.45 + 0.30 − 0.12 = 0.63, avoiding double-counting the overlap [Slide 10]."
+    },
+    {
+      "id": "sta416-d6-q6",
+      "pageNumber": 10,
+      "topicHint": "Mutually Exclusive vs Non-Mutually Exclusive Addition",
+      "type": "short_answer",
+      "difficulty": "medium",
+      "bloomLevel": "Analysis",
+      "prompt": "[4 marks] Distinguish between the additive probability rule for mutually exclusive events and for non-mutually exclusive events, and verify using A = {2, 4, 6} and B = {3, 4, 5, 6} on a fair six-sided die why subtracting P(A ∩ B) is necessary.",
+      "options": null,
+      "correctAnswer": "When events are mutually exclusive (P(A ∩ B) = 0), P(A ∪ B) = P(A) + P(B). When they are non-mutually exclusive (P(A ∩ B) ≠ 0), P(A ∪ B) = P(A) + P(B) − P(A ∩ B). For the die, P(A) = 3/6, P(B) = 4/6, and P(A ∩ B) = P({4, 6}) = 2/6. Without subtraction we get 7/6 > 1; subtracting 2/6 gives P(A ∪ B) = 5/6, matching {2, 3, 4, 5, 6}.",
+      "rubric": "1 mark: mutually exclusive formula; 1 mark: non-mutually exclusive formula; 1 mark: computing P(A) = 3/6, P(B) = 4/6, P(A ∩ B) = 2/6; 1 mark: showing subtraction removes double-counted {4, 6} to get 5/6.",
+      "explanation": "The overlapping outcomes {4, 6} would be counted twice under P(A) + P(B), so subtracting P(A ∩ B) yields the valid probability 5/6 [Slide 10]."
+    }
+  ],
+  "sta416-7-sta416-chapter-3-probability-and-counting-rule": [
+    {
+      "id": "sta416-d7-q1",
+      "pageNumber": 2,
+      "topicHint": "Independent Events Condition",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Understanding",
+      "prompt": "Two events A and B in a sample space S are defined as statistically independent if and only if which equation holds?",
+      "options": [
+        "P(A ∩ B) = 0",
+        "P(A ∩ B) = P(A) · P(B)",
+        "P(A ∪ B) = P(A) + P(B)",
+        "P(A | B) = P(B | A)"
+      ],
+      "correctAnswer": "P(A ∩ B) = P(A) · P(B)",
+      "rubric": null,
+      "explanation": "Independence means the occurrence of one event does not alter the probability of the other, which holds if and only if P(A ∩ B) = P(A) · P(B) [Slide 2]."
+    },
+    {
+      "id": "sta416-d7-q2",
+      "pageNumber": 3,
+      "topicHint": "Conditional Probability from Contingency Table",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "In a college of 100 students, 53 are first-year (G) and 47 are past first-year (G′). Among G′, 25 are male (H′) and 22 are female (H). If a randomly selected student is past first-year, what is P(H | G′)?",
+      "options": [
+        "0.2200",
+        "0.4681",
+        "0.5500",
+        "0.6900"
+      ],
+      "correctAnswer": "0.4681",
+      "rubric": null,
+      "explanation": "Conditional probability restricts the denominator to G′ (47 students): P(H | G′) = P(H ∩ G′) / P(G′) = 22 / 47 ≈ 0.4681 [Slide 3]."
+    },
+    {
+      "id": "sta416-d7-q3",
+      "pageNumber": 3,
+      "topicHint": "Union with Complement Event",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "Using the same table of 100 college students (60 male H′, 53 first-year G, and 35 male first-year students H′ ∩ G), what is P(H′ ∪ G)?",
+      "options": [
+        "0.35",
+        "0.78",
+        "0.87",
+        "1.13"
+      ],
+      "correctAnswer": "0.78",
+      "rubric": null,
+      "explanation": "By the additive rule, P(H′ ∪ G) = P(H′) + P(G) − P(H′ ∩ G) = (60 + 53 − 35) / 100 = 78 / 100 = 0.78 [Slide 3]."
+    },
+    {
+      "id": "sta416-d7-q4",
+      "pageNumber": 3,
+      "topicHint": "Testing Independence of Complements",
+      "type": "mcq",
+      "difficulty": "hard",
+      "bloomLevel": "Analysis",
+      "prompt": "Two events R and T satisfy P(R) = 0.35, P(T) = 0.28, and P(R ∩ T) = 0.06. Are R′ and T′ independent?",
+      "options": [
+        "Yes, because P(R′ ∩ T′) = 0.468 equals P(R′) · P(T′).",
+        "Yes, because any complements of non-mutually exclusive events are independent.",
+        "No, because P(R′ ∩ T′) = 0.43 differs from P(R′) · P(T′) = 0.468.",
+        "No, because P(R′ ∩ T′) must equal 0 for independence."
+      ],
+      "correctAnswer": "No, because P(R′ ∩ T′) = 0.43 differs from P(R′) · P(T′) = 0.468.",
+      "rubric": null,
+      "explanation": "P(R ∪ T) = 0.35 + 0.28 − 0.06 = 0.57, so P(R′ ∩ T′) = 1 − 0.57 = 0.43. Meanwhile P(R′)P(T′) = 0.65 × 0.72 = 0.468 ≠ 0.43, so they are dependent [Slide 3]."
+    },
+    {
+      "id": "sta416-d7-q5",
+      "pageNumber": 6,
+      "topicHint": "Law of Total Probability & Bayes Rule",
+      "type": "mcq",
+      "difficulty": "hard",
+      "bloomLevel": "Application",
+      "prompt": "Company A manufactures bulbs at factories F1 (50%), F2 (30%), and F3 (20%), with defective rates of 3%, 2%, and 1% respectively. What is the overall probability that a randomly selected bulb is defective?",
+      "options": [
+        "0.0200",
+        "0.0230",
+        "0.0600",
+        "0.2609"
+      ],
+      "correctAnswer": "0.0230",
+      "rubric": null,
+      "explanation": "By total probability, P(D) = (0.50)(0.03) + (0.30)(0.02) + (0.20)(0.01) = 0.015 + 0.006 + 0.002 = 0.0230 [Slide 6]."
+    },
+    {
+      "id": "sta416-d7-q6",
+      "pageNumber": 6,
+      "topicHint": "Posterior Probability via Bayes Theorem",
+      "type": "short_answer",
+      "difficulty": "hard",
+      "bloomLevel": "Application",
+      "prompt": "[4 marks] Continuing Company A's bulb production (F1: 50% with 3% defective; F2: 30% with 2% defective; F3: 20% with 1% defective), suppose a randomly chosen bulb is found to be defective. Using Bayes' theorem, calculate the probability that it was produced by Factory F2.",
+      "options": null,
+      "correctAnswer": "Joint defective probabilities are P(F1 ∩ D) = 0.50 × 0.03 = 0.015, P(F2 ∩ D) = 0.30 × 0.02 = 0.006, and P(F3 ∩ D) = 0.20 × 0.01 = 0.002. Total P(D) = 0.023. Therefore, P(F2 | D) = P(F2 ∩ D) / P(D) = 0.006 / 0.023 = 6/23 ≈ 0.2609 (26.09%).",
+      "rubric": "1 mark: computing joint probability P(F2 ∩ D) = 0.006; 1.5 marks: computing total probability P(D) = 0.023; 1.5 marks: applying Bayes' theorem to get 0.006 / 0.023 ≈ 0.2609.",
+      "explanation": "Bayes' theorem divides the F2 defective branch (0.006) by the sum of all defective branches (0.023), yielding 6/23 ≈ 0.2609 [Slide 6]."
+    },
+    {
+      "id": "sta416-d7-q7",
+      "pageNumber": 4,
+      "topicHint": "Partition Requirements for Bayes Theorem",
+      "type": "short_answer",
+      "difficulty": "medium",
+      "bloomLevel": "Understanding",
+      "prompt": "[4 marks] State the two conditions that events A1, A2, and A3 must satisfy to form a partition of sample space S, and show how this leads to the Law of Total Probability for any event B.",
+      "options": null,
+      "correctAnswer": "To partition S, A1, A2, and A3 must be mutually exclusive (pairwise disjoint, Ai ∩ Aj = ∅) and exhaustive (their union equals S, so P(A1) + P(A2) + P(A3) = 1). Consequently, any event B decomposes into disjoint pieces (A1 ∩ B) ∪ (A2 ∩ B) ∪ (A3 ∩ B), and applying the multiplication rule gives P(B) = Σ P(Ai)P(B | Ai).",
+      "rubric": "2 marks: stating mutually exclusive and exhaustive conditions (probabilities sum to 1); 2 marks: showing decomposition into disjoint intersections and applying the multiplication rule to obtain Σ P(Ai)P(B | Ai).",
+      "explanation": "Because the partition events are disjoint and cover S, event B splits cleanly into non-overlapping intersections whose probabilities sum to P(B) [Slide 4]."
+    }
+  ],
+  "sta416-8-sta416-chapter-4-discrete-random-variables": [
+    {
+      "id": "sta416-d8-q1",
+      "pageNumber": 3,
+      "topicHint": "Random Variable Notation & Definition",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Remembering",
+      "prompt": "If a coin is tossed three times and X represents the number of heads observed, what is the set of possible values of X and how are random variables conventionally notated?",
+      "options": [
+        "Values {1, 2, 3}; lowercase letters denote random variables",
+        "Values {0, 1, 2, 3}; uppercase letters denote random variables and lowercase denote specific values",
+        "All real numbers in [0, 3]; uppercase letters denote specific values",
+        "Values {0, 1, 2}; both random variables and values use lowercase letters"
+      ],
+      "correctAnswer": "Values {0, 1, 2, 3}; uppercase letters denote random variables and lowercase denote specific values",
+      "rubric": null,
+      "explanation": "Three tosses can yield 0, 1, 2, or 3 heads; standard notation uses capital X for the random variable and lowercase x for a specific value [Slide 3]."
+    },
+    {
+      "id": "sta416-d8-q2",
+      "pageNumber": 5,
+      "topicHint": "PMF vs PDF",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Understanding",
+      "prompt": "Which term correctly names the probability function associated with a discrete random variable?",
+      "options": [
+        "Probability Density Function (PDF)",
+        "Standardized Residual Function (SRF)",
+        "Moment Generating Function (MGF)",
+        "Probability Mass Function (PMF)"
+      ],
+      "correctAnswer": "Probability Mass Function (PMF)",
+      "rubric": null,
+      "explanation": "Discrete random variables use a probability mass function (PMF), whereas continuous random variables use a probability density function (PDF) [Slide 5]."
+    },
+    {
+      "id": "sta416-d8-q3",
+      "pageNumber": 7,
+      "topicHint": "Properties of a Valid PMF",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Analysis",
+      "prompt": "A function f(x) defined over x = 1, 2, 3 gives f(1) = 0.4, f(2) = 0.8, and f(3) = −0.2. Why can it NOT serve as a discrete PMF?",
+      "options": [
+        "The probabilities do not sum to 1.",
+        "A discrete PMF must assign equal probabilities to all outcomes.",
+        "It violates the requirement that f(x) ≥ 0 for every value in its domain.",
+        "A discrete PMF cannot be expressed in tabular form."
+      ],
+      "correctAnswer": "It violates the requirement that f(x) ≥ 0 for every value in its domain.",
+      "rubric": null,
+      "explanation": "Even though 0.4 + 0.8 − 0.2 = 1.0, a valid PMF must satisfy BOTH f(x) ≥ 0 for all x and Σf(x) = 1; f(3) = −0.2 violates non-negativity [Slide 7]."
+    },
+    {
+      "id": "sta416-d8-q4",
+      "pageNumber": 15,
+      "topicHint": "Reading Discrete Probabilities from a PMF Table",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Application",
+      "prompt": "The number of weekly grocery visits X has PMF: P(0) = 0.39, P(1) = 0.14, P(2) = 0.42, P(3) = 0.03, and P(4) = 0.02. What is the probability a customer visits MORE than two times in a week?",
+      "options": [
+        "0.05",
+        "0.47",
+        "0.53",
+        "0.95"
+      ],
+      "correctAnswer": "0.05",
+      "rubric": null,
+      "explanation": "\"More than two\" strictly excludes X = 2, so P(X > 2) = P(X = 3) + P(X = 4) = 0.03 + 0.02 = 0.05 [Slide 15]."
+    },
+    {
+      "id": "sta416-d8-q5",
+      "pageNumber": 19,
+      "topicHint": "Probabilities from a Discrete CDF Table",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "A discrete random variable X has CDF: F(1) = 0.20, F(2) = 0.32, F(3) = 0.67, F(4) = 0.90, and F(5) = 1.00. What is P(2 < X ≤ 4)?",
+      "options": [
+        "0.35",
+        "0.58",
+        "0.70",
+        "0.90"
+      ],
+      "correctAnswer": "0.58",
+      "rubric": null,
+      "explanation": "For a discrete variable, P(2 < X ≤ 4) = F(4) − F(2) = 0.90 − 0.32 = 0.58 (whereas 0.70 equals P(2 ≤ X ≤ 4) = F(4) − F(1)) [Slide 19]."
+    },
+    {
+      "id": "sta416-d8-q6",
+      "pageNumber": 18,
+      "topicHint": "Constructing a CDF from a PMF",
+      "type": "short_answer",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "[4 marks] The number of imperfections X per 10 meters of synthetic fabric has PMF: f(0) = 0.41, f(1) = 0.37, f(2) = 0.16, f(3) = 0.05, and f(4) = 0.01. Verify that f(x) is a valid PMF and compute the cumulative distribution function F(x) for x = 0, 1, 2, 3, 4.",
+      "options": null,
+      "correctAnswer": "All f(x) ≥ 0 and 0.41 + 0.37 + 0.16 + 0.05 + 0.01 = 1.00, so f(x) is a valid PMF. Accumulating probabilities gives: F(0) = 0.41, F(1) = 0.78, F(2) = 0.94, F(3) = 0.99, and F(4) = 1.00.",
+      "rubric": "1 mark: verifying f(x) ≥ 0 and Σf(x) = 1; 3 marks: accurately computing F(0) = 0.41, F(1) = 0.78, F(2) = 0.94, F(3) = 0.99, F(4) = 1.00.",
+      "explanation": "Each CDF entry sums all PMF values up to and including x, ending at F(4) = 1.00 [Slide 18]."
+    },
+    {
+      "id": "sta416-d8-q7",
+      "pageNumber": 19,
+      "topicHint": "Strict vs Non-Strict Discrete CDF Inequalities",
+      "type": "short_answer",
+      "difficulty": "hard",
+      "bloomLevel": "Analysis",
+      "prompt": "[4 marks] Given the discrete CDF F(1) = 0.20, F(2) = 0.32, F(3) = 0.67, F(4) = 0.90, and F(5) = 1.00, calculate: (a) P(X = 3), (b) P(X > 2), (c) P(1 < X < 3), and (d) P(2 ≤ X ≤ 4).",
+      "options": null,
+      "correctAnswer": "(a) P(X = 3) = F(3) − F(2) = 0.67 − 0.32 = 0.35. (b) P(X > 2) = 1 − F(2) = 1 − 0.32 = 0.68. (c) P(1 < X < 3) = P(X = 2) = F(2) − F(1) = 0.32 − 0.20 = 0.12. (d) P(2 ≤ X ≤ 4) = F(4) − F(1) = 0.90 − 0.20 = 0.70.",
+      "rubric": "1 mark each for correctly evaluating (a) 0.35, (b) 0.68, (c) 0.12, and (d) 0.70 using discrete CDF differences.",
+      "explanation": "Endpoints matter critically for discrete random variables: strict inequality excludes the point mass at the boundary [Slide 19]."
+    }
+  ],
+  "sta416-9-sta416-chapter-4-discrete-random-variables": [
+    {
+      "id": "sta416-d9-q1",
+      "pageNumber": 2,
+      "topicHint": "Meaning of Expected Value and Variance",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Understanding",
+      "prompt": "How is the expected value E(X) of a discrete random variable interpreted conceptually?",
+      "options": [
+        "The single outcome guaranteed to appear on the next trial",
+        "The probability that X equals its median value",
+        "The difference between the largest and smallest possible values of X",
+        "The long-term average value expected over many repetitions of the experiment"
+      ],
+      "correctAnswer": "The long-term average value expected over many repetitions of the experiment",
+      "rubric": null,
+      "explanation": "E(X) or μ represents the long-run average of outcomes when an experiment is repeated indefinitely [Slide 2]."
+    },
+    {
+      "id": "sta416-d9-q2",
+      "pageNumber": 3,
+      "topicHint": "Variance Identity",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Remembering",
+      "prompt": "Which computational formula correctly expresses the variance of a discrete random variable X?",
+      "options": [
+        "V(X) = E(X²) + [E(X)]²",
+        "V(X) = [E(X)]² − E(X²)",
+        "V(X) = E(X²) − [E(X)]²",
+        "V(X) = √(E(X²) − E(X))"
+      ],
+      "correctAnswer": "V(X) = E(X²) − [E(X)]²",
+      "rubric": null,
+      "explanation": "Variance equals the expected square minus the square of the expectation; reversing the subtraction yields a negative value, which is impossible [Slide 3]."
+    },
+    {
+      "id": "sta416-d9-q3",
+      "pageNumber": 6,
+      "topicHint": "Linear Transformation of Expectation",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "Let X take values 1, 2, 3, 4 with probabilities 2/9, 3/9, 1/9, and 3/9 respectively. What is E(4X + 3)?",
+      "options": [
+        "10.22",
+        "13.22",
+        "14.56",
+        "21.73"
+      ],
+      "correctAnswer": "13.22",
+      "rubric": null,
+      "explanation": "E(X) = (2 + 6 + 3 + 12) / 9 = 23/9 ≈ 2.5556. By linearity, E(4X + 3) = 4(23/9) + 3 = 119/9 ≈ 13.22 [Slide 6]."
+    },
+    {
+      "id": "sta416-d9-q4",
+      "pageNumber": 6,
+      "topicHint": "Linear Transformation of Variance",
+      "type": "mcq",
+      "difficulty": "hard",
+      "bloomLevel": "Application",
+      "prompt": "Using the same distribution (X = 1, 2, 3, 4 with P = 2/9, 3/9, 1/9, 3/9), where E(X) = 23/9 and E(X²) = 71/9, what is V(5X + 4)?",
+      "options": [
+        "6.79",
+        "10.79",
+        "33.95",
+        "37.95"
+      ],
+      "correctAnswer": "33.95",
+      "rubric": null,
+      "explanation": "V(X) = 71/9 − (23/9)² = 110/81 ≈ 1.3580. Since shifting by +4 does not affect variance, V(5X + 4) = 5² · V(X) = 25 × 110/81 ≈ 33.95 [Slide 6]."
+    },
+    {
+      "id": "sta416-d9-q5",
+      "pageNumber": 9,
+      "topicHint": "Expected Value and Variance of Discrete RV",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "For X taking values 1, 2, 3, 4 with probabilities 1/8, 1/4, 1/2, and 1/8 respectively, what is V(2X − 3)?",
+      "options": [
+        "−0.0625",
+        "0.7344",
+        "1.4688",
+        "2.9375"
+      ],
+      "correctAnswer": "2.9375",
+      "rubric": null,
+      "explanation": "E(X) = 2.625 and E(X²) = 7.625, so V(X) = 7.625 − 2.625² = 0.734375. Thus V(2X − 3) = 2² · V(X) = 4 × 0.734375 = 2.9375 [Slide 9]."
+    },
+    {
+      "id": "sta416-d9-q6",
+      "pageNumber": 8,
+      "topicHint": "Software Error Distribution Calculations",
+      "type": "short_answer",
+      "difficulty": "hard",
+      "bloomLevel": "Application",
+      "prompt": "[4 marks] The number of errors X per 100 lines of software code has PMF: f(2) = 0.01, f(3) = 0.25, f(4) = 0.40, f(5) = 0.30, and f(6) = 0.04. Compute V(X), and then find both E(Z) and V(Z) for Z = 3X − 2.",
+      "options": null,
+      "correctAnswer": "E(X) = 2(0.01) + 3(0.25) + 4(0.40) + 5(0.30) + 6(0.04) = 4.11. E(X²) = 4(0.01) + 9(0.25) + 16(0.40) + 25(0.30) + 36(0.04) = 17.63. Thus V(X) = 17.63 − 4.11² = 17.63 − 16.8921 = 0.7379. For Z = 3X − 2: E(Z) = 3(4.11) − 2 = 10.33, and V(Z) = 3²(0.7379) = 9(0.7379) = 6.6411.",
+      "rubric": "1 mark: E(X) = 4.11; 1 mark: E(X²) = 17.63 and V(X) = 0.7379; 1 mark: E(3X − 2) = 10.33; 1 mark: V(3X − 2) = 6.6411.",
+      "explanation": "Remember that subtracting 2 shifts the expectation down by 2 but leaves variance unaffected, while multiplying by 3 scales variance by 3² = 9 [Slide 8]."
+    }
+  ],
+  "sta416-10-sta416-chapter-4-discrete-random-variables": [
+    {
+      "id": "sta416-d10-q1",
+      "pageNumber": 2,
+      "topicHint": "Conditions of a Binomial Experiment",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Understanding",
+      "prompt": "Which of the following is NOT one of the four required properties of a binomial experiment?",
+      "options": [
+        "The probability of success must change slightly after each trial.",
+        "Each trial has only two mutually exclusive outcomes (success or failure).",
+        "There must be a fixed number of trials n.",
+        "Trials must be independent of one another."
+      ],
+      "correctAnswer": "The probability of success must change slightly after each trial.",
+      "rubric": null,
+      "explanation": "A binomial experiment requires the probability of success p to remain constant across every independent trial [Slide 2]."
+    },
+    {
+      "id": "sta416-d10-q2",
+      "pageNumber": 5,
+      "topicHint": "Binomial Probability Calculation",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "Ten percent of all DVD players produced are defective. If 5 players are randomly selected and inspected, what is the probability that EXACTLY one is defective?",
+      "options": [
+        "0.0656",
+        "0.3281",
+        "0.4095",
+        "0.5905"
+      ],
+      "correctAnswer": "0.3281",
+      "rubric": null,
+      "explanation": "With X ~ Bin(5, 0.10), P(X = 1) = C(5, 1)(0.10)¹(0.90)⁴ = 5 × 0.10 × 0.6561 = 0.32805 ≈ 0.3281 [Slide 5]."
+    },
+    {
+      "id": "sta416-d10-q3",
+      "pageNumber": 9,
+      "topicHint": "Binomial Mean and Variance",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "A fair six-sided die is rolled 350 times. What are the expected value and variance for the number of 4s rolled?",
+      "options": [
+        "Mean = 58.33 and Variance = 6.97",
+        "Mean = 58.33 and Variance = 58.33",
+        "Mean = 48.61 and Variance = 58.33",
+        "Mean = 58.33 and Variance = 48.61"
+      ],
+      "correctAnswer": "Mean = 58.33 and Variance = 48.61",
+      "rubric": null,
+      "explanation": "With n = 350 and p = 1/6 (q = 5/6), E(X) = np = 350/6 ≈ 58.33 and V(X) = npq = 350(1/6)(5/6) ≈ 48.61 (6.97 is the standard deviation) [Slide 9]."
+    },
+    {
+      "id": "sta416-d10-q4",
+      "pageNumber": 15,
+      "topicHint": "Shape of Binomial Distribution",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Understanding",
+      "prompt": "For any fixed number of trials n, when is a binomial probability distribution skewed to the LEFT?",
+      "options": [
+        "When p > 0.5",
+        "When p = 0.5",
+        "When p < 0.5",
+        "Whenever n is an odd number"
+      ],
+      "correctAnswer": "When p > 0.5",
+      "rubric": null,
+      "explanation": "When p > 0.5, probabilities concentrate near larger x values with a tail extending leftward; it is symmetric at p = 0.5 and right-skewed for p < 0.5 [Slide 15]."
+    },
+    {
+      "id": "sta416-d10-q5",
+      "pageNumber": 18,
+      "topicHint": "Poisson Approximation to Binomial",
+      "type": "mcq",
+      "difficulty": "hard",
+      "bloomLevel": "Application",
+      "prompt": "In an industrial facility, the probability of an accident on any given day is 0.005 (independent across days). Over a 400-day period, what is the Poisson-approximated probability of an accident occurring on exactly 1 day?",
+      "options": [
+        "0.1353",
+        "0.2707",
+        "0.3679",
+        "0.5413"
+      ],
+      "correctAnswer": "0.2707",
+      "rubric": null,
+      "explanation": "Using λ = np = 400 × 0.005 = 2, the Poisson approximation gives P(X = 1) = (e⁻² · 2¹) / 1! = 2e⁻² ≈ 0.2707 [Slide 18]."
+    },
+    {
+      "id": "sta416-d10-q6",
+      "pageNumber": 13,
+      "topicHint": "Poisson Rate Scaling",
+      "type": "short_answer",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "[4 marks] Oil tankers arrive at a port at an average rate of 8 per day (24 hours). (a) Adjust the Poisson parameter λ to a 6-hour interval and find the probability that no tanker arrives during a 6-hour period. (b) State the mean, variance, and standard deviation of the 6-hour Poisson distribution.",
+      "options": null,
+      "correctAnswer": "(a) Since 6 hours is 1/4 of a 24-hour day, λ = 8 × (6 / 24) = 2 tankers per 6 hours. Thus P(X = 0) = (e⁻² · 2⁰) / 0! = e⁻² ≈ 0.1353. (b) For a Poisson distribution with λ = 2, Mean = λ = 2, Variance = λ = 2, and Standard Deviation = √2 ≈ 1.4142.",
+      "rubric": "1 mark: scaling λ to 2 per 6 hours; 1.5 marks: computing P(X = 0) = e⁻² ≈ 0.1353; 1.5 marks: stating Mean = 2, Variance = 2, SD = √2 ≈ 1.4142.",
+      "explanation": "A Poisson mean scales proportionally with time interval length, and both its mean and variance equal λ [Slide 13]."
+    },
+    {
+      "id": "sta416-d10-q7",
+      "pageNumber": 20,
+      "topicHint": "Discrete Uniform Distribution",
+      "type": "short_answer",
+      "difficulty": "easy",
+      "bloomLevel": "Application",
+      "prompt": "[4 marks] A fair six-sided die produces face value X ~ Discrete Uniform(1, 6). Write its PMF and calculate both its mean and variance using the discrete uniform formulas.",
+      "options": null,
+      "correctAnswer": "With k = 6 equally likely values {1, 2, 3, 4, 5, 6}, the PMF is f(x) = 1/6 for x = 1, 2, 3, 4, 5, 6. Using the discrete uniform formulas: Mean μ = (k + 1) / 2 = (6 + 1) / 2 = 3.5, and Variance σ² = (k² − 1) / 12 = (36 − 1) / 12 = 35 / 12 ≈ 2.9167.",
+      "rubric": "1 mark: PMF f(x) = 1/6 for x = 1..6; 1.5 marks: Mean = 3.5; 1.5 marks: Variance = 35/12 ≈ 2.9167.",
+      "explanation": "Every face has identical probability 1/k = 1/6, giving exact summary values μ = 3.5 and σ² = 35/12 [Slide 20]."
+    }
+  ],
+  "sta416-11-sta416-chapter-5-continuous-random-variables": [
+    {
+      "id": "sta416-d11-q1",
+      "pageNumber": 3,
+      "topicHint": "Continuous vs Discrete Random Variables",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Understanding",
+      "prompt": "Which of the following is NOT an example of a continuous random variable?",
+      "options": [
+        "The arrival time of a train at a specific station",
+        "The length of a wooden pencil measured in centimetres",
+        "The number of defective boxes in a warehouse shipment",
+        "The amount of rainfall falling in a city in millimetres"
+      ],
+      "correctAnswer": "The number of defective boxes in a warehouse shipment",
+      "rubric": null,
+      "explanation": "Counting defective boxes produces a countable discrete variable, whereas arrival time, length, weight, and rainfall take uncountably many values over an interval [Slide 3]."
+    },
+    {
+      "id": "sta416-d11-q2",
+      "pageNumber": 4,
+      "topicHint": "Point Probability of a Continuous RV",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Remembering",
+      "prompt": "For any continuous random variable X with probability density function f(x), what is the exact value of P(X = c) for any single constant c?",
+      "options": [
+        "f(c)",
+        "1 − f(c)",
+        "0.5",
+        "0"
+      ],
+      "correctAnswer": "0",
+      "rubric": null,
+      "explanation": "Probability equals area under the density curve; a single vertical line at x = c has zero width and therefore zero area, so P(X = c) = 0 [Slide 4]."
+    },
+    {
+      "id": "sta416-d11-q3",
+      "pageNumber": 5,
+      "topicHint": "Endpoint Indifference for Continuous Intervals",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Analysis",
+      "prompt": "If X is a continuous random variable and a ≤ b are real constants, which statement correctly compares P(a < X < b), P(a ≤ X < b), and P(a ≤ X ≤ b)?",
+      "options": [
+        "They are all identical because endpoints contribute zero probability.",
+        "P(a ≤ X ≤ b) is always strictly larger than P(a < X < b).",
+        "P(a ≤ X < b) equals P(a < X < b) only when a = 0.",
+        "They can only be compared after normalizing f(x) by b − a."
+      ],
+      "correctAnswer": "They are all identical because endpoints contribute zero probability.",
+      "rubric": null,
+      "explanation": "Because P(X = a) = P(X = b) = 0 for continuous random variables, including or excluding interval endpoints does not change the probability [Slide 5]."
+    },
+    {
+      "id": "sta416-d11-q4",
+      "pageNumber": 6,
+      "topicHint": "Basic Integration Formulas for PDFs",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Application",
+      "prompt": "Using the basic integration table for evaluating continuous probability densities, what is ∫ (1 / x) dx?",
+      "options": [
+        "−1 / x² + C",
+        "x ln(x) − x + C",
+        "ln |x| + C",
+        "eˣ + C"
+      ],
+      "correctAnswer": "ln |x| + C",
+      "rubric": null,
+      "explanation": "The reciprocal integration formula states ∫ (1 / x) dx = ln |x| + C [Slide 6]."
+    },
+    {
+      "id": "sta416-d11-q5",
+      "pageNumber": 7,
+      "topicHint": "Integration Rules for Continuous Densities",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Understanding",
+      "prompt": "Which integration rule allows a normalizing constant k in a PDF like f(x) = k · g(x) to be factored outside the integral sign?",
+      "options": [
+        "Sum rule",
+        "Difference rule",
+        "Reciprocal rule",
+        "Multiplication by a constant rule"
+      ],
+      "correctAnswer": "Multiplication by a constant rule",
+      "rubric": null,
+      "explanation": "By ∫ c f(x) dx = c ∫ f(x) dx, a constant factor k can be pulled outside the integral to solve for k using total area = 1 [Slide 7]."
+    },
+    {
+      "id": "sta416-d11-q6",
+      "pageNumber": 15,
+      "topicHint": "Verifying a PDF & Evaluating via CDF",
+      "type": "short_answer",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "[4 marks] Suppose a continuous random variable X (such as reaction temperature error) has a candidate PDF f(x) on an interval [a, b]. Outline the two required properties to verify f(x) is a valid PDF, derive the general procedure for obtaining its CDF F(x), and state how F(x) evaluates P(0 < X ≤ 1).",
+      "options": null,
+      "correctAnswer": "First verify the two PDF conditions: (1) f(x) ≥ 0 for all real x, and (2) the definite integral of f(x) over the entire domain equals 1. To derive the CDF, integrate f(t) from the lower domain bound a up to x: F(x) = ∫_a^x f(t) dt (with F(x) = 0 below a and F(x) = 1 above b). Then evaluate P(0 < X ≤ 1) = F(1) − F(0).",
+      "rubric": "1.5 marks: stating both PDF conditions (f(x) ≥ 0 and total integral = 1); 1.5 marks: defining F(x) = ∫_a^x f(t) dt across piecewise bounds; 1 mark: stating P(0 < X ≤ 1) = F(1) − F(0).",
+      "explanation": "A valid PDF must be non-negative and integrate to 1; its antiderivative F(x) directly yields interval probabilities via F(upper) − F(lower) [Slide 15]."
+    }
+  ],
+  "sta416-12-sta416-chapter-5-continuous-random-variables": [
+    {
+      "id": "sta416-d12-q1",
+      "pageNumber": 2,
+      "topicHint": "Continuous Variance Formula",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Remembering",
+      "prompt": "For a continuous random variable X, which formula gives V(X) in terms of E(X) and E(X²)?",
+      "options": [
+        "V(X) = E(X²) − [E(X)]²",
+        "V(X) = E(X) − [E(X²)]²",
+        "V(X) = [E(X) − E(X²)]²",
+        "V(X) = E(X²) / E(X)"
+      ],
+      "correctAnswer": "V(X) = E(X²) − [E(X)]²",
+      "rubric": null,
+      "explanation": "Just as in the discrete case, continuous variance satisfies V(X) = E(X²) − [E(X)]² [Slide 2]."
+    },
+    {
+      "id": "sta416-d12-q2",
+      "pageNumber": 2,
+      "topicHint": "Expected Value Integral Setup",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Understanding",
+      "prompt": "How do computing E(X) and E(X²) for a continuous random variable differ from computing them for a discrete random variable?",
+      "options": [
+        "E(X) is restricted to equal the mode of f(x).",
+        "The density f(x) is differentiated instead of multiplied by x.",
+        "Integration over the domain replaces summation over discrete values.",
+        "Continuous variance can be negative when f(x) < 1."
+      ],
+      "correctAnswer": "Integration over the domain replaces summation over discrete values.",
+      "rubric": null,
+      "explanation": "For continuous variables, Σ x f(x) becomes ∫ x f(x) dx and Σ x² f(x) becomes ∫ x² f(x) dx over the support of X [Slide 2]."
+    },
+    {
+      "id": "sta416-d12-q3",
+      "pageNumber": 5,
+      "topicHint": "Linear Transformation E(3Y + 1)",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "For a continuous random variable Y, suppose E(Y) = 1.5 and V(Y) = 0.75. Following the transformation E(3Y + 1), what is its exact value?",
+      "options": [
+        "4.50",
+        "5.50",
+        "6.75",
+        "7.75"
+      ],
+      "correctAnswer": "5.50",
+      "rubric": null,
+      "explanation": "Expectation is linear: E(3Y + 1) = 3E(Y) + 1 = 3(1.5) + 1 = 5.50 [Slide 5]."
+    },
+    {
+      "id": "sta416-d12-q4",
+      "pageNumber": 5,
+      "topicHint": "Linear Transformation V(2Y − 3)",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "Using the same continuous random variable Y with E(Y) = 1.5 and V(Y) = 0.75, what is V(2Y − 3)?",
+      "options": [
+        "−1.50",
+        "0.00",
+        "1.50",
+        "3.00"
+      ],
+      "correctAnswer": "3.00",
+      "rubric": null,
+      "explanation": "Constant shifts do not affect spread while scaling multiplies variance by the square of the factor: V(2Y − 3) = 2² · V(Y) = 4(0.75) = 3.00 [Slide 5]."
+    },
+    {
+      "id": "sta416-d12-q5",
+      "pageNumber": 4,
+      "topicHint": "Workflow for Continuous RV Characterization",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Understanding",
+      "prompt": "When a continuous PDF contains an unknown normalizing constant k, what must be done FIRST before computing F(x), E(X), or V(X)?",
+      "options": [
+        "Solve for k so that the total integral of f(x) over its support equals 1.",
+        "Set k equal to the midpoint of the interval.",
+        "Replace k with 0.5 by continuity correction.",
+        "Assume k = E(X) and integrate f(x) twice."
+      ],
+      "correctAnswer": "Solve for k so that the total integral of f(x) over its support equals 1.",
+      "rubric": null,
+      "explanation": "The PDF must be normalized (∫ f(x) dx = 1) to find k before any cumulative probabilities, mean, or variance can be validly calculated [Slide 4]."
+    },
+    {
+      "id": "sta416-d12-q6",
+      "pageNumber": 3,
+      "topicHint": "Solving Continuous PDF to CDF, Mean, and Variance",
+      "type": "short_answer",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "[4 marks] Given a continuous random variable X with PDF f(x) = 2x on [0, 1] (and 0 elsewhere), derive its CDF F(x), mean E(X), and variance V(X) following the exact sequence required in the lecture examples.",
+      "options": null,
+      "correctAnswer": "CDF: F(x) = ∫_0^x 2t dt = x² for 0 ≤ x ≤ 1 (0 for x < 0, 1 for x > 1). Mean: E(X) = ∫_0^1 x(2x) dx = ∫_0^1 2x² dx = 2/3. Second moment: E(X²) = ∫_0^1 x²(2x) dx = ∫_0^1 2x³ dx = 1/2. Variance: V(X) = E(X²) − [E(X)]² = 1/2 − (2/3)² = 1/2 − 4/9 = 1/18 ≈ 0.0556.",
+      "rubric": "1 mark: CDF F(x) = x² on [0, 1]; 1 mark: E(X) = 2/3; 1 mark: E(X²) = 1/2; 1 mark: V(X) = 1/2 − 4/9 = 1/18.",
+      "explanation": "Applying the exact sequence F(x), E(X), E(X²), and V(X) = E(X²) − [E(X)]² cleanly produces 2/3 and 1/18 [Slide 3]."
+    }
+  ],
+  "sta416-13-sta416-chapter-5-continuous-random-variables": [
+    {
+      "id": "sta416-d13-q1",
+      "pageNumber": 2,
+      "topicHint": "Special Continuous Probability Distributions",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Remembering",
+      "prompt": "Which special continuous distribution models the time until a single event occurs in a Poisson process?",
+      "options": [
+        "Uniform distribution",
+        "Gamma distribution",
+        "Exponential distribution",
+        "Chi-squared distribution"
+      ],
+      "correctAnswer": "Exponential distribution",
+      "rubric": null,
+      "explanation": "The exponential distribution models waiting time until one event occurs (whereas gamma models time until multiple events occur) [Slide 2]."
+    },
+    {
+      "id": "sta416-d13-q2",
+      "pageNumber": 3,
+      "topicHint": "Properties of a Normal Distribution",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Understanding",
+      "prompt": "Which statement is NOT a property of a normal distribution curve?",
+      "options": [
+        "The mean, median, and mode are equal and sit at the centre.",
+        "The curve is symmetric about the mean and bell-shaped.",
+        "The total area under the curve equals 1 (100%).",
+        "The curve touches and stops at the x-axis at ±3 standard deviations."
+      ],
+      "correctAnswer": "The curve touches and stops at the x-axis at ±3 standard deviations.",
+      "rubric": null,
+      "explanation": "A normal distribution curve approaches the x-axis asymptotically on both sides and never actually touches it [Slide 3]."
+    },
+    {
+      "id": "sta416-d13-q3",
+      "pageNumber": 8,
+      "topicHint": "Inverse Standard Normal Lookup",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "For a standard normal random variable Z, what value of k leaves 15% of the area to the RIGHT of k?",
+      "options": [
+        "−1.04",
+        "0.85",
+        "1.04",
+        "1.64"
+      ],
+      "correctAnswer": "1.04",
+      "rubric": null,
+      "explanation": "If 15% lies to the right, then P(Z ≤ k) = 0.85. Looking up 0.85 in the standard normal table gives k ≈ 1.04 (Φ(1.04) = 0.8508) [Slide 8]."
+    },
+    {
+      "id": "sta416-d13-q4",
+      "pageNumber": 9,
+      "topicHint": "Normal Distribution Probability Calculation",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "Cement cube compressive strength is normally distributed with μ = 468 kg cm⁻² and σ = 16 kg cm⁻². What is the probability a randomly chosen cube exceeds 480 kg cm⁻²?",
+      "options": [
+        "0.2266",
+        "0.2734",
+        "0.7500",
+        "0.7734"
+      ],
+      "correctAnswer": "0.2266",
+      "rubric": null,
+      "explanation": "Z = (480 − 468) / 16 = 0.75. Therefore P(X > 480) = P(Z > 0.75) = 1 − Φ(0.75) = 1 − 0.7734 = 0.2266 [Slide 9]."
+    },
+    {
+      "id": "sta416-d13-q5",
+      "pageNumber": 12,
+      "topicHint": "Continuity Correction Factor (Exact Value)",
+      "type": "mcq",
+      "difficulty": "hard",
+      "bloomLevel": "Application",
+      "prompt": "If 6% of drivers read the newspaper while driving and n = 300 drivers are sampled, what continuity-corrected interval represents \"exactly 25 drivers\" under the normal approximation to the binomial?",
+      "options": [
+        "24 < X < 26",
+        "24.5 < X < 25.5",
+        "25 < X < 25.5",
+        "24.5 ≤ X ≤ 25"
+      ],
+      "correctAnswer": "24.5 < X < 25.5",
+      "rubric": null,
+      "explanation": "For a continuous approximation of discrete X = 25, subtract 0.5 for the lower bound and add 0.5 for the upper bound to get P(24.5 < X < 25.5) [Slide 12]."
+    },
+    {
+      "id": "sta416-d13-q6",
+      "pageNumber": 13,
+      "topicHint": "Normal Approximation to Binomial",
+      "type": "short_answer",
+      "difficulty": "hard",
+      "bloomLevel": "Application",
+      "prompt": "[4 marks] Ten percent of chocolates produced in a factory are misshapen. In a sample of n = 1,000 chocolates, use the normal approximation to the binomial with continuity correction to find the mean, standard deviation, and standardized Z-scores for: (a) less than 80 misshapen chocolates, and (b) between 90 and 115 inclusive.",
+      "options": null,
+      "correctAnswer": "Parameters: μ = np = 1,000(0.10) = 100, σ² = npq = 1,000(0.10)(0.90) = 90, so σ = √90 ≈ 9.4868. (a) \"Less than 80\" means X ≤ 79, continuity-corrected to X < 79.5, giving Z = (79.5 − 100) / 9.4868 ≈ −2.16 (probability ≈ 0.0154). (b) \"Between 90 and 115 inclusive\" corrects to 89.5 < X < 115.5, giving Z1 = (89.5 − 100) / 9.4868 ≈ −1.11 and Z2 = (115.5 − 100) / 9.4868 ≈ +1.63 (probability ≈ 0.8149).",
+      "rubric": "1 mark: μ = 100 and σ = √90 ≈ 9.4868; 1.5 marks: X < 79.5 and Z ≈ −2.16; 1.5 marks: 89.5 < X < 115.5 with Z1 ≈ −1.11 and Z2 ≈ +1.63.",
+      "explanation": "Strict \"< 80\" adjusts to 79.5 whereas inclusive \"90 to 115\" widens to [89.5, 115.5] before standardizing with σ ≈ 9.4868 [Slide 13]."
+    },
+    {
+      "id": "sta416-d13-q7",
+      "pageNumber": 9,
+      "topicHint": "Normal Interval Probability",
+      "type": "short_answer",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "[4 marks] Using the cement cube distribution N(μ = 468, σ² = 16²), calculate the probability that a randomly chosen cube has a compressive strength between 450 kg cm⁻² and 475 kg cm⁻².",
+      "options": null,
+      "correctAnswer": "Compute Z1 = (450 − 468) / 16 = −18 / 16 = −1.125 (≈ −1.13) and Z2 = (475 − 468) / 16 = 7 / 16 = 0.4375 (≈ 0.44). Using the standard normal table, P(−1.13 < Z < 0.44) = Φ(0.44) − Φ(−1.13) = 0.6700 − 0.1292 = 0.5408 (exact unrounded: ≈ 0.5388).",
+      "rubric": "1 mark: Z1 = −1.125 (or −1.13); 1 mark: Z2 = 0.4375 (or 0.44); 2 marks: subtracting Φ(Z2) − Φ(Z1) to obtain ≈ 0.54 (0.5388 exact or 0.5408 rounded).",
+      "explanation": "Both endpoints are standardized using σ = 16, and the lower cumulative probability is subtracted from the upper [Slide 9]."
+    }
+  ],
+  "sta416-14-sta416-chapter-5-continuous-random-variables": [
+    {
+      "id": "sta416-d14-q1",
+      "pageNumber": 2,
+      "topicHint": "Parameters for Normal Approximation to Poisson",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Remembering",
+      "prompt": "When approximating a Poisson distribution with large parameter λ by a normal distribution, what are the mean and variance of the approximating normal distribution?",
+      "options": [
+        "Mean = λ and Variance = √λ",
+        "Mean = λ² and Variance = λ",
+        "Mean = λ and Variance = λ(1 − λ)",
+        "Mean = λ and Variance = λ"
+      ],
+      "correctAnswer": "Mean = λ and Variance = λ",
+      "rubric": null,
+      "explanation": "Because a Poisson variable has E(X) = λ and V(X) = λ, the approximating normal uses μ = λ and σ² = λ (so σ = √λ) [Slide 2]."
+    },
+    {
+      "id": "sta416-d14-q2",
+      "pageNumber": 2,
+      "topicHint": "Steps in Normal Approximation to Poisson",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Understanding",
+      "prompt": "Which step bridges the discrete Poisson variable to the continuous normal distribution before computing a Z-score?",
+      "options": [
+        "Applying the continuity correction factor (±0.5)",
+        "Dividing λ by 2",
+        "Squaring the observed value x",
+        "Replacing σ with the variance λ"
+      ],
+      "correctAnswer": "Applying the continuity correction factor (±0.5)",
+      "rubric": null,
+      "explanation": "The three-step workflow computes μ = λ and σ² = λ, applies the ±0.5 continuity correction, and then evaluates the normal probability [Slide 2]."
+    },
+    {
+      "id": "sta416-d14-q3",
+      "pageNumber": 3,
+      "topicHint": "Normal Approx to Poisson (Asbestos Particles)",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "A square meter of dust averages λ = 1,000 asbestos particles. Using the normal approximation to the Poisson with continuity correction, what Z-score corresponds to finding \"less than 950 particles\"?",
+      "options": [
+        "−1.597",
+        "−1.581",
+        "−1.565",
+        "−0.051"
+      ],
+      "correctAnswer": "−1.597",
+      "rubric": null,
+      "explanation": "\"Less than 950\" means X ≤ 949, corrected to X < 949.5. With μ = 1,000 and σ = √1,000 ≈ 31.6228, Z = (949.5 − 1,000) / 31.6228 ≈ −1.5970 [Slide 3]."
+    },
+    {
+      "id": "sta416-d14-q4",
+      "pageNumber": 3,
+      "topicHint": "Asbestos Particles Probability",
+      "type": "mcq",
+      "difficulty": "hard",
+      "bloomLevel": "Application",
+      "prompt": "Continuing the asbestos example (λ = 1,000, Z = −1.60 rounded to two decimal places), what is the approximate probability of finding fewer than 950 particles?",
+      "options": [
+        "0.0548",
+        "0.4452",
+        "0.9452",
+        "0.0154"
+      ],
+      "correctAnswer": "0.0548",
+      "rubric": null,
+      "explanation": "From the standard normal table, P(Z < −1.60) = 0.0548 (5.48%); 0.9452 is the complementary upper tail [Slide 3]."
+    },
+    {
+      "id": "sta416-d14-q5",
+      "pageNumber": 5,
+      "topicHint": "Inclusive Continuity Correction",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "Website hits follow a Poisson distribution averaging 30 hits per day. When approximating the probability of \"between 25 and 32 hits inclusive,\" which continuous interval is used?",
+      "options": [
+        "25.5 < X < 31.5",
+        "24.5 < X < 32.5",
+        "25.0 < X < 32.0",
+        "24.5 < X < 31.5"
+      ],
+      "correctAnswer": "24.5 < X < 32.5",
+      "rubric": null,
+      "explanation": "Inclusive endpoints 25 and 32 expand outward by 0.5 on each side, yielding 24.5 < X < 32.5 before standardizing [Slide 5]."
+    },
+    {
+      "id": "sta416-d14-q6",
+      "pageNumber": 5,
+      "topicHint": "Full Normal Approximation to Poisson Calculation",
+      "type": "short_answer",
+      "difficulty": "hard",
+      "bloomLevel": "Application",
+      "prompt": "[4 marks] Daily website hits follow a Poisson distribution with mean λ = 30. Show all steps of the normal approximation to calculate the probability of receiving between 25 and 32 hits inclusive in a given day.",
+      "options": null,
+      "correctAnswer": "Step 1: Approximate Poisson(30) with N(μ = 30, σ² = 30), so σ = √30 ≈ 5.4772. Step 2: Apply continuity correction to inclusive bounds [25, 32] → 24.5 < X < 32.5. Step 3: Standardize: Z1 = (24.5 − 30) / 5.4772 ≈ −1.004 (≈ −1.00) and Z2 = (32.5 − 30) / 5.4772 ≈ +0.456 (≈ +0.46). P(−1.00 < Z < 0.46) = 0.6772 − 0.1587 = 0.5185 (exact ≈ 0.5183).",
+      "rubric": "1 mark: μ = 30 and σ = √30 ≈ 5.4772; 1 mark: continuity-corrected interval 24.5 < X < 32.5; 1 mark: Z1 ≈ −1.00 and Z2 ≈ +0.46; 1 mark: final probability ≈ 0.518.",
+      "explanation": "Combining μ = σ² = 30 with the outward continuity correction gives roughly a 51.8% chance of 25–32 hits [Slide 5]."
+    }
+  ],
+  "sta416-formulas-appendix": [
+    {
+      "id": "sta416-d15-q1",
+      "pageNumber": 1,
+      "topicHint": "Grouped Mode Formula Symbols",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Remembering",
+      "prompt": "In the appendix formula for grouped mode, x̂ = L_mo + [Δ1 / (Δ1 + Δ2)] · C, how is Δ2 defined?",
+      "options": [
+        "(frequency of modal class) − (previous frequency of modal class)",
+        "cumulative frequency for all classes before the modal class",
+        "(frequency of modal class) − (next frequency of modal class)",
+        "total frequency divided by the class size C"
+      ],
+      "correctAnswer": "(frequency of modal class) − (next frequency of modal class)",
+      "rubric": null,
+      "explanation": "The formula legend explicitly defines Δ1 as modal minus previous frequency and Δ2 as modal minus next frequency [p. 1]."
+    },
+    {
+      "id": "sta416-d15-q2",
+      "pageNumber": 1,
+      "topicHint": "Coefficient of Variation Formula",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Remembering",
+      "prompt": "According to the sample measurements formula list, how is the Coefficient of Variation (CV) computed?",
+      "options": [
+        "CV = (x̄ / s) × 100",
+        "CV = (Mean − Mode) / s",
+        "CV = (s² / x̄) × 100",
+        "CV = (s / x̄) × 100"
+      ],
+      "correctAnswer": "CV = (s / x̄) × 100",
+      "rubric": null,
+      "explanation": "CV expresses sample standard deviation relative to the sample mean as a percentage: CV = (s / x̄) × 100 [p. 1]."
+    },
+    {
+      "id": "sta416-d15-q3",
+      "pageNumber": 2,
+      "topicHint": "Least-Squares Slope & Intercept Formulas",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Understanding",
+      "prompt": "In the appendix least-squares regression line Y = a + bX, once slope b is found, which formula correctly computes the intercept a?",
+      "options": [
+        "a = x̄ − bȳ",
+        "a = (Σx − bΣy) / n",
+        "a = ȳ − bx̄",
+        "a = b(ȳ − x̄)"
+      ],
+      "correctAnswer": "a = ȳ − bx̄",
+      "rubric": null,
+      "explanation": "The fitted regression line always passes through (x̄, ȳ), so solving ȳ = a + bx̄ gives a = ȳ − bx̄ = (Σy − bΣx) / n [p. 2]."
+    },
+    {
+      "id": "sta416-d15-q4",
+      "pageNumber": 2,
+      "topicHint": "Probability Distribution Moments Summary",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Analysis",
+      "prompt": "Comparing the three discrete distributions listed in the formula appendix, which pair of mean and variance formulas is INCORRECT?",
+      "options": [
+        "Uniform: μ = (k + 1) / 2, σ² = (k² − 1) / 12",
+        "Binomial: μ = np, σ² = npq",
+        "Poisson: μ = λ, σ² = λ",
+        "Poisson: μ = λ, σ² = √λ"
+      ],
+      "correctAnswer": "Poisson: μ = λ, σ² = √λ",
+      "rubric": null,
+      "explanation": "For a Poisson distribution, both the mean and the variance equal λ; √λ is the standard deviation, not the variance [p. 2]."
+    },
+    {
+      "id": "sta416-d15-q5",
+      "pageNumber": 1,
+      "topicHint": "Sample Standard Deviation Denominator",
+      "type": "short_answer",
+      "difficulty": "medium",
+      "bloomLevel": "Understanding",
+      "prompt": "[4 marks] Write both the definitional and computational forms of the ungrouped sample standard deviation formula listed on page 1 of the appendix, and explain why the denominator uses n − 1 rather than n.",
+      "options": null,
+      "correctAnswer": "Definitional form: s = √[Σ(x − x̄)² / (n − 1)]. Computational form: s = √{[Σx² − (Σx)² / n] / (n − 1)}. Using n − 1 (degrees of freedom) provides an unbiased estimate of the population variance when estimating from a sample mean x̄ rather than the true population mean μ.",
+      "rubric": "1.5 marks: correct definitional formula; 1.5 marks: correct computational formula; 1 mark: stating n − 1 corrects bias when using a sample rather than the entire population.",
+      "explanation": "Both forms in the appendix divide by n − 1 to yield the sample standard deviation [p. 1]."
+    }
+  ],
+  "sta416-sta416-sow": [
+    {
+      "id": "sta416-d16-q1",
+      "pageNumber": 1,
+      "topicHint": "Course Assessment Weighting",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Remembering",
+      "prompt": "According to the STA416 Scheme of Work, how is the overall course grade split between Continuous Assessment and the Final Examination?",
+      "options": [
+        "50% Continuous Assessment, 50% Final Examination",
+        "70% Continuous Assessment, 30% Final Examination",
+        "60% Continuous Assessment, 40% Final Examination",
+        "40% Continuous Assessment, 60% Final Examination"
+      ],
+      "correctAnswer": "60% Continuous Assessment, 40% Final Examination",
+      "rubric": null,
+      "explanation": "Continuous assessment comprises Project (15%), Case Study Assignment (15%), and Test (30%) totaling 60%, while the 120-minute Final Examination is 40% [p. 1]."
+    },
+    {
+      "id": "sta416-d16-q2",
+      "pageNumber": 4,
+      "topicHint": "Final Examination Syllabus Scope",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Remembering",
+      "prompt": "Which topic is EXCLUDED from the STA416 Final Examination according to the Scheme of Work?",
+      "options": [
+        "Topic 1: Descriptive Statistics",
+        "Topic 2: Correlation and Regression",
+        "Topic 5: Continuous Random Variables",
+        "Topic 3: Probability and Counting Rules"
+      ],
+      "correctAnswer": "Topic 3: Probability and Counting Rules",
+      "rubric": null,
+      "explanation": "Both page 1 and page 4 specify that the Final Examination covers Topics 1, 2, 4, and 5—all topics except Topic 3: Probability & Counting Rules [p. 4]."
+    },
+    {
+      "id": "sta416-d16-q3",
+      "pageNumber": 3,
+      "topicHint": "Test & Assignment Topic Mapping",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Understanding",
+      "prompt": "Which assessment in the Scheme of Work evaluates Topics 1, 2, and 3 together and carries 30% of the final grade?",
+      "options": [
+        "Mid-semester Test",
+        "Case Study Assignment",
+        "Written Report / Group Project",
+        "Final Examination"
+      ],
+      "correctAnswer": "Mid-semester Test",
+      "rubric": null,
+      "explanation": "Scheduled in Week 10, the 30% Test covers Topic 1 (Descriptive Statistics), Topic 2 (Correlation and Regression), and Topic 3 (Probability and Counting Rules) [p. 3]."
+    },
+    {
+      "id": "sta416-d16-q4",
+      "pageNumber": 2,
+      "topicHint": "SOW Topic Progression and Assessment Alignment",
+      "type": "short_answer",
+      "difficulty": "easy",
+      "bloomLevel": "Understanding",
+      "prompt": "[4 marks] Summarize the week-by-week sequence of Topics 1 and 2 in Weeks 1–5 of the Scheme of Work and state which continuous assessment aligns with those topics.",
+      "options": null,
+      "correctAnswer": "Week 1 covers types of statistics, variables, measurement levels, data collection, and sampling. Week 2 covers organizing data and measures of central tendency. Week 3 covers dispersion (variance, SD, CV) and skewness. Week 4 introduces scatter plots and correlation coefficients (PPMCC and Spearman rank). Week 5 covers simple linear regression and least squares. These topics are assessed via the 15% Written Report / Group Project (CLO2).",
+      "rubric": "2 marks: summarizing Weeks 1–3 (Topic 1) and Weeks 4–5 (Topic 2); 2 marks: naming the 15% Written Report / Group Project aligned to CLO2.",
+      "explanation": "Topic 1 spans Weeks 1–3 and Topic 2 spans Weeks 4–5, directly feeding into the 15% Group Project due in Week 6 [p. 2]."
+    }
+  ],
+  "sta416-sta416-tutorial-2-solutions": [
+    {
+      "id": "sta416-d17-q1",
+      "pageNumber": 2,
+      "topicHint": "Sum of Squares (Tutorial 2 Q8)",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "In Tutorial 2 Question 8 (n = 9 secretaries), Σx = 80, Σy = 425, Σx² = 968, and Σxy = 4,404. What are SS_xx and SS_xy?",
+      "options": [
+        "SS_xx = 968.0000 and SS_xy = 4,404.0000",
+        "SS_xx = 256.8889 and SS_xy = 626.2222",
+        "SS_xx = 1,771.5556 and SS_xy = 626.2222",
+        "SS_xx = 256.8889 and SS_xy = 1,771.5556"
+      ],
+      "correctAnswer": "SS_xx = 256.8889 and SS_xy = 626.2222",
+      "rubric": null,
+      "explanation": "SS_xx = 968 − 80²/9 = 256.8889 and SS_xy = 4,404 − (80)(425)/9 = 626.2222 (1,771.5556 is SS_yy) [p. 2]."
+    },
+    {
+      "id": "sta416-d17-q2",
+      "pageNumber": 4,
+      "topicHint": "Contextual Slope Interpretation (Q8)",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Understanding",
+      "prompt": "In Question 8, x is experience (years), y is monthly salary (hundreds of RM), and the slope is b = 2.438. Which interpretation of b is accurate?",
+      "options": [
+        "A secretary with 0 years of experience earns RM 243.80 per month.",
+        "Every additional RM 100 of salary increases experience by 2.438 years.",
+        "For every 1-year increase in experience, expected monthly salary rises by RM 243.80 on average.",
+        "Experience explains 24.38% of the variation in monthly salaries."
+      ],
+      "correctAnswer": "For every 1-year increase in experience, expected monthly salary rises by RM 243.80 on average.",
+      "rubric": null,
+      "explanation": "Slope b = 2.438 hundreds of RM equals RM 243.80 per additional year of experience on average [p. 4]."
+    },
+    {
+      "id": "sta416-d17-q3",
+      "pageNumber": 9,
+      "topicHint": "Negative Slope Wording Rule (Q10)",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Analysis",
+      "prompt": "For Question 10 (temperature x in °C vs device lifetime y in hours), the fitted equation is ŷ = 453.556 − 5.313x. Which wording properly interprets the negative slope b = −5.313?",
+      "options": [
+        "For every 1°C increase in temperature, device lifetime decreases by −5.313 hours on average.",
+        "When temperature is 0°C, lifetime decreases by 5.313 hours.",
+        "For every 1-hour decrease in lifetime, temperature rises by 5.313°C on average.",
+        "For every 1°C increase in temperature, device lifetime decreases by 5.313 hours on average."
+      ],
+      "correctAnswer": "For every 1°C increase in temperature, device lifetime decreases by 5.313 hours on average.",
+      "rubric": null,
+      "explanation": "The negative sign is conveyed by the word \"decreases\"; writing \"decreases by −5.313\" creates a double negative [p. 9]."
+    },
+    {
+      "id": "sta416-d17-q4",
+      "pageNumber": 6,
+      "topicHint": "Unit-Converted Prediction & r² (Q8)",
+      "type": "short_answer",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "[4 marks] Using the Tutorial 2 Question 8 regression equation ŷ = 25.554 + 2.438x (where y is in hundreds of RM) and r = 0.9283, estimate the monthly salary in ringgit for a secretary with 10 years of experience and interpret the coefficient of determination r².",
+      "options": null,
+      "correctAnswer": "For x = 10: ŷ = 25.554 + 2.438(10) = 49.934 (hundreds of RM), which converts to RM 4,993.40. The coefficient of determination is r² = (0.9283)² ≈ 0.8617 (86.17%), meaning 86.17% of the total variation in secretaries' monthly salaries is explained by years of experience, while 13.83% is due to other factors.",
+      "rubric": "1 mark: computing ŷ = 49.934; 1 mark: converting correctly to RM 4,993.40; 1 mark: computing r² ≈ 86.17%; 1 mark: interpreting explained vs 13.83% unexplained variation.",
+      "explanation": "Because y is recorded in hundreds of RM, multiply ŷ by 100 to report the final ringgit estimate of RM 4,993.40 [p. 6]."
+    },
+    {
+      "id": "sta416-d17-q5",
+      "pageNumber": 10,
+      "topicHint": "Electronic Device Lifetime Prediction (Q10)",
+      "type": "short_answer",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "[4 marks] Using the Question 10 fitted equation ŷ = 453.556 − 5.313x and correlation r = −0.9920, estimate the electronic device lifetime at 65°C and state what r² reveals about the model's fit.",
+      "options": null,
+      "correctAnswer": "Substituting x = 65 gives ŷ = 453.556 − 5.313(65) = 453.556 − 345.345 = 108.211 hours (≈ 108.2 hours). Using the unrounded correlation r = −0.991986 gives r² ≈ 0.9840 (98.40%; or 98.41% from rounded −0.9920), showing that 98.40% of the total variation in device lifetime is explained by operating temperature, leaving only 1.60% to other external factors.",
+      "rubric": "2 marks: substituting x = 65 correctly to obtain ≈ 108.2 hours; 1 mark: calculating r² ≈ 98.40%; 1 mark: interpreting the strong fit and 1.60% unexplained share.",
+      "explanation": "With r² = 98.40%, operating temperature explains nearly all variation in lifetime, making the 65°C interpolation (108.2 hours) highly reliable [p. 10]."
+    }
+  ]
+}

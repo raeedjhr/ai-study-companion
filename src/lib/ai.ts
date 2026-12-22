@@ -3,11 +3,14 @@ import { rankPagesByQuery, tokenize, type IndexedPage } from "./chunker";
 import { extractCitations, formatCitation } from "./citations";
 import {
   buildCompleteSlideNotes,
-  buildDeckGroundedDistractors,
   buildStudyTricks,
   ensureCompleteSlideCoverage,
   extractAllSlideLines,
+  extractDeckGlossary,
+  extractTestableFacts,
   deriveSlideHeading,
+  isNonTestableSlide,
+  synthesizeExamQuestion,
   type SourceKind,
   type GeneratedStudyTricks,
 } from "./slideStudyEngine";
@@ -271,38 +274,42 @@ export async function extractTopics(
     }
   }
 
-  // Deterministic Demo Mode topic extraction spanning the FULL document (1..N)
+  // Deterministic Demo Mode topic extraction spanning content slides (skipping cover/objectives/bio slides)
   const ordered = [...pages].sort((a, b) => a.pageNumber - b.pageNumber);
+  const contentOrdered = ordered.filter((p) => !isNonTestableSlide(p));
+  const pool = contentOrdered.length > 0 ? contentOrdered : ordered;
   const targetCount = Math.min(
     8,
-    Math.max(ordered.length >= 5 ? 5 : ordered.length, Math.min(7, ordered.length))
+    Math.max(pool.length >= 5 ? 5 : pool.length, Math.min(7, pool.length))
   );
-  const stride = ordered.length / Math.max(1, targetCount);
+  const stride = pool.length / Math.max(1, targetCount);
   const topics: GeneratedTopic[] = [];
   const usedNames = new Set<string>();
 
   for (let i = 0; i < targetCount; i++) {
     const startIdx = Math.floor(i * stride);
-    const endIdx = Math.min(ordered.length - 1, Math.max(startIdx, Math.floor((i + 1) * stride) - 1));
-    const rep = ordered[startIdx];
+    const endIdx = Math.min(pool.length - 1, Math.max(startIdx, Math.floor((i + 1) * stride) - 1));
+    const rep = pool[startIdx];
     let name = deriveSlideHeading(rep.content, rep.pageNumber);
-    if (name.length > 48) {
-      name = name.split(/[,;&—–]/)[0].trim().slice(0, 48);
+    if (name.length > 56) {
+      name = name.split(/[,;&—–]/)[0].trim().slice(0, 56);
     }
     if (usedNames.has(name.toLowerCase())) {
       name = `${name} (${sourceType === "pptx" ? "Slide" : "p."} ${rep.pageNumber})`;
     }
     usedNames.add(name.toLowerCase());
 
+    const fact = extractTestableFacts(rep)[0];
     const lines = extractAllSlideLines(rep.content).filter((l) => l !== name);
     const description =
+      fact?.text?.slice(0, 160) ||
       lines[0]?.slice(0, 160) ||
       `Key definitions and concepts covered on ${sourceType === "pptx" ? "Slide" : "page"} ${rep.pageNumber}.`;
 
     topics.push({
       name,
       description: description.endsWith(".") ? description : `${description}.`,
-      sourcePages: ordered.slice(startIdx, endIdx + 1).map((p) => p.pageNumber),
+      sourcePages: pool.slice(startIdx, endIdx + 1).map((p) => p.pageNumber),
     });
   }
 
@@ -682,9 +689,12 @@ export async function generateExamQuestions(
 
     if (!status.demoMode) {
       const raw = await callLLM(
-        `You are an exam writer creating rigorous university-level exam questions strictly from the provided excerpts.
-Generate ${ctx.count} question(s) for "${ctx.topicName}". Mix roughly 75% "mcq" (4 plausible deck-grounded options, correctAnswer matching one option verbatim) and 25% "short_answer" (options: null, clear grading rubric).
-Include exact pageNumber and an explanation with ${citeLabel} citation.
+        `You are a university professor writing rigorous, fair exam questions strictly from the provided lecture excerpts.
+STRICT QUALITY RULES:
+1. NEVER test copyright footers, publisher notices, instructor bios, dates, bare section titles, or learning objectives ("Explain how...").
+2. Generate ${ctx.count} question(s) for "${ctx.topicName}" using varied formats: Term-Definition, Fill-in-the-Blank, Application/Mechanism, and ~25% Short Answer with rubric.
+3. Every MCQ must have 4 plausible, grammatically matching options from the subject matter, with correctAnswer matching one option verbatim.
+4. Include exact pageNumber and an explanation with ${citeLabel} citation.
 Return JSON: { "questions": [{ "type": "mcq"|"short_answer", "difficulty": "easy"|"medium"|"hard", "prompt": string, "options": string[]|null, "correctAnswer": string, "rubric": string|null, "explanation": string, "pageNumber": number }] }.`,
         `Document: ${ctx.documentTitle}\nScope: ${ctx.topicName}\nStarting Difficulty: ${ctx.startDifficulty}\n\n${buildIndexedContext(
           pagesForContext,
@@ -716,73 +726,42 @@ Return JSON: { "questions": [{ "type": "mcq"|"short_answer", "difficulty": "easy
           }
           continue;
         } catch {
-          // fall through to demo mode for this context
+          // fall through to grounded synthesizer
         }
       }
     }
 
-    // Deterministic Demo Mode generator strictly grounded in deck statements (ZERO ML fallbacks)
+    // Deterministic university-style exam synthesizer (zero copyright/objectives/headings/ML junk)
     const allPagesForDoc = allDocsPages.get(ctx.documentId) ?? ctx.pages;
     const baseDiffIdx = difficulties.indexOf(ctx.startDifficulty);
+    const glossary = extractDeckGlossary(allPagesForDoc);
+    const allFacts = allPagesForDoc
+      .filter((p) => !isNonTestableSlide(p))
+      .flatMap((p) => extractTestableFacts(p));
 
     for (let i = 0; i < ctx.count; i++) {
       const page = pagesForContext[i % pagesForContext.length] ?? ctx.pages[0];
       if (!page) break;
-      const lines = extractAllSlideLines(page.content).filter(
-        (l) => l.length >= 22 && !/^Speaker Notes:/i.test(l)
-      );
-      const heading = deriveSlideHeading(page.content, page.pageNumber);
-      const chosen =
-        lines[i % Math.max(1, lines.length)] ??
-        page.content.replace(/\s+/g, " ").slice(0, 150);
-      const trimmedChosen = chosen.slice(0, 130).trim();
       const diff =
         difficulties[Math.min(2, Math.max(0, baseDiffIdx + (i % 3 === 2 ? 1 : 0)))];
-      const isShortAnswer = (results.length + 1) % 4 === 0;
-      const cite = formatCitation(page.pageNumber, sourceType);
 
-      if (isShortAnswer) {
-        const keywords = Array.from(new Set(tokenize(chosen))).slice(0, 5);
-        results.push({
-          documentId: ctx.documentId,
-          topicId: ctx.topicId,
-          topicName: ctx.topicName,
-          type: "short_answer",
-          difficulty: diff === "easy" ? "medium" : diff,
-          prompt: `In your own words, explain the key principle of "${ctx.topicName}" covered under "${heading}" ${cite}.`,
-          options: null,
-          correctAnswer: chosen,
-          rubric: `Answer should reference key concepts such as: ${keywords.join(", ")}.`,
-          explanation: `Reference answer from the uploaded material: ${chosen} ${cite}`,
-          pageNumber: page.pageNumber,
-        });
-      } else {
-        const distractors = buildDeckGroundedDistractors(
-          trimmedChosen,
-          allPagesForDoc,
-          page.pageNumber,
-          ctx.topicName
-        );
-        const options = deterministicShuffle(
-          [trimmedChosen, ...distractors],
-          page.pageNumber * 31 + results.length * 17
-        );
-        results.push({
-          documentId: ctx.documentId,
-          topicId: ctx.topicId,
-          topicName: ctx.topicName,
-          type: "mcq",
-          difficulty: diff,
-          prompt: `Which statement accurately reflects "${heading}" (${ctx.topicName}) according to the uploaded ${
-            sourceType === "pptx" ? "slides" : "notes"
-          }?`,
-          options,
-          correctAnswer: trimmedChosen,
-          rubric: null,
-          explanation: `Correct statement directly supported by ${cite}: "${trimmedChosen}" ${cite}`,
-          pageNumber: page.pageNumber,
-        });
-      }
+      const synthesized = synthesizeExamQuestion({
+        page,
+        allPages: allPagesForDoc,
+        topicName: ctx.topicName,
+        difficulty: diff,
+        sourceType,
+        questionIndex: results.length,
+        glossary,
+        allFacts,
+      });
+
+      results.push({
+        documentId: ctx.documentId,
+        topicId: ctx.topicId,
+        topicName: ctx.topicName,
+        ...synthesized,
+      });
     }
   }
 

@@ -1,0 +1,1323 @@
+{
+  "isp610-isp610-sow": [
+    {
+      "id": "isp610-sow-q1",
+      "pageNumber": 2,
+      "topicHint": "Course Assessment Weighting",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Comprehension",
+      "prompt": "A student earns 80% in Lab Test 1 (MongoDB), 70% in Lab Test 2 (RapidMiner), 85% in the Group Project, and 60% in the Written Test. Which assessment component contributes the largest absolute share to the student's final ISP610 grade?",
+      "options": [
+        "Group Project",
+        "Written Test (Final Assessment)",
+        "Lab Test 2 (RapidMiner)",
+        "Lab Test 1 (MongoDB)"
+      ],
+      "correctAnswer": "Group Project",
+      "rubric": null,
+      "explanation": "The Group Project carries the highest weighting at 40% of continuous assessment, ahead of the Written Test (30%), Lab Test 2 in RapidMiner (20%), and Lab Test 1 in MongoDB (10%), so 85% of 40% yields 34 points—the largest contribution [p. 2]."
+    },
+    {
+      "id": "isp610-sow-q2",
+      "pageNumber": 1,
+      "topicHint": "Weekly Lab Tool Alignment",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "During Weeks 1–6 of ISP610, students need to collect product listings directly from HTML web pages before analysing them. Which lab tool is scheduled specifically for this web-scraping task?",
+      "options": [
+        "MongoDB shell and document queries",
+        "Tableau Public visual dashboards",
+        "Python BeautifulSoup library",
+        "RapidMiner predictive modelling workflows"
+      ],
+      "correctAnswer": "Python BeautifulSoup library",
+      "rubric": null,
+      "explanation": "Under Chapter 2 (Unstructured Data) in Weeks 1–6, the syllabus pairs web scraping with a lab using Python BeautifulSoup, while MongoDB covers NoSQL manipulation, RapidMiner supports analytics/predictive modelling, and Tableau is used in Chapter 4 labs [p. 1]."
+    },
+    {
+      "id": "isp610-sow-q3",
+      "pageNumber": 1,
+      "topicHint": "Text Analytics Syllabus Scope",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Analysis",
+      "prompt": "Which of the following topics is NOT listed under Chapter 5 (Text Analytics) in the ISP610 Scheme of Work?",
+      "options": [
+        "Sentiment analysis and text classification",
+        "Term Frequency–Inverse Document Frequency (TF-IDF)",
+        "Relevance metrics and searching",
+        "NoSQL data manipulation with MongoDB"
+      ],
+      "correctAnswer": "NoSQL data manipulation with MongoDB",
+      "rubric": null,
+      "explanation": "Chapter 5 covers sentiment analysis, text classification, searching, TF-IDF, relevance metrics, and challenges; NoSQL data manipulation with MongoDB belongs to Chapter 2 (Unstructured Data) in Weeks 1–6 [p. 1]."
+    },
+    {
+      "id": "isp610-sow-q4",
+      "pageNumber": 2,
+      "topicHint": "Chapter 6 Emerging Technologies",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Comprehension",
+      "prompt": "As ISP610 concludes in Weeks 11–14, which pair of core concepts is introduced under Chapter 6 (Emerging Technologies)?",
+      "options": [
+        "Relational joins and SQL schema normalisation",
+        "MapReduce paradigm and the Hadoop ecosystem",
+        "Web scraping with BeautifulSoup and RSS parsing",
+        "Model evaluation curves and RapidMiner deployment"
+      ],
+      "correctAnswer": "MapReduce paradigm and the Hadoop ecosystem",
+      "rubric": null,
+      "explanation": "In Weeks 11–14, Chapter 6 (Emerging Technologies) specifically covers the MapReduce paradigm and the Hadoop ecosystem prior to the final Written Test (30%) [p. 2]."
+    },
+    {
+      "id": "isp610-sow-q5",
+      "pageNumber": 1,
+      "topicHint": "Progression from Data Storage to Modelling",
+      "type": "short_answer",
+      "difficulty": "medium",
+      "bloomLevel": "Evaluation",
+      "prompt": "Outline how the ISP610 Scheme of Work connects Chapter 2 (Unstructured Data) to Chapter 3 (Analytics Method) and Chapter 5 (Text Analytics), naming the primary lab tool assigned to each of these three chapters. [4 marks]",
+      "options": null,
+      "correctAnswer": "Chapter 2 (Unstructured Data) teaches students to gather and store non-relational data using MongoDB for NoSQL document databases and Python BeautifulSoup for web scraping. Chapter 3 (Analytics Method) then uses RapidMiner to apply analytics methods to business problems, evaluate models, and visualise model performance. Chapter 5 (Text Analytics) builds on unstructured text using RapidMiner for sentiment analysis, text classification, TF-IDF, searching, and relevance metrics, creating an end-to-end pipeline from raw data acquisition to analytical insight.",
+      "rubric": "1 mark: Correctly states Chapter 2 topics/labs (MongoDB and Python BeautifulSoup for NoSQL/web scraping); 1 mark: Correctly states Chapter 3 focus and lab tool (RapidMiner for analytics methods, model evaluation, performance visualisation); 1 mark: Correctly states Chapter 5 focus and lab tool (RapidMiner for text analytics, sentiment, classification, TF-IDF); 1 mark: Explains the logical pipeline linking data collection/storage to modelling and text insight.",
+      "explanation": "The SOW progresses from acquiring and modelling unstructured data (Chapter 2: MongoDB and BeautifulSoup) to applying and evaluating business analytics models (Chapter 3: RapidMiner), and finally analysing textual corpora with sentiment, classification, and TF-IDF (Chapter 5: RapidMiner) [p. 1]."
+    }
+  ],
+  "isp610-lesson-1-introduction-to-data-analytics": [
+    {
+      "id": "isp610-l1-q1",
+      "pageNumber": 4,
+      "topicHint": "Mixed Data Types in Operational Systems",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "A technical support centre logs ticket timestamps, machine types, and operating systems chosen from drop-down menus inside an RDBMS, while also linking free-form email descriptions and recorded voice call transcripts to each ticket. How are these data classified?",
+      "options": [
+        "Entirely structured data because they are linked to a relational database key",
+        "Exclusively quasi-structured data generated by automated system scripts",
+        "Purely unstructured data because email tickets contain free-form customer complaints",
+        "A mixture of structured menu fields with semi-structured or unstructured text and audio"
+      ],
+      "correctAnswer": "A mixture of structured menu fields with semi-structured or unstructured text and audio",
+      "rubric": null,
+      "explanation": "Real-world systems frequently mix data types: drop-down fields (date/time stamps, machine type, OS) are structured data, whereas free-form email logs, call descriptions, and audio transcripts are unstructured or semi-structured data associated with those records [p. 4]."
+    },
+    {
+      "id": "isp610-l1-q2",
+      "pageNumber": 13,
+      "topicHint": "Emerging Non-Traditional Data Sources",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Comprehension",
+      "prompt": "Which of the following is classified as data generated by non-traditional IT devices rather than broadband multimedia or medical imaging?",
+      "options": [
+        "RFID reader logs, GPS navigation data, and seismic readings",
+        "Genomic sequencing files and hospital MRI scans",
+        "User-uploaded photos on Facebook and YouTube videos",
+        "Mobile text messages exchanged across cellular networks"
+      ],
+      "correctAnswer": "RFID reader logs, GPS navigation data, and seismic readings",
+      "rubric": null,
+      "explanation": "Non-traditional IT devices include RFID readers, GPS navigation systems, and seismic processing tools, distinct from medical information (MRIs, genomic sequencing), broadband multimedia (Facebook/YouTube), and mobile texting [p. 13]."
+    },
+    {
+      "id": "isp610-l1-q3",
+      "pageNumber": 18,
+      "topicHint": "Data-Driven Competitive Advantage",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Comprehension",
+      "prompt": "According to Bain Research findings cited in the lecture, what distinguishes top-performing profit-making organisations when competing in the market?",
+      "options": [
+        "They rely primarily on executive intuition to avoid analysis delays",
+        "They outsource all operational data collection to external brokers",
+        "They base decisions on evidence from data and consequently decide faster",
+        "They restrict analytics strictly to retrospective quarterly financial audits"
+      ],
+      "correctAnswer": "They base decisions on evidence from data and consequently decide faster",
+      "rubric": null,
+      "explanation": "Bain Research notes that top-performing organisations make decisions based on what their data tells them; having a solid evidence base enables faster, better-informed decision-making and competitive advantage [p. 18]."
+    },
+    {
+      "id": "isp610-l1-q4",
+      "pageNumber": 20,
+      "topicHint": "Real-Time Customer Correlation in Airlines",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "An airline call centre detects an incoming caller's ID, cross-checks it against a just-delayed connecting flight, and flags a recent angry tweet from that passenger before the agent answers the phone. Which business outcome does this capability primarily demonstrate?",
+      "options": [
+        "Replacing customer service staff with automated billing reports",
+        "Correlating multi-source customer data to anticipate call intent and respond proactively",
+        "Reducing database storage size by archiving historical flight itineraries",
+        "Eliminating the need for caller ID routing for premium-status travellers"
+      ],
+      "correctAnswer": "Correlating multi-source customer data to anticipate call intent and respond proactively",
+      "rubric": null,
+      "explanation": "By correlating caller ID, booking status, and social media activity before the second ring, the airline predicts why the customer is calling and equips the representative to respond effectively—turning integrated data into competitive advantage [p. 20]."
+    },
+    {
+      "id": "isp610-l1-q5",
+      "pageNumber": 29,
+      "topicHint": "Business Data Analyst Skill Set",
+      "type": "mcq",
+      "difficulty": "hard",
+      "bloomLevel": "Analysis",
+      "prompt": "A data analyst builds a statistically rigorous churn model, but treats its results uncritically without questioning underlying assumptions or explaining its business value to sponsors. Which TWO traits from the recommended analytics skill set is this analyst failing to demonstrate?",
+      "options": [
+        "Sceptical critical review and communicative collaboration",
+        "Technical aptitude and quantitative modelling ability",
+        "Programming proficiency and database schema tuning",
+        "Creative graphic design and mathematical statistics"
+      ],
+      "correctAnswer": "Sceptical critical review and communicative collaboration",
+      "rubric": null,
+      "explanation": "Beyond quantitative and technical skills, effective data scientists must be sceptical—critically examining their own work rather than viewing it one-sidedly—and communicative & collaborative so they clearly articulate business value to project sponsors and stakeholders [p. 29]."
+    },
+    {
+      "id": "isp610-l1-q6",
+      "pageNumber": 22,
+      "topicHint": "Analytics vs Standard OLTP MIS Reporting",
+      "type": "short_answer",
+      "difficulty": "medium",
+      "bloomLevel": "Analysis",
+      "prompt": "Distinguish business data analytics from standard OLTP MIS reporting and identify three operational or strategic benefits it delivers to an organisation. [4 marks]",
+      "options": null,
+      "correctAnswer": "While standard OLTP MIS reporting summarises routine operational transactions, analytics applies advanced analytical techniques to large datasets to uncover hidden patterns, correlations, and deeper insights for process optimisation. Three benefits delivered include more accurate decision-making when facing problems, identification of new business opportunities, and improved outcomes such as smarter business moves, more efficient operations, higher profits, or happier customers.",
+      "rubric": "2 marks: Clearly distinguishes analytics (advanced techniques uncovering hidden patterns, correlations, and insights to optimise processes) from routine OLTP MIS reporting; 2 marks: Names any three valid benefits cited in the lecture (more accurate decisions, identifying new opportunities, smarter business moves, efficient operations, higher profits, happier customers).",
+      "explanation": "Analytics moves past standard OLTP MIS reporting by examining large datasets for hidden patterns and correlations, enabling more accurate decisions, new opportunities, more efficient operations, higher profits, and happier customers [p. 22]."
+    },
+    {
+      "id": "isp610-l1-q7",
+      "pageNumber": 30,
+      "topicHint": "Scoping Questions for Analytics Customers",
+      "type": "short_answer",
+      "difficulty": "easy",
+      "bloomLevel": "Application",
+      "prompt": "Before designing a predictive analytics solution for a retail client, you hold a kickoff scoping meeting. List four key questions or scoping dimensions from the lecture that you must clarify regarding the problem and how its scope might shift. [4 marks]",
+      "options": null,
+      "correctAnswer": "Key questions to clarify include: (1) What is the business problem you are trying to solve? and (2) What is your desired outcome? Additionally, you must verify whether the focus and scope of the problem would change if dimensions such as (3) time, people, risk, or resources change, or if (4) the size and attributes of the available data change.",
+      "rubric": "1 mark each for up to 4 distinct items: business problem being solved, desired outcome, and at least two scoping change dimensions (time, people, risk, resources, or size and attributes of data).",
+      "explanation": "Project scoping starts by asking what business problem is being solved, the desired outcome, and whether focus and scope shift under changes in time, people, risk, resources, or the size and attributes of data [p. 30]."
+    }
+  ],
+  "isp610-lesson-2-unstructured-data": [
+    {
+      "id": "isp610-l2-q1",
+      "pageNumber": 3,
+      "topicHint": "Meaning of Not Only SQL",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Comprehension",
+      "prompt": "Why is NoSQL accurately described as 'Not only SQL' rather than strictly prohibiting SQL syntax?",
+      "options": [
+        "Because every NoSQL engine stores tables strictly inside third normal form",
+        "Because NoSQL databases automatically convert all JSON files into MySQL rows",
+        "Because NoSQL systems require ANSI SQL joins for every read operation",
+        "Because some non-relational databases still support SQL-like query languages"
+      ],
+      "correctAnswer": "Because some non-relational databases still support SQL-like query languages",
+      "rubric": null,
+      "explanation": "NoSQL stores and retrieves data not modelled strictly in rows and columns, and the label 'Not only SQL' reflects that such databases may still support SQL-like query languages [p. 3]."
+    },
+    {
+      "id": "isp610-l2-q2",
+      "pageNumber": 5,
+      "topicHint": "SQL vs NoSQL Relationship Handling",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Analysis",
+      "prompt": "A startup's product catalogue evolves weekly, adding arbitrary nested attributes for different item categories. Which advantage of NoSQL over SQL directly addresses this requirement?",
+      "options": [
+        "Strict pre-defined schemas prevent unexpected product fields from being written",
+        "Dynamic, flexible schemas allow new properties to be added on the fly for nested data",
+        "Relationships require normalised foreign keys resolved through multi-table joins",
+        "Fixed column tables automatically compress inconsistent product descriptions"
+      ],
+      "correctAnswer": "Dynamic, flexible schemas allow new properties to be added on the fly for nested data",
+      "rubric": null,
+      "explanation": "Unlike SQL databases that enforce strict schemas and alter tables to add new columns, NoSQL offers dynamic/flexible schemas suited for semi-structured, complex, or nested data, allowing new properties to be added on the fly [p. 5]."
+    },
+    {
+      "id": "isp610-l2-q3",
+      "pageNumber": 16,
+      "topicHint": "Key-Value Basic Operations",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Application",
+      "prompt": "An application needs to retrieve cached session profiles for five specific user IDs in a single key-value store call. Which basic key-value operation fits this requirement?",
+      "options": [
+        "Get(key)",
+        "Put(key, value)",
+        "Multi-get(key1, key2, ..., keyN)",
+        "Delete(key)"
+      ],
+      "correctAnswer": "Multi-get(key1, key2, ..., keyN)",
+      "rubric": null,
+      "explanation": "In a key-value store, Get(key) fetches a single value, Put(key, value) writes a pair, Delete(key) removes an entry, and Multi-get(key1, key2, ..., keyN) returns the list of values associated with multiple keys [p. 16]."
+    },
+    {
+      "id": "isp610-l2-q4",
+      "pageNumber": 17,
+      "topicHint": "Column-Family vs Column-Store Systems",
+      "type": "mcq",
+      "difficulty": "hard",
+      "bloomLevel": "Analysis",
+      "prompt": "Which of the following is NOT an example of a column-family store as categorised in the lecture notes?",
+      "options": [
+        "Vertica",
+        "Google Bigtable",
+        "Apache HBase",
+        "Hypertable"
+      ],
+      "correctAnswer": "Vertica",
+      "rubric": null,
+      "explanation": "The notes divide Column/BigTable systems into column-family stores (Bigtable, HBase, Hypertable, Cassandra) and column-stores (Sybase IQ, C-store, Vertica, VectorWise, MonetDB, ParAccel, Infobright) [p. 17]."
+    },
+    {
+      "id": "isp610-l2-q5",
+      "pageNumber": 23,
+      "topicHint": "Document Database vs Key-Value Access",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Evaluation",
+      "prompt": "What key capability allows a document database (such as MongoDB or CouchDB) to support richer querying than a basic key-value store?",
+      "options": [
+        "It forces every value into an opaque binary BLOB accessible only via hash lookup",
+        "It forbids storing arrays or nested objects inside a single record",
+        "It embeds structured encoding (JSON, BSON, XML) and metadata so queries can target attributes directly",
+        "It requires relational foreign-key constraints before executing any API read"
+      ],
+      "correctAnswer": "It embeds structured encoding (JSON, BSON, XML) and metadata so queries can target attributes directly",
+      "rubric": null,
+      "explanation": "Whereas key-value stores require knowing the key to retrieve a value, document databases encode values in XML/JSON/BSON with embedded attribute metadata, allowing direct querying and editing based on document content [p. 23]."
+    },
+    {
+      "id": "isp610-l2-q6",
+      "pageNumber": 28,
+      "topicHint": "Schemaless Documents in One Collection",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "An e-commerce database stores `{_id: 1, \"ISBN\": \"978\", \"Title\": \"The Linux Command Line\"}` and `{_id: 2, \"ASIN\": \"B00J\", \"Item\": \"Cherry Barbeque Sauce\"}` inside the exact same collection. What property of document databases does this illustrate?",
+      "options": [
+        "Referential integrity enforcement across separate collections",
+        "Two-dimensional column-family partitioning across fixed row keys",
+        "Automatic schema migration converting ASIN fields into ISBN fields",
+        "Heterogeneous, schemaless storage allowing different schemas within one collection"
+      ],
+      "correctAnswer": "Heterogeneous, schemaless storage allowing different schemas within one collection",
+      "rubric": null,
+      "explanation": "Document databases are schemaless and allow documents with completely different sets of attributes (e.g., a book with ISBN/Title and a food item with ASIN/Item) to reside inside the same collection [p. 28]."
+    },
+    {
+      "id": "isp610-l2-q7",
+      "pageNumber": 27,
+      "topicHint": "Relational to Document DB Terminology",
+      "type": "short_answer",
+      "difficulty": "easy",
+      "bloomLevel": "Comprehension",
+      "prompt": "Map four core relational database concepts (Databases, Tables, Rows, Columns) to their equivalent terms in a NoSQL document database. [4 marks]",
+      "options": null,
+      "correctAnswer": "In a NoSQL document database, relational Databases correspond to Databases or Buckets; Tables correspond to Collections (or Type Signifiers); Rows correspond to Documents; and Columns correspond to Attributes or Names.",
+      "rubric": "1 mark each for accurate mapping: Databases -> Databases/Buckets; Tables -> Collections/Type Signifiers; Rows -> Documents; Columns -> Attributes/Names.",
+      "explanation": "The lecture maps relational concepts directly to document databases: Databases = Databases/Buckets, Tables = Collections/Type Signifiers, Rows = Documents, Columns = Attributes/Names, and Index = Index [p. 27]."
+    },
+    {
+      "id": "isp610-l2-q8",
+      "pageNumber": 31,
+      "topicHint": "Graph Databases for Relationship Queries",
+      "type": "short_answer",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "Briefly define the structural components of a graph database (such as Neo4j) and explain why it suits a social-network recommendation query like 'friends of Mary's friends who like pizza but have not visited Japan'. [4 marks]",
+      "options": null,
+      "correctAnswer": "A graph database represents data using nodes (entities such as people, foods, or places), edges (directed or named relationships connecting nodes), and properties attached to both nodes and edges. Because relationships and social connectivities are stored directly as edges between nodes, multi-hop recommendation queries—such as traversing Mary's friends, their friends, food preferences, and visited locations—can be expressed and traversed naturally without costly relational joins.",
+      "rubric": "2 marks: Identifies nodes, edges (representing relationships), and properties on both nodes and relationships; 2 marks: Explains how storing social connectivity directly as edges enables natural multi-hop recommendation queries without complex joins.",
+      "explanation": "Graph databases such as Neo4j model entities as nodes, relationships as edges, and store properties on both, making them well suited for social connectivity and multi-hop product or friend recommendations [p. 31]."
+    }
+  ],
+  "isp610-lesson-3-unstructured-data": [
+    {
+      "id": "isp610-l3-q1",
+      "pageNumber": 3,
+      "topicHint": "NoSQL vs Relational Data Modelling Drivers",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Analysis",
+      "prompt": "How does the core design philosophy of NoSQL data modelling fundamentally differ from traditional relational data modelling?",
+      "options": [
+        "NoSQL modelling starts with 'What answers do I have?', while relational modelling starts with 'What questions do I have?'",
+        "NoSQL modelling is driven by application-specific query patterns ('What questions do I have?'), whereas relational modelling is driven by available data structure ('What answers do I have?')",
+        "Both paradigms prohibit looking at application query workloads until after normalisation is complete",
+        "Relational modelling focuses exclusively on JSON nesting while NoSQL prioritises table normalisation"
+      ],
+      "correctAnswer": "NoSQL modelling is driven by application-specific query patterns ('What questions do I have?'), whereas relational modelling is driven by available data structure ('What answers do I have?')",
+      "rubric": null,
+      "explanation": "Relational modelling focuses on the structure of available data ('What answers do I have?'), while NoSQL data modelling starts from application-specific access patterns and queries to support ('What questions do I have?') [p. 3]."
+    },
+    {
+      "id": "isp610-l3-q2",
+      "pageNumber": 8,
+      "topicHint": "Referencing Documents Trade-offs",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Comprehension",
+      "prompt": "Which of the following is a direct trade-off when choosing to reference separate documents by key instead of embedding them inside one document?",
+      "options": [
+        "Read speed reaches its maximum in a single fetch, while updates must modify duplicated copies",
+        "Documents can no longer be cached or retrieved independently by the database engine",
+        "Document keys cannot be shared across different collections in the database",
+        "Write speed generally improves, but reading related data may require additional round trips to the server"
+      ],
+      "correctAnswer": "Write speed generally improves, but reading related data may require additional round trips to the server",
+      "rubric": null,
+      "explanation": "Referencing resembles relational normalisation: documents are cached, stored, and updated independently for faster writes, at the cost of extra server round trips when reading related records together [p. 8]."
+    },
+    {
+      "id": "isp610-l3-q3",
+      "pageNumber": 10,
+      "topicHint": "When to Reference Documents",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "A streaming platform models user accounts whose profiles rarely change, alongside an unbounded log of millions of playback events that are appended every second. Which modelling technique is most appropriate?",
+      "options": [
+        "Referencing documents because the relationship is unbounded 1-to-many with differing volatility",
+        "Embedding every playback event inside the user profile document",
+        "Storing both user accounts and events inside a single denormalised fixed-length array",
+        "Converting playback logs into a 1:1 embedded subdocument inside each billing address"
+      ],
+      "correctAnswer": "Referencing documents because the relationship is unbounded 1-to-many with differing volatility",
+      "rubric": null,
+      "explanation": "Referencing is beneficial for unbounded 1-to-many relationships, many-to-many relationships, and related data with differing volatility (speed of change/update) [p. 10]."
+    },
+    {
+      "id": "isp610-l3-q4",
+      "pageNumber": 17,
+      "topicHint": "Embedding Documents Performance Benefit",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Comprehension",
+      "prompt": "Why does embedding a child document directly as an attribute inside a parent document typically yield faster read performance?",
+      "options": [
+        "It splits the attributes across multiple independent collections to minimise payload size",
+        "It disables indexing so queries perform sequential full-disk scans",
+        "The database retrieves the entire complex document in a single piece without separate lookups or joins",
+        "It prevents applications from updating any attribute after initial insertion"
+      ],
+      "correctAnswer": "The database retrieves the entire complex document in a single piece without separate lookups or joins",
+      "rubric": null,
+      "explanation": "Embedding enables the database to cache, store, and retrieve the parent and embedded documents together as a single piece, eliminating separate document fetches and joins for better read speed [p. 17]."
+    },
+    {
+      "id": "isp610-l3-q5",
+      "pageNumber": 19,
+      "topicHint": "Scenarios Suited to Embedding",
+      "type": "mcq",
+      "difficulty": "hard",
+      "bloomLevel": "Analysis",
+      "prompt": "Which of the following conditions is NOT listed as advantageous for embedding one document inside another?",
+      "options": [
+        "Two data items are frequently queried together",
+        "One entity undergoes continuous rapid updates while the other rarely changes",
+        "One data item is dependent on the existence of the parent item",
+        "The entities share a 1:1 relationship and similar update volatility"
+      ],
+      "correctAnswer": "One entity undergoes continuous rapid updates while the other rarely changes",
+      "rubric": null,
+      "explanation": "Embedding suits data items often queried together, dependent items, 1:1 relationships, and similar volatility. Differing volatility favours referencing instead of embedding [p. 19]."
+    },
+    {
+      "id": "isp610-l3-q6",
+      "pageNumber": 26,
+      "topicHint": "Normalisation vs Denormalisation Trade-offs",
+      "type": "short_answer",
+      "difficulty": "medium",
+      "bloomLevel": "Evaluation",
+      "prompt": "Compare normalised and denormalised document modelling in terms of read performance, write/update overhead, and alignment with real-world application instances. [4 marks]",
+      "options": null,
+      "correctAnswer": "In a normalised (referenced) model, reading a complete view requires multiple reads across documents and does not align directly with single object instances, though it provides faster write speed because each piece of data is stored and updated in one place. Conversely, a denormalised (embedded/duplicated) model provides faster read speed by keeping summary or related data together in one document, but updating shared information requires updates in multiple places.",
+      "rubric": "2 marks: Explains normalised characteristics (multiple reads, doesn't align with instances, faster write speed); 2 marks: Explains denormalised characteristics (faster read speed, requires updates in multiple places).",
+      "explanation": "Normalisation trades extra reads and weaker instance alignment for faster writes, whereas denormalisation trades multi-place update overhead for faster read performance [p. 26]."
+    },
+    {
+      "id": "isp610-l3-q7",
+      "pageNumber": 27,
+      "topicHint": "Homogeneous vs Heterogeneous Collections",
+      "type": "short_answer",
+      "difficulty": "easy",
+      "bloomLevel": "Application",
+      "prompt": "A conference app tracks three entity types: Speaker, Session, and Room. Explain the query cost drawback of using homogeneous collections for these three types, and state how a heterogeneous collection differs. [4 marks]",
+      "options": null,
+      "correctAnswer": "With homogeneous collections, there is one separate collection per data type (one for Speaker, one for Session, and one for Room). The drawback is that retrieving data spanning all three entities requires issuing three separate queries over three different collections. A heterogeneous collection addresses this by storing multiple document types together inside a single collection so related entities can be queried more flexibly.",
+      "rubric": "2 marks: Defines homogeneous collections (one collection per data type: Speaker, Session, Room) and identifies the need for three different queries across three collections; 2 marks: Contrasts with heterogeneous collections storing multiple types within a single collection.",
+      "explanation": "Homogeneous collections dedicate one collection per type (Speaker, Session, Room), requiring three separate queries over three collections, whereas heterogeneous collections group multiple types into one collection [p. 27]."
+    }
+  ],
+  "isp610-lesson-4-unstructured-data": [
+    {
+      "id": "isp610-l4-q1",
+      "pageNumber": 3,
+      "topicHint": "Core Definition of Web Scraping",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Comprehension",
+      "prompt": "Which statement best defines web scraping (web harvesting / web data extraction) as practised in business data analytics?",
+      "options": [
+        "Automated or manual extraction of targeted website data into a local database or spreadsheet for analysis",
+        "Encrypting outbound HTTP requests so web browsers block third-party trackers",
+        "Redesigning a website's CSS layout using browser developer tools for accessibility",
+        "Running relational SQL backups exclusively between on-premises corporate servers"
+      ],
+      "correctAnswer": "Automated or manual extraction of targeted website data into a local database or spreadsheet for analysis",
+      "rubric": null,
+      "explanation": "Web scraping accesses web pages via HTTP or a browser (typically automated via bots or crawlers) to gather and copy specific data into a local database or spreadsheet for later retrieval or analysis [p. 3]."
+    },
+    {
+      "id": "isp610-l4-q2",
+      "pageNumber": 4,
+      "topicHint": "Two High-Level Web Scraping Steps",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Comprehension",
+      "prompt": "What is the correct sequence of the two core processes involved in web scraping?",
+      "options": [
+        "1) Clean missing CSV values, then 2) Upload HTML templates to a web host",
+        "1) Train a sentiment classifier, then 2) Compile the target site's backend code",
+        "1) Build a NoSQL index, then 2) Manually screenshot every browser window",
+        "1) Systematically find and download web pages, then 2) Extract targeted information from them"
+      ],
+      "correctAnswer": "1) Systematically find and download web pages, then 2) Extract targeted information from them",
+      "rubric": null,
+      "explanation": "Web scraping consists of two fundamental processes: first systematically locating and downloading target web pages, and second parsing those pages to extract the required information [p. 4]."
+    },
+    {
+      "id": "isp610-l4-q3",
+      "pageNumber": 5,
+      "topicHint": "Catalog of Web Scraping Techniques",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Analysis",
+      "prompt": "Which of the following is NOT listed as a web scraping technique in the lecture notes?",
+      "options": [
+        "HTML parsing and DOM parsing",
+        "Relational foreign-key normalisation and MapReduce shuffling",
+        "Text pattern matching and HTTP programming",
+        "Computer vision web-page analysis and semantic annotation recognising"
+      ],
+      "correctAnswer": "Relational foreign-key normalisation and MapReduce shuffling",
+      "rubric": null,
+      "explanation": "Listed web scraping techniques include human copy-and-paste, text pattern matching, HTTP programming, HTML parsing, DOM parsing, vertical aggregation, semantic annotation recognising, and computer vision web-page—not relational normalisation or MapReduce shuffling [p. 5]."
+    },
+    {
+      "id": "isp610-l4-q4",
+      "pageNumber": 13,
+      "topicHint": "Downloading and Parsing with urllib and BeautifulSoup",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "After running `uClient = uReq(my_url)` and `page_html = uClient.read()`, why do the lecture instructions warn students NOT to print `page_html` directly in the command prompt before parsing?",
+      "options": [
+        "Printing `page_html` permanently deletes the local BeautifulSoup installation",
+        "Calling `print()` automatically closes the HTTP server on the remote website",
+        "If the downloaded web page is very large, printing the raw HTML can crash the command prompt",
+        "`page_html` must remain encrypted until `uClient.close()` converts it to JSON"
+      ],
+      "correctAnswer": "If the downloaded web page is very large, printing the raw HTML can crash the command prompt",
+      "rubric": null,
+      "explanation": "Step 10 explicitly warns against viewing raw `page_html` immediately after `uClient.read()` because a huge web page can crash the command prompt; instead, close `uClient` and parse it using `soup(page_html, \"html.parser\")` [p. 13]."
+    },
+    {
+      "id": "isp610-l4-q5",
+      "pageNumber": 16,
+      "topicHint": "Filtering HTML Elements by Class in BeautifulSoup",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "In Chrome DevTools Inspect, you discover that each product card on a retail site lives inside `<div class=\"item-container\">`. Which BeautifulSoup call collects all matching product cards into a variable named `containers`?",
+      "options": [
+        "`containers = page_soup.findAll(\"div\", {\"class\": \"item-container\"})`",
+        "`containers = page_soup.body(\"item-container\", \"div\")`",
+        "`containers = uReq.select(\"div.item-container\")`",
+        "`containers = soup.close(\"class\", \"item-container\")`"
+      ],
+      "correctAnswer": "`containers = page_soup.findAll(\"div\", {\"class\": \"item-container\"})`",
+      "rubric": null,
+      "explanation": "Step 20 parses a specific HTML class into a list variable with `page_soup.findAll(\"div\", {\"class\": \"item-container\"})`, after which `len(containers)` verifies how many matching elements were found [p. 16]."
+    },
+    {
+      "id": "isp610-l4-q6",
+      "pageNumber": 17,
+      "topicHint": "Navigating Nested Tags and Attributes",
+      "type": "short_answer",
+      "difficulty": "hard",
+      "bloomLevel": "Application",
+      "prompt": "Given an HTML card `container` whose image brand title sits inside nested tags (`div -> div -> a -> img`) as `<img alt=\"EVGA\" class=\"lazy-img\" title=\"EVGA\">`, write the BeautifulSoup expression to extract the `title` attribute and describe the command you would run to inspect the first scraped container beforehand. [4 marks]",
+      "options": null,
+      "correctAnswer": "To inspect the first scraped element in the list and verify its nested HTML structure, run `containers[0]`. Once the tag path is confirmed, extract the image's title attribute using `container.div.div.a.img[\"title\"]` (which returns \"EVGA\"). Traversing dot-separated tag names locates the target `<img>` element, and bracket indexing reads its `title` attribute value.",
+      "rubric": "2 marks: Correctly uses `containers[0]` to inspect the first matched container; 2 marks: Writes the exact extraction expression `container.div.div.a.img[\"title\"]` and explains tag traversal plus attribute lookup.",
+      "explanation": "Step 22 inspects the first entry with `containers[0]`, and Step 23 traverses the nested tags and indexes the attribute using `container.div.div.a.img[\"title\"]` to retrieve \"EVGA\" [p. 17]."
+    },
+    {
+      "id": "isp610-l4-q7",
+      "pageNumber": 6,
+      "topicHint": "Choosing a Scraping Approach",
+      "type": "short_answer",
+      "difficulty": "easy",
+      "bloomLevel": "Comprehension",
+      "prompt": "Name the four popular ways to scrape or acquire web data introduced in the lesson, and explain what foundational step a manual scraper must perform before writing extraction code. [4 marks]",
+      "options": null,
+      "correctAnswer": "The four popular ways to collect web data are: (1) the Web Scraper Chrome extension, (2) Import.io, (3) Python's BeautifulSoup library, and (4) APIs. Before writing manual extraction code, a scraper must examine and understand the chosen web page's underlying structure (typically HTML tags and classes, e.g., via Chrome's Inspect tool) so the code targets the exact elements holding the required values.",
+      "rubric": "2 marks: Lists all four popular approaches (Web Scraper Chrome extension, Import.io, BeautifulSoup/Python, APIs); 2 marks: Explains that manual scraping requires understanding the web page's HTML structure before coding extraction rules.",
+      "explanation": "Popular options include the Web Scraper Chrome extension, Import.io, Python BeautifulSoup, and APIs [p. 6], building on inspecting the web page's HTML structure first."
+    }
+  ],
+  "isp610-lesson-5-analytics-methods": [
+    {
+      "id": "isp610-l5-q1",
+      "pageNumber": 5,
+      "topicHint": "Four Categories of Analytics",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Application",
+      "prompt": "A hospital analytics team recommends exact staffing schedules and treatment prioritisation rules for next week's emergency room surge. Which category of analytics does this represent?",
+      "options": [
+        "Descriptive analytics",
+        "Diagnostic analytics",
+        "Prescriptive analytics",
+        "Predictive analytics"
+      ],
+      "correctAnswer": "Prescriptive analytics",
+      "rubric": null,
+      "explanation": "Prescriptive analytics goes beyond reporting what is happening (descriptive), why it happened (diagnostic), or what might happen (predictive) to reveal what actions should be taken—typically via rules and recommendations [p. 5]."
+    },
+    {
+      "id": "isp610-l5-q2",
+      "pageNumber": 7,
+      "topicHint": "Predictive Analytics Business Example",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "A B2B software firm analyses CRM history, lead source, number of calls, emails, and social media interactions to score which incoming sales leads are most likely to convert next quarter. Which type of analytics is being applied?",
+      "options": [
+        "Diagnostic analytics, determining solely why last year's server crashed",
+        "Descriptive analytics, emailing static real-time inventory counts",
+        "Prescriptive analytics, enforcing mandatory employee expense limits",
+        "Predictive analytics, using historical patterns to forecast future outcomes"
+      ],
+      "correctAnswer": "Predictive analytics, using historical patterns to forecast future outcomes",
+      "rubric": null,
+      "explanation": "Predictive analytics identifies past patterns to forecast future outcomes—such as sales lead scoring across lead sources, communications, social media, and CRM records [p. 7]."
+    },
+    {
+      "id": "isp610-l5-q3",
+      "pageNumber": 13,
+      "topicHint": "CRISP-DM Data Understanding",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Comprehension",
+      "prompt": "During the CRISP-DM Data Understanding phase, why must analysts carefully inspect the strengths and limitations of historical corporate data?",
+      "options": [
+        "Because CRISP-DM prohibits transforming any raw data into tabular formats",
+        "Because historical data is often collected for a different original purpose and rarely matches the new business problem exactly",
+        "Because deployment must happen before analysts are allowed to inspect raw data files",
+        "Because business problems can only ever be solved by a single data mining algorithm"
+      ],
+      "correctAnswer": "Because historical data is often collected for a different original purpose and rarely matches the new business problem exactly",
+      "rubric": null,
+      "explanation": "In CRISP-DM Data Understanding, data is the raw material of the solution; historical data was rarely collected for the exact analytics question at hand, so understanding its strengths and limitations is vital [p. 13]."
+    },
+    {
+      "id": "isp610-l5-q4",
+      "pageNumber": 20,
+      "topicHint": "Classification vs Class Probability Estimation",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Analysis",
+      "prompt": "MegaTelCo wants to rank customers by their numerical likelihood of responding to a promotional offer (e.g., 0.80 vs 0.05) rather than simply outputting a hard 'will respond' / 'will not respond' label. Which task matches this requirement?",
+      "options": [
+        "Regression",
+        "Co-occurrence grouping",
+        "Clustering",
+        "Class probability estimation"
+      ],
+      "correctAnswer": "Class probability estimation",
+      "rubric": null,
+      "explanation": "While classification assigns an individual to a discrete class ('will respond' or 'will not respond'), class probability estimation outputs a score representing the probability that the individual belongs to each class [p. 20]."
+    },
+    {
+      "id": "isp610-l5-q5",
+      "pageNumber": 27,
+      "topicHint": "Co-occurrence Grouping / Market-Basket Analysis",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Application",
+      "prompt": "A supermarket analyses checkout receipts and discovers that shoppers who purchase pizza frequently buy instant noodles in the same transaction, prompting a cross-sell coupon. What analytical method is this?",
+      "options": [
+        "Co-occurrence grouping (market-basket analysis)",
+        "Profiling (behaviour description)",
+        "Regression estimation",
+        "Similarity matching for churn labels"
+      ],
+      "correctAnswer": "Co-occurrence grouping (market-basket analysis)",
+      "rubric": null,
+      "explanation": "Co-occurrence grouping—also called frequent itemset mining, association rule discovery, or market-basket analysis—identifies items that commonly appear together in transactions (e.g., people who bought X also bought Y) [p. 27]."
+    },
+    {
+      "id": "isp610-l5-q6",
+      "pageNumber": 29,
+      "topicHint": "Profiling for Anomaly and Fraud Detection",
+      "type": "mcq",
+      "difficulty": "hard",
+      "bloomLevel": "Analysis",
+      "prompt": "A credit card provider builds a baseline summary of a lecturer's typical monthly purchase pattern (roaming, average airtime, spending categories) so it can flag a sudden mismatch as potential fraud. Which method is being used?",
+      "options": [
+        "Supervised regression",
+        "Co-occurrence grouping",
+        "Profiling (behaviour description)",
+        "Holdout evaluation"
+      ],
+      "correctAnswer": "Profiling (behaviour description)",
+      "rubric": null,
+      "explanation": "Profiling characterises the typical behaviour of an individual, group, or population—for example, complex usage averages—enabling anomaly or fraud alerts when activity fails to match the profile [p. 29]."
+    },
+    {
+      "id": "isp610-l5-q7",
+      "pageNumber": 17,
+      "topicHint": "CRISP-DM Iterative Cycle",
+      "type": "short_answer",
+      "difficulty": "medium",
+      "bloomLevel": "Comprehension",
+      "prompt": "Briefly trace the six phases of CRISP-DM in order and explain why the Deployment phase can loop back to the Business Understanding phase. [4 marks]",
+      "options": null,
+      "correctAnswer": "The six CRISP-DM phases are: (1) Business Understanding, (2) Data Understanding, (3) Data Preparation, (4) Modelling, (5) Evaluation, and (6) Deployment. Deployment puts the validated model into real operational use to realise return on investment. Observations gathered after deployment often reveal new business nuances, changing conditions, or performance gaps, triggering an iteration back to Business Understanding so the problem framing and model can be improved and refined.",
+      "rubric": "2 marks: Lists all six CRISP-DM phases in the correct order; 2 marks: Explains that Deployment puts the model into real use for ROI and that real-world observations may require iterating back to Business Understanding for refinement.",
+      "explanation": "CRISP-DM is iterative: after Business Understanding, Data Understanding, Data Preparation, Modelling, Evaluation, and Deployment, real-world observations from Deployment may loop back to Business Understanding for improvements and refinements [p. 17]."
+    },
+    {
+      "id": "isp610-l5-q8",
+      "pageNumber": 35,
+      "topicHint": "Classification vs Regression Selection",
+      "type": "short_answer",
+      "difficulty": "medium",
+      "bloomLevel": "Evaluation",
+      "prompt": "Classify each of the following MegaTelCo questions as either **classification** or **regression**, and state whether supervised learning requires labelled target data: (a) 'Which service package (S1, S2, or none) will a customer purchase if given incentive X?' (b) 'How much will this customer use the service?' [4 marks]",
+      "options": null,
+      "correctAnswer": "(a) Predicting which discrete service package (S1, S2, or none) a customer will purchase is a **classification** task because the target is categorical. (b) Predicting how much a customer will use the service is a **regression** task because the target is a continuous numerical value. Both are **supervised** methods and therefore require historical **labelled data** on the target variable to train the model.",
+      "rubric": "1 mark: Identifies (a) as classification with brief justification (categorical class target); 1 mark: Identifies (b) as regression with brief justification (numerical quantity target); 2 marks: Correctly states both are supervised methods requiring labelled target data.",
+      "explanation": "Discrete class targets such as choosing S1, S2, or none require classification, whereas numerical quantities such as usage volume require regression—both supervised tasks requiring labelled target data [p. 35]."
+    }
+  ],
+  "isp610-lesson-6-analytics-methods": [
+    {
+      "id": "isp610-l6-q1",
+      "pageNumber": 3,
+      "topicHint": "Confusion Matrix Errors (Type I vs Type II)",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "A medical screening classifier predicts that a healthy patient DOES have a serious disease. In the confusion matrix, how is this error classified?",
+      "options": [
+        "True Positive (TP)",
+        "False Positive (FP) — Type I error",
+        "False Negative (FN) — Type II error",
+        "True Negative (TN)"
+      ],
+      "correctAnswer": "False Positive (FP) — Type I error",
+      "rubric": null,
+      "explanation": "A False Positive (Type I error) occurs when the model predicts 'yes' (disease present) for an instance whose actual class is 'no' (healthy), whereas a False Negative (Type II error) misses an actual positive [p. 3]."
+    },
+    {
+      "id": "isp610-l6-q2",
+      "pageNumber": 4,
+      "topicHint": "Calculating Metrics from a Confusion Matrix",
+      "type": "mcq",
+      "difficulty": "hard",
+      "bloomLevel": "Application",
+      "prompt": "Given a test confusion matrix with TP = 100, TN = 50, FP = 10, and FN = 5 (total = 165), what are the classifier's **Specificity** and **Precision**, respectively?",
+      "options": [
+        "Specificity = 0.83; Precision = 0.91",
+        "Specificity = 0.95; Precision = 0.83",
+        "Specificity = 0.91; Precision = 0.95",
+        "Specificity = 0.17; Precision = 0.64"
+      ],
+      "correctAnswer": "Specificity = 0.83; Precision = 0.91",
+      "rubric": null,
+      "explanation": "Specificity = TN / actual no = 50 / (50 + 10) = 50 / 60 ≈ 0.83. Precision = TP / predicted yes = 100 / (100 + 10) = 100 / 110 ≈ 0.91. (Recall/Sensitivity is 100/105 ≈ 0.95, and Prevalence is 105/165 ≈ 0.64) [p. 4]."
+    },
+    {
+      "id": "isp610-l6-q3",
+      "pageNumber": 8,
+      "topicHint": "Gaming Single Evaluation Metrics",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Analysis",
+      "prompt": "A student builds a trivial spam filter that labels **every single incoming email** as 'spam'. What happens to its Sensitivity (Recall) and Specificity?",
+      "options": [
+        "Sensitivity = 0% and Specificity = 100%",
+        "Both Sensitivity and Precision reach 100%",
+        "Both Sensitivity and Specificity stabilise at 50%",
+        "Sensitivity = 100% and Specificity = 0%"
+      ],
+      "correctAnswer": "Sensitivity = 100% and Specificity = 0%",
+      "rubric": null,
+      "explanation": "Always predicting 'positive' cheats Sensitivity/Recall up to 100% because no positive is missed, but Specificity collapses to 0% because every negative case triggers a false alarm—which is why paired metrics must be checked together [p. 8]."
+    },
+    {
+      "id": "isp610-l6-q4",
+      "pageNumber": 11,
+      "topicHint": "Cross-Validation Variants",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Comprehension",
+      "prompt": "When evaluating a classifier on an imbalanced dataset using k-fold cross-validation, why is **stratified cross-validation** preferred over plain random partitioning?",
+      "options": [
+        "It leaves only a single sample out for training in every iteration",
+        "It ensures each fold preserves approximately the same class distribution as the original dataset",
+        "It allows training tuples to be reused inside the test set for higher accuracy",
+        "It eliminates the need to measure accuracy more than once"
+      ],
+      "correctAnswer": "It ensures each fold preserves approximately the same class distribution as the original dataset",
+      "rubric": null,
+      "explanation": "Stratified cross-validation constructs folds so that the proportion of each class inside every fold approximately matches the initial dataset, preventing skewed test folds [p. 11]."
+    },
+    {
+      "id": "isp610-l6-q5",
+      "pageNumber": 12,
+      "topicHint": "ROC Curve Interpretation",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Evaluation",
+      "prompt": "Two classifiers are compared on an ROC plot (True Positive Rate on the vertical axis, False Positive Rate on the horizontal axis). Model 1 bows sharply toward the top-left corner, whereas Model 2 tracks close to the diagonal line. Which conclusion is accurate?",
+      "options": [
+        "Model 2 is better because its area under the curve (AUC) is close to 0.5",
+        "Both models perform identically because ROC curves ignore false positive rates",
+        "Model 1 is better because its higher AUC indicates stronger accuracy than Model 2's near-random performance",
+        "A model with perfect classification accuracy lies directly on the diagonal line with area 0.0"
+      ],
+      "correctAnswer": "Model 1 is better because its higher AUC indicates stronger accuracy than Model 2's near-random performance",
+      "rubric": null,
+      "explanation": "ROC curves plot TPR against FPR. An area under the curve (AUC) closer to 1.0 indicates stronger accuracy (Model 1), whereas curves approaching the diagonal line (AUC ≈ 0.5) reflect weaker, near-random classifiers [p. 12]."
+    },
+    {
+      "id": "isp610-l6-q6",
+      "pageNumber": 9,
+      "topicHint": "Class Imbalance Problem in Fraud/Medical Data",
+      "type": "short_answer",
+      "difficulty": "hard",
+      "bloomLevel": "Evaluation",
+      "prompt": "In rare-event problems such as fraud detection or cancer screening (class imbalance), explain why high overall accuracy alone can be dangerously misleading, and state which two recognition metrics should be examined instead. [4 marks]",
+      "options": null,
+      "correctAnswer": "In class-imbalanced datasets, the negative class forms a significant majority while the positive class (e.g., fraud or cancer) is rare. A classifier can achieve very high overall accuracy simply by predicting almost everything as negative, masking poor detection of the rare positive cases that actually matter most. Instead of relying solely on accuracy, analysts should examine **Sensitivity** (True Positive recognition rate / Recall) to measure how well positives are caught, alongside **Specificity** (True Negative recognition rate) to measure how well false alarms are avoided.",
+      "rubric": "2 marks: Explains the class imbalance effect (majority negative class dominates overall accuracy, masking failure to detect rare positives); 2 marks: Correctly names and defines Sensitivity (True Positive recognition rate) and Specificity (True Negative recognition rate).",
+      "explanation": "Class imbalance occurs in rare-class domains like fraud or medical screening where the negative class dominates; evaluating Sensitivity (true positive rate) and Specificity (true negative rate) exposes weak minority-class detection hidden behind high accuracy [p. 9]."
+    },
+    {
+      "id": "isp610-l6-q7",
+      "pageNumber": 11,
+      "topicHint": "Holdout vs k-Fold Cross-Validation",
+      "type": "short_answer",
+      "difficulty": "medium",
+      "bloomLevel": "Analysis",
+      "prompt": "Contrast the **holdout method** with **10-fold cross-validation** and **leave-one-out** evaluation for estimating classifier accuracy. [4 marks]",
+      "options": null,
+      "correctAnswer": "In the **holdout method**, the dataset is randomly split once into two independent sets—typically 2/3 as a training set for model construction and 1/3 as a test set for accuracy estimation. In **10-fold cross-validation**, data is partitioned into 10 mutually exclusive, roughly equal subsets (D1..D10); across 10 iterations, each subset serves once as the test set while the remaining 9 train the model. **Leave-one-out** is a special case of k-fold where k equals the total number of tuples, leaving just one sample out per iteration for testing—especially useful for small datasets.",
+      "rubric": "1.5 marks: Describes holdout (random split into independent training e.g. 2/3 and test e.g. 1/3); 1.5 marks: Describes 10-fold cross-validation (10 mutually exclusive equal folds, iterative testing on Di); 1 mark: Describes leave-one-out (k = number of tuples, suited for small datasets).",
+      "explanation": "Holdout performs a single train/test split (e.g., 2/3 vs 1/3), k-fold cross-validation (commonly k=10) rotates every fold as the test set, and leave-one-out sets k equal to the number of tuples for small datasets [p. 11]."
+    }
+  ],
+  "isp610-lesson-7-analytics-methods": [
+    {
+      "id": "isp610-l7-q1",
+      "pageNumber": 5,
+      "topicHint": "Form vs Function in Data Visualisation",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Comprehension",
+      "prompt": "According to the lesson, why is effective data visualisation described as a 'delicate balancing act between form and function'?",
+      "options": [
+        "A visually stunning chart can still fail to convey the right message, while a plain chart may be overlooked despite strong analysis",
+        "Visualisations should prioritise decorative colours even when underlying numbers are inaccurate",
+        "Only three-dimensional pie charts successfully communicate insights from big data",
+        "Data storytelling eliminates the need for accurate quantitative analysis"
+      ],
+      "correctAnswer": "A visually stunning chart can still fail to convey the right message, while a plain chart may be overlooked despite strong analysis",
+      "rubric": null,
+      "explanation": "Effective visualisation balances form and function: a plain chart can be too boring to attract attention, while an ornate visual can utterly fail at communicating the message—data and visuals must work together [p. 5]."
+    },
+    {
+      "id": "isp610-l7-q2",
+      "pageNumber": 9,
+      "topicHint": "Treemaps for Hierarchical Data",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "A retail CFO wants a compact view showing how total revenue breaks down hierarchically across regions, store formats, and product departments using nested rectangles sized by sales and coloured by profit margin. Which chart fits best?",
+      "options": [
+        "Gantt chart",
+        "Histogram",
+        "Treemap",
+        "Word cloud"
+      ],
+      "correctAnswer": "Treemap",
+      "rubric": null,
+      "explanation": "Treemaps compactly display hierarchical and part-to-whole relationships as nested rectangles sized proportionately to a chosen measure, using colour to represent additional dimensions or heat-map spectrums [p. 9]."
+    },
+    {
+      "id": "isp610-l7-q3",
+      "pageNumber": 13,
+      "topicHint": "Histograms for Variable Distributions",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Application",
+      "prompt": "A marketing analyst wants to see the overall distribution of customer spending amounts across a demographic segment by plotting how frequently values fall into spending ranges. Which visualisation type should be selected?",
+      "options": [
+        "Gantt chart",
+        "Cartogram",
+        "Network graph",
+        "Histogram"
+      ],
+      "correctAnswer": "Histogram",
+      "rubric": null,
+      "explanation": "Histograms plot the number of occurrences of a variable across bins in bar-chart form, providing an overview of the entire distribution—for instance, tallying spending ranges within a customer demographic [p. 13]."
+    },
+    {
+      "id": "isp610-l7-q4",
+      "pageNumber": 16,
+      "topicHint": "Box Plot Components",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Analysis",
+      "prompt": "Which of the following summary features is NOT highlighted by a standard box plot (box-and-whisker plot)?",
+      "options": [
+        "First quartile and third quartile",
+        "Start and end dates of sequential project tasks",
+        "Median value",
+        "Whiskers and outliers"
+      ],
+      "correctAnswer": "Start and end dates of sequential project tasks",
+      "rubric": null,
+      "explanation": "Box plots highlight the first quartile, median, third quartile, whiskers, and outliers to compare variations across distributions; project task start/end timelines belong to Gantt charts [p. 16]."
+    },
+    {
+      "id": "isp610-l7-q5",
+      "pageNumber": 19,
+      "topicHint": "Gantt Charts for Project Timelines",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Application",
+      "prompt": "A software release manager wants stakeholders to see immediately when beta testing, security audit, and final launch begin and end relative to one another on a single timeline. Which visualisation should they build?",
+      "options": [
+        "Box-and-whisker plot",
+        "Treemap",
+        "Word cloud",
+        "Gantt chart"
+      ],
+      "correctAnswer": "Gantt chart",
+      "rubric": null,
+      "explanation": "Gantt charts display project timelines and stages (such as ensuring beta precedes product release) so viewers immediately see how task start and end dates relate without cross-checking multiple sheets [p. 19]."
+    },
+    {
+      "id": "isp610-l7-q6",
+      "pageNumber": 22,
+      "topicHint": "Word Cloud Strengths and Limitation",
+      "type": "short_answer",
+      "difficulty": "medium",
+      "bloomLevel": "Evaluation",
+      "prompt": "Describe how a word cloud visually encodes text data, state one strength for dashboard engagement, and identify its main analytical limitation. [4 marks]",
+      "options": null,
+      "correctAnswer": "A word cloud behaves like a bubble chart for text: individual words are packed into a designated space and sized according to a numerical measure (such as term frequency). Its strength is adding visual impact to a dashboard that draws attention and encourages stakeholders to engage with the data. However, its main limitation is that it is not well suited for accurate quantitative interpretation compared with structured charts.",
+      "rubric": "1.5 marks: Explains encoding (words packed in space and sized by a numerical measure); 1.25 marks: States engagement/visual impact strength; 1.25 marks: States limitation (not the best for accurate interpretation).",
+      "explanation": "Word clouds size packed words by a numerical measure; while they boost dashboard impact and engagement, they are not ideal for accurate interpretation [p. 22]."
+    },
+    {
+      "id": "isp610-l7-q7",
+      "pageNumber": 4,
+      "topicHint": "Cognitive Value of Visualisation vs Spreadsheets",
+      "type": "short_answer",
+      "difficulty": "easy",
+      "bloomLevel": "Comprehension",
+      "prompt": "Explain why a well-designed data visualisation communicates trends and outliers faster than inspecting a large raw spreadsheet, citing how human visual perception works. [4 marks]",
+      "options": null,
+      "correctAnswer": "Human eyes are naturally drawn to visual cues such as colours, shapes, and patterns—allowing us to distinguish red from blue or squares from circles almost effortlessly. Because we quickly internalise what we see, visualisations act as storytelling with a purpose that immediately exposes trends and outliers hidden inside massive spreadsheets of raw numbers.",
+      "rubric": "2 marks: References human visual perception (attraction to colours, shapes, patterns) and fast internalisation; 2 marks: Contrasts revealing trends and outliers visually with staring at massive raw spreadsheets.",
+      "explanation": "Because human eyes rapidly process colour, shape, and pattern differences, charts turn raw spreadsheets into visual storytelling that reveals trends and outliers almost immediately [p. 4]."
+    }
+  ],
+  "isp610-lesson-9-natural-language-processing": [
+    {
+      "id": "isp610-l9-q1",
+      "pageNumber": 3,
+      "topicHint": "Scope of Natural Language",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Comprehension",
+      "prompt": "Which of the following is NOT considered natural language under the definition presented in Lesson 9?",
+      "options": [
+        "Programming languages such as Python and C++",
+        "Informal SMS text messages such as 'c u 2nite'",
+        "Short social media posts written on Twitter",
+        "Everyday spoken languages such as Malay, English, and Tamil"
+      ],
+      "correctAnswer": "Programming languages such as Python and C++",
+      "rubric": null,
+      "explanation": "Natural language covers everyday human communication—including English, Chinese, Tamil, Espanol, Malay, tweets, and abbreviated text messages—explicitly excluding artificial computer languages like Python and C++ [p. 3]."
+    },
+    {
+      "id": "isp610-l9-q2",
+      "pageNumber": 4,
+      "topicHint": "Evolution of Natural Language",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Comprehension",
+      "prompt": "Why does natural language evolution (e.g., new terms like 'selfie', archaic words like 'thou', shifting meanings like 'learn') create ongoing challenges for NLP systems?",
+      "options": [
+        "Because human languages permanently freeze their grammar rules once dictionaries are printed",
+        "Because NLP only analyses static numerical spreadsheets that never change",
+        "Because computational vocabularies and rules must adapt as words enter, fade, change meaning, or shift grammar over time",
+        "Because programming compilers automatically translate obsolete English words"
+      ],
+      "correctAnswer": "Because computational vocabularies and rules must adapt as words enter, fade, change meaning, or shift grammar over time",
+      "rubric": null,
+      "explanation": "Natural languages constantly evolve—adding new words ('google', 'selfie'), retiring old ones ('thou'), altering word meanings ('learn' once meant 'teach'), and shifting grammatical rules such as verb position [p. 4]."
+    },
+    {
+      "id": "isp610-l9-q3",
+      "pageNumber": 10,
+      "topicHint": "Morphological Analysis (Free vs Bound Morphemes)",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "Breaking the word **'unhappiness'** into `un-`, `happy`, and `-ness` during morphological analysis, how are these three morphemes classified?",
+      "options": [
+        "All three are free morphemes because each conveys meaning independently",
+        "`happy` is a free morpheme, while `un-` and `-ness` are bound morphemes that must attach to a word",
+        "`un-` and `-ness` are free morphemes, while `happy` is a bound morpheme",
+        "Only `-ness` is a morpheme because prefixes and roots belong to syntactic analysis"
+      ],
+      "correctAnswer": "`happy` is a free morpheme, while `un-` and `-ness` are bound morphemes that must attach to a word",
+      "rubric": null,
+      "explanation": "In 'unhappiness', 'happy' can stand alone as a word (free morpheme), whereas 'un-' ('not') and '-ness' ('state or condition') are bound morphemes that cannot appear independently in a sentence [p. 10]."
+    },
+    {
+      "id": "isp610-l9-q4",
+      "pageNumber": 13,
+      "topicHint": "Semantic vs Syntactic Validity",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Analysis",
+      "prompt": "Why does an NLP pipeline reject the grammatically structured sentence 'you have a colorless green ideas...' during **semantic analysis**?",
+      "options": [
+        "Individual word meanings conflict logically—something cannot be simultaneously 'colorless' and 'green'",
+        "The sentence lacks a noun phrase and verb phrase in its syntax tree",
+        "The words cannot be pronounced by a speech synthesiser",
+        "It references a pronoun whose antecedent appeared in a previous sentence"
+      ],
+      "correctAnswer": "Individual word meanings conflict logically—something cannot be simultaneously 'colorless' and 'green'",
+      "rubric": null,
+      "explanation": "Semantic analysis checks the meaning of language using dictionary/word definitions; 'colorless green ideas' is rejected semantically because 'colorless' and 'green' contradict each other [p. 13]."
+    },
+    {
+      "id": "isp610-l9-q5",
+      "pageNumber": 14,
+      "topicHint": "Discourse Integration Across Sentences",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "Consider the two sentences: 'Bill had a red balloon. John wanted **it**.' Which NLP stage resolves that **'it'** refers to the red balloon mentioned in the preceding sentence?",
+      "options": [
+        "Phonetics and Phonology",
+        "Morphological Analysis",
+        "Lexical Analysis",
+        "Discourse Integration"
+      ],
+      "correctAnswer": "Discourse Integration",
+      "rubric": null,
+      "explanation": "Discourse integration determines how a sentence's meaning depends on the sentence immediately preceding it—resolving references like 'it' back to 'a red balloon' [p. 14]."
+    },
+    {
+      "id": "isp610-l9-q6",
+      "pageNumber": 15,
+      "topicHint": "Pragmatic Analysis vs Literal Meaning",
+      "type": "short_answer",
+      "difficulty": "medium",
+      "bloomLevel": "Analysis",
+      "prompt": "Explain what **pragmatic analysis** adds beyond semantic analysis, illustrating your answer with the lecture example *'Do you know what time it is?'* [4 marks]",
+      "options": null,
+      "correctAnswer": "While semantic analysis derives the literal meaning of words and sentences, pragmatic analysis interprets text and dialogue using **external common-sense knowledge** and context to infer the speaker's true intent and expected action. For example, asking *'Do you know what time it is?'* is not literally requesting a clock reading; pragmatically, it may convey impatience or a reminder (e.g., that someone is late) and prompts the listener to realise what action they should take.",
+      "rubric": "2 marks: Contrasts pragmatic analysis (uses external common-sense/contextual knowledge to infer intent in dialogue) with literal meaning; 2 marks: Correctly explains why 'Do you know what time it is?' is not merely asking for the time, highlighting expected response/action.",
+      "explanation": "Pragmatic analysis derives understanding from external common-sense context so systems grasp real-world intent—recognising that 'Do you know what time it is?' signals more than a literal clock query [p. 15]."
+    },
+    {
+      "id": "isp610-l9-q7",
+      "pageNumber": 17,
+      "topicHint": "Ambiguity in Natural Language",
+      "type": "short_answer",
+      "difficulty": "hard",
+      "bloomLevel": "Evaluation",
+      "prompt": "Define **ambiguity** in NLP and provide **two distinct interpretations** for each of these lecture examples: (a) *'The chicken is ready to eat.'* (b) *'There was not a single man at the party.'* [4 marks]",
+      "options": null,
+      "correctAnswer": "Ambiguity occurs when a word, phrase, or sentence can carry more than one meaning or interpretation, making computational comprehension difficult. (a) *'The chicken is ready to eat'* can mean either (i) the live bird is hungry and ready to be fed, or (ii) the cooked chicken dish is ready to be consumed as food. (b) *'There was not a single man at the party'* can mean either (i) there were no unmarried men (bachelors) present, or (ii) there were no men at the party at all.",
+      "rubric": "1 mark: Defines ambiguity (more than one meaning/interpretation); 1.5 marks: Gives both valid interpretations for 'The chicken is ready to eat'; 1.5 marks: Gives both valid interpretations for 'There was not a single man at the party'.",
+      "explanation": "Natural language expressions frequently have multiple valid interpretations—illustrated by 'The chicken is ready to eat' (bird vs food) and 'not a single man' (bachelors vs men altogether) [p. 17]."
+    }
+  ],
+  "isp610-lesson-10-11-12-text-analytics": [
+    {
+      "id": "isp610-l10-q1",
+      "pageNumber": 3,
+      "topicHint": "High Dimensionality in Text Analysis",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Comprehension",
+      "prompt": "Why does the lecture highlight **high dimensionality** as the primary challenge in text analysis, using Dr. Seuss's *Green Eggs and Ham* as an example?",
+      "options": [
+        "Text documents can only be stored as 3D graphical meshes inside relational tables",
+        "Every unique word in a document forms a separate dimension, so even a 50-unique-word book creates 50 dimensions",
+        "Text corpora contain strictly numeric timestamps rather than words",
+        "Removing punctuation always doubles the number of dimensions inside a corpus"
+      ],
+      "correctAnswer": "Every unique word in a document forms a separate dimension, so even a 50-unique-word book creates 50 dimensions",
+      "rubric": null,
+      "explanation": "In text analysis, every possible word represents its own dimension; thus even Dr. Seuss's simple book *Green Eggs and Ham* (with only 50 distinct words) produces a 50-dimensional space—compounded by text being unstructured [p. 3]."
+    },
+    {
+      "id": "isp610-l10-q2",
+      "pageNumber": 10,
+      "topicHint": "Regular Expression Pattern Matching",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "An analyst monitors product review feeds using regular expressions. Which expression correctly matches **only** lines ending with the company name `Acme`?",
+      "options": [
+        "`^Acme`",
+        "`A[c|m]e*`",
+        "`Acme$`",
+        "`*Acme^`"
+      ],
+      "correctAnswer": "`Acme$`",
+      "rubric": null,
+      "explanation": "In regex syntax shown in the lecture, `^` anchors to the start of a string, `|` expresses 'or', `*` acts as a wildcard, and `$` anchors to the end of a string—so `Acme$` matches lines ending with 'Acme' [p. 10]."
+    },
+    {
+      "id": "isp610-l10-q3",
+      "pageNumber": 13,
+      "topicHint": "Reducing Text Dimensionality",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Application",
+      "prompt": "Which pair of preprocessing techniques directly reduces the high dimensionality of a bag-of-words representation?",
+      "options": [
+        "Removing stop words (e.g., 'the', 'a') and applying stemming to reduce words to root forms",
+        "Adding full HTML tags and duplicating punctuation marks",
+        "Converting every review into an unindexed raw XML stream",
+        "Replacing single words with full-sentence audio transcripts"
+      ],
+      "correctAnswer": "Removing stop words (e.g., 'the', 'a') and applying stemming to reduce words to root forms",
+      "rubric": null,
+      "explanation": "Removing frequent stop words ('the', 'a') and applying stemming (reducing inflected/derived forms to their base stem/root) both shrink the vocabulary size and reduce dimensionality [p. 13]."
+    },
+    {
+      "id": "isp610-l10-q4",
+      "pageNumber": 18,
+      "topicHint": "Corpus Drift and Classifier Retraining",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Analysis",
+      "prompt": "A company deployed a review classifier two years ago without updating it, and accuracy has steadily declined despite using the exact same algorithm. What corpus-level challenge explains this drop?",
+      "options": [
+        "Reverse indexing permanently deletes old documents after twelve months",
+        "Bag-of-words vectors automatically convert negative terms into neutral polarity over time",
+        "A corpus changes continuously as new documents arrive and word distributions shift, degrading outdated classifiers",
+        "Naïve Bayes can only classify documents written before the year the model was compiled"
+      ],
+      "correctAnswer": "A corpus changes continuously as new documents arrive and word distributions shift, degrading outdated classifiers",
+      "rubric": null,
+      "explanation": "Because documents are relevant within a specific corpus and word distributions evolve over time (e.g., spam filters or product reviews), classifiers must be retrained when the corpus changes to stay effective [p. 18]."
+    },
+    {
+      "id": "isp610-l10-q5",
+      "pageNumber": 22,
+      "topicHint": "Topic Tagging Heuristic Rules",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Evaluation",
+      "prompt": "Which of the following statements is **consistent** with the topic-tagging rules given for sorting multi-product reviews?",
+      "options": [
+        "A forum post is always more likely to focus strictly on one product than a short tweet",
+        "Frequency of product mentions never provides evidence of relevance",
+        "Mentioning a product anywhere inside body text guarantees it is the sole review subject",
+        "If a product appears in the review title, the review is likely to be about that product"
+      ],
+      "correctAnswer": "If a product appears in the review title, the review is likely to be about that product",
+      "rubric": null,
+      "explanation": "Topic-tagging rules note that title mentions strongly indicate the target product, body mentions may be incidental comparisons, tweets are more likely about one product than forum posts, and higher mention frequency indicates relevance [p. 22]."
+    },
+    {
+      "id": "isp610-l10-q6",
+      "pageNumber": 30,
+      "topicHint": "Intuition Behind TF-IDF Weighting",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Comprehension",
+      "prompt": "Why does Term Frequency–Inverse Document Frequency (TF-IDF) assign **higher weights** to rare terms than to terms appearing in almost every document?",
+      "options": [
+        "Common words are mathematically impossible to count inside a bag-of-words vector",
+        "Rare terms are more discriminating and informative for distinguishing relevant documents from the rest of the corpus",
+        "IDF multiplies every term frequency by zero unless a document contains over 1,000 words",
+        "TF-IDF ignores document relevance and sorts reviews strictly in alphabetical order"
+      ],
+      "correctAnswer": "Rare terms are more discriminating and informative for distinguishing relevant documents from the rest of the corpus",
+      "rubric": null,
+      "explanation": "The core idea of TF-IDF is that rare terms are weighted higher than common terms because their discriminating nature makes them far more effective at identifying relevant documents for a search query [p. 30]."
+    },
+    {
+      "id": "isp610-l10-q7",
+      "pageNumber": 23,
+      "topicHint": "Sentiment Classification Bottleneck & Approaches",
+      "type": "short_answer",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "In Step 4 of buzz tracking (sentiment classification), name two commonly used classifier algorithms, identify the major bottleneck faced during training, and explain two approaches used to overcome it. [4 marks]",
+      "options": null,
+      "correctAnswer": "Two commonly used classifiers for positive/negative sentiment analysis are **Naïve Bayes** and **Support Vector Machine (SVM)**. The major bottleneck is the need for **tagged (labelled) training data**. Teams overcome this bottleneck in two ways: (1) having human annotators manually read and label reviews as good or bad, or (2) utilising an existing **sentiment dictionary / wordlist** (lexicon) to assign polarity.",
+      "rubric": "1 mark: Names both Naïve Bayes and Support Vector Machine (SVM); 1 mark: Identifies the bottleneck as the need for tagged/labelled training data; 2 marks: Explains both approaches (human labelling and sentiment dictionary/wordlist).",
+      "explanation": "Sentiment classification typically applies Naïve Bayes or SVM, facing the bottleneck of acquiring tagged training data—addressed via human annotation or sentiment dictionaries [p. 23]."
+    },
+    {
+      "id": "isp610-l10-q8",
+      "pageNumber": 31,
+      "topicHint": "TF, DF, and IDF Definitions & Formula",
+      "type": "short_answer",
+      "difficulty": "hard",
+      "bloomLevel": "Analysis",
+      "prompt": "Define **term frequency (tf)**, **document frequency (df)**, and **inverse document frequency (idf)** (including the IDF formula), and describe how combining them determines document relevance for a multi-term search query. [4 marks]",
+      "options": null,
+      "correctAnswer": "**Term frequency (tf)** is the number of times a term appears in a document divided by the total number of terms in that document. **Document frequency (df)** is the count of documents in the corpus containing term *t*. **Inverse document frequency (idf)** measures how rare the term is across the corpus using `idf = log((Size of corpus) / df)`. For a multi-term search query, analysts compute TF-IDF for each query term per document and **sum the TF-IDF scores**; the document with the higher total score is ranked as more relevant.",
+      "rubric": "1 mark: Defines term frequency (tf) accurately; 1 mark: Defines document frequency (df) accurately; 1 mark: Defines inverse document frequency (idf) and states `idf = log((Size of corpus) / df)`; 1 mark: Explains summing TF-IDF scores across query terms to rank document relevance.",
+      "explanation": "TF measures local term prevalence, DF counts documents containing term *t*, and `idf = log((Size of corpus) / df)` rewards rarity; summing TF-IDF scores across searched query terms identifies the most relevant document [p. 31]."
+    }
+  ],
+  "isp610-lesson-13-emerging-technologies": [
+    {
+      "id": "isp610-l13-q1",
+      "pageNumber": 5,
+      "topicHint": "Sqoop Purpose in Hadoop",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Application",
+      "prompt": "A bank needs to import structured customer account tables from its existing relational database (RDBMS) into HDFS for processing, and later export the aggregated results back into another RDBMS table. Which Hadoop ecosystem tool is built for this job?",
+      "options": [
+        "Mahout",
+        "ZooKeeper",
+        "Oozie",
+        "Sqoop"
+      ],
+      "correctAnswer": "Sqoop",
+      "rubric": null,
+      "explanation": "Sqoop ('SQL + Hadoop') imports structured tables from an RDBMS into HDFS for MapReduce/Hive/Pig processing and exports processed results back into RDBMS tables [p. 5]."
+    },
+    {
+      "id": "isp610-l13-q2",
+      "pageNumber": 6,
+      "topicHint": "HDFS Block Storage Design",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Comprehension",
+      "prompt": "How does HDFS (Hadoop Distributed File System) organise files across a cluster to enable fast distributed computation?",
+      "options": [
+        "By logically splitting data into distributed blocks of 64 MB (default) or 128 MB",
+        "By compressing every dataset into a single unsplit file stored on one master drive",
+        "By converting all files into relational SQL tables before writing to disk",
+        "By storing only metadata on servers while keeping raw files in client web browsers"
+      ],
+      "correctAnswer": "By logically splitting data into distributed blocks of 64 MB (default) or 128 MB",
+      "rubric": null,
+      "explanation": "HDFS stores data in a distributed manner by logically splitting files into blocks of 64 MB (default) or 128 MB so tasks can compute rapidly in parallel [p. 6]."
+    },
+    {
+      "id": "isp610-l13-q3",
+      "pageNumber": 11,
+      "topicHint": "Hive vs Pig Latin Use Cases",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Analysis",
+      "prompt": "A business analyst who is fluent in SQL queries structured logs stored in HDFS without writing Java code, whereas a scripting-focused programmer prefers expressing transformations as a pipeline of operations. Which pair of Hadoop tools matches these two users?",
+      "options": [
+        "HBase for the SQL analyst; Sqoop for the scripting programmer",
+        "Mahout for the SQL analyst; ZooKeeper for the scripting programmer",
+        "Hive (using HQL) for the SQL analyst; Pig Latin for the scripting programmer",
+        "Oozie for the SQL analyst; HDFS for the scripting programmer"
+      ],
+      "correctAnswer": "Hive (using HQL) for the SQL analyst; Pig Latin for the scripting programmer",
+      "rubric": null,
+      "explanation": "Hive serves SQL-literate users querying structured HDFS data via HQL, whereas Pig Latin serves programmers who prefer scripting sequences of transformations—both compiling down to MapReduce in the backend [p. 11]."
+    },
+    {
+      "id": "isp610-l13-q4",
+      "pageNumber": 13,
+      "topicHint": "Apache Mahout Machine Learning Library",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "An e-commerce company wants to build a collaborative-filtering recommender engine, clustering, and classification pipeline on a dataset far too large for a single machine. Which Hadoop ecosystem library is specifically designed for this role?",
+      "options": [
+        "Apache Sqoop",
+        "Apache Mahout",
+        "Apache Oozie",
+        "Apache ZooKeeper"
+      ],
+      "correctAnswer": "Apache Mahout",
+      "rubric": null,
+      "explanation": "Apache Mahout is an open-source Java machine learning library focused on recommender engines (collaborative filtering), clustering, and classification when data is too large for one machine [p. 13]."
+    },
+    {
+      "id": "isp610-l13-q5",
+      "pageNumber": 14,
+      "topicHint": "Oozie Workflow Scheduling",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "A data engineering team must automate a nightly pipeline where the output of Hadoop Job A feeds directly into Job B, and Job B's output becomes the input to Job C. Which component manages this sequential job workflow?",
+      "options": [
+        "Oozie",
+        "HBase",
+        "Pig Latin",
+        "HDFS"
+      ],
+      "correctAnswer": "Oozie",
+      "rubric": null,
+      "explanation": "Oozie is a server-based workflow scheduler engine running as a Java web application that coordinates sequential Hadoop MapReduce and Pig jobs (Job A → Job B → Job C) [p. 14]."
+    },
+    {
+      "id": "isp610-l13-q6",
+      "pageNumber": 8,
+      "topicHint": "MapReduce Map and Reduce Word Count",
+      "type": "short_answer",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "Explain what is meant by an 'embarrassingly parallel' problem in MapReduce, and trace how the **Map** and **Reduce** functions process a distributed **word-count** task across multiple documents. [4 marks]",
+      "options": null,
+      "correctAnswer": "An 'embarrassingly parallel' problem is one where a large task can be divided cleanly into smaller independent tasks and later recombined into a single output. In a word-count job, the **Map** function places documents across different machines and counts words within each document, emitting `(word, count)` key-value pairs. The **Reduce** function then takes those intermediate word counts from every document and sums them up per key to produce the final total word count across the entire corpus.",
+      "rubric": "1 mark: Defines 'embarrassingly parallel' (single task split into smaller tasks and recombined); 1.5 marks: Explains the Map function emitting `(word, count)` key-value pairs per distributed document; 1.5 marks: Explains the Reduce function aggregating/summing counts into the final total.",
+      "explanation": "MapReduce handles embarrassingly parallel workloads: Map breaks documents across nodes to output `(word, count)` key-value pairs, and Reduce recombines those intermediate results into final totals [p. 8]."
+    },
+    {
+      "id": "isp610-l13-q7",
+      "pageNumber": 15,
+      "topicHint": "ZooKeeper vs HBase Roles",
+      "type": "short_answer",
+      "difficulty": "medium",
+      "bloomLevel": "Comprehension",
+      "prompt": "Briefly state the role of **Apache ZooKeeper** in a distributed Hadoop cluster, including what happens if a partial failure occurs, and contrast its role with **HBase**. [4 marks]",
+      "options": null,
+      "correctAnswer": "**ZooKeeper** is a centralised coordination service that maintains configuration information, naming, distributed synchronisation, and group services across cluster nodes. If a partial failure occurs, clients can connect to any available node and remain assured of receiving correct, up-to-date information. By contrast, **HBase** is a non-relational (NoSQL) database built on top of HDFS (modeled on Google Bigtable) to store massive tables with billions of rows and millions of columns with fault tolerance and horizontal scalability.",
+      "rubric": "2 marks: Explains ZooKeeper's coordination functions (configuration, naming, distributed synchronisation, group services) and partial-failure guarantee; 2 marks: Contrasts with HBase (NoSQL database on HDFS for massive billions-of-rows/millions-of-columns tables).",
+      "explanation": "ZooKeeper centralises configuration, naming, synchronisation, and group services with reliable up-to-date state during partial failures [p. 15], distinct from HBase's role as a scalable NoSQL store on HDFS."
+    }
+  ]
+}

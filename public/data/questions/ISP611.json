@@ -1,0 +1,1079 @@
+{
+  "isp611-isp611-sow": [
+    {
+      "id": "isp611-sow-q1",
+      "pageNumber": 2,
+      "topicHint": "Assessment Weighting",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Understanding",
+      "prompt": "According to the ISP611 assessment breakdown, which combination correctly matches each component to its course weight and primary focus?",
+      "options": [
+        "Assignment (30%) on parameter usage, Project (30%) on real-world algorithm development, Test (40%) on problem-solving",
+        "Assignment (25%) on theoretical proofs, Project (35%) on literature review, Test (40%) on coding syntax",
+        "Assignment (40%) on real-world deployment, Project (30%) on parameter tuning, Test (30%) on algorithm history",
+        "Assignment (20%) on weekly tutorials, Project (40%) on group presentations, Test (40%) on software testing"
+      ],
+      "correctAnswer": "Assignment (30%) on parameter usage, Project (30%) on real-world algorithm development, Test (40%) on problem-solving",
+      "rubric": null,
+      "explanation": "The course weights Assignment at 30% (parameter setting ability), Project at 30% (real project development using an optimization algorithm), and Final Test at 40% (optimization problem-solving) [p. 2]."
+    },
+    {
+      "id": "isp611-sow-q2",
+      "pageNumber": 1,
+      "topicHint": "Course Timeline & Topics",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Understanding",
+      "prompt": "A student planning their semester study schedule wants to prepare for the transition from Genetic Algorithms to swarm intelligence. In which week block does ISP611 move from practical GA applications to Ant Colony Optimization (ACO)?",
+      "options": [
+        "From Weeks 3–4 directly into Weeks 5–6",
+        "From Weeks 5–6 into Weeks 7–8",
+        "From Weeks 7–8 into Weeks 9–10",
+        "From Weeks 9–10 into Weeks 11–12"
+      ],
+      "correctAnswer": "From Weeks 5–6 into Weeks 7–8",
+      "rubric": null,
+      "explanation": "Weeks 5–6 cover practical GA applications (solution mapping and parameter setting), followed immediately by Ant Colony Optimization in Weeks 7–8 [p. 1]."
+    },
+    {
+      "id": "isp611-sow-q3",
+      "pageNumber": 1,
+      "topicHint": "Assessment Milestones",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "Which milestone occurs during Week 8 of the ISP611 schedule, requiring students to wrap up one deliverable while launching the next?",
+      "options": [
+        "Individual Assignment kick-off and Final Test briefing",
+        "Individual Assignment submission and Group Project Report kick-off",
+        "Group Project Report submission and GA lab demonstration",
+        "Project Presentation start and ACO parameter workshop"
+      ],
+      "correctAnswer": "Individual Assignment submission and Group Project Report kick-off",
+      "rubric": null,
+      "explanation": "In Week 8, students submit the Individual Assignment (kicked off in Week 3) and simultaneously begin the Group Project Report [p. 1]."
+    },
+    {
+      "id": "isp611-sow-q4",
+      "pageNumber": 2,
+      "topicHint": "Late-Semester Sequence",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Analysis",
+      "prompt": "Which of the following statements about Weeks 9–16 of ISP611 is NOT supported by the lesson plan?",
+      "options": [
+        "Particle Swarm Optimization spans Weeks 9–10 and includes parameter setting",
+        "Recent computational optimization methods are covered in Weeks 11–12",
+        "Group Project Report submission happens in Week 14 alongside presentations",
+        "The final assessment (Test) is scheduled for Week 15/16"
+      ],
+      "correctAnswer": "Group Project Report submission happens in Week 14 alongside presentations",
+      "rubric": null,
+      "explanation": "The Group Project Report is submitted in Week 12, before Project Presentations in Weeks 13–14 and the Final Test in Week 15/16 [p. 2]."
+    },
+    {
+      "id": "isp611-sow-q5",
+      "pageNumber": 2,
+      "topicHint": "Algorithm Progression Design",
+      "type": "short_answer",
+      "difficulty": "medium",
+      "bloomLevel": "Evaluation",
+      "prompt": "Outline the sequence of major optimization milestones from Week 9 to Week 16 and justify why the Group Project Report is due before project presentations. [4 marks]",
+      "options": null,
+      "correctAnswer": "From Weeks 9–10, students study Particle Swarm Optimization (solution representation, parameter setting, and practical application). Weeks 11–12 cover recent computational optimization methods and applications, concluding with Group Project Report submission in Week 12. Weeks 13–14 are dedicated to Project Presentations, and Week 15/16 holds the final assessment (Test). Submitting the report in Week 12 ensures students finalize their implementation, parameter tuning, and experimental analysis before presenting and defending their findings in Weeks 13–14.",
+      "rubric": "2 marks: Accurately list the Week 9–16 sequence (PSO in Weeks 9–10, recent methods + report submission in Weeks 11–12, presentations in Weeks 13–14, test in Week 15/16). 2 marks: Sound justification linking completed report documentation/results to effective presentation and assessment readiness.",
+      "explanation": "The lesson plan sequences PSO (Weeks 9–10), Recent Optimization Methods and Group Project submission (Weeks 11–12), Presentations (Weeks 13–14), and Final Test (Week 15/16) [p. 2]."
+    }
+  ],
+  "isp611-lecture-note-1-introduction-to-optimization-1": [
+    {
+      "id": "isp611-ln1-q1",
+      "pageNumber": 6,
+      "topicHint": "Definition of Optimization",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Understanding",
+      "prompt": "Which statement best captures the mathematical discipline of optimization introduced in Lecture Note #1?",
+      "options": [
+        "Determining minima or maxima of functions by adjusting variables subject to hard and soft constraints",
+        "Eliminating all constraints from a mathematical model so every feasible input yields an identical output",
+        "Exhaustively storing historical datasets to predict future labels without defining an objective metric",
+        "Selecting random variable values repeatedly without evaluating performance against problem limits"
+      ],
+      "correctAnswer": "Determining minima or maxima of functions by adjusting variables subject to hard and soft constraints",
+      "rubric": null,
+      "explanation": "Derived from the Latin 'optimus' (the best), optimization finds variable values that yield the best minimum or maximum performance subject to hard and soft constraints [p. 6]."
+    },
+    {
+      "id": "isp611-ln1-q2",
+      "pageNumber": 7,
+      "topicHint": "Objective Function vs Constraints",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "An e-commerce company wants to maximize quarterly profit while ensuring warehouse capacity never exceeds 10,000 units and delivery budgets stay below RM 50,000. In optimization terminology, how are quarterly profit and the warehouse/budget limits classified?",
+      "options": [
+        "Quarterly profit is a decision variable; warehouse and budget limits are objective functions",
+        "Quarterly profit is the objective function; warehouse and budget limits are constraints",
+        "Quarterly profit is a soft penalty; warehouse and budget limits are metaheuristic operators",
+        "Quarterly profit is the feasible set; warehouse and budget limits are performance baselines"
+      ],
+      "correctAnswer": "Quarterly profit is the objective function; warehouse and budget limits are constraints",
+      "rubric": null,
+      "explanation": "The objective function represents the quantity to be maximized or minimized (such as profit, cost, or accuracy), while constraints define the limitations that must be adhered to [p. 7]."
+    },
+    {
+      "id": "isp611-ln1-q3",
+      "pageNumber": 11,
+      "topicHint": "Standard Formulation",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "A logistics planner models total operating cost as C = f(x), where x is the vector of route-allocation variables, and must keep resource usage g(x) at or below limit b. Which standardized formulation represents this task?",
+      "options": [
+        "Maximize C = f(x), subject to g(x) = b",
+        "Minimize C = f(x), subject to g(x) ≤ b",
+        "Minimize g(x) = b, subject to f(x) > C",
+        "Maximize f(x) ≤ b, subject to C = g(x)"
+      ],
+      "correctAnswer": "Minimize C = f(x), subject to g(x) ≤ b",
+      "rubric": null,
+      "explanation": "A standard cost-minimization model minimizes the objective function C = f(x) over decision variables x subject to the inequality constraint g(x) ≤ b [p. 11]."
+    },
+    {
+      "id": "isp611-ln1-q4",
+      "pageNumber": 13,
+      "topicHint": "Transportation Applications",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Analysis",
+      "prompt": "Which of the following is NOT listed among the transportation optimization applications covered in Lecture Note #1?",
+      "options": [
+        "Traffic flow optimization through signal timing and routing",
+        "Transit scheduling for buses, trains, and trams",
+        "Urban design for land use, transportation, and infrastructure",
+        "Livestock management for meat and dairy production"
+      ],
+      "correctAnswer": "Livestock management for meat and dairy production",
+      "rubric": null,
+      "explanation": "Livestock management belongs to agricultural/crop optimization, whereas transportation covers traffic flow optimization, transit scheduling, and urban design [p. 13]."
+    },
+    {
+      "id": "isp611-ln1-q5",
+      "pageNumber": 16,
+      "topicHint": "Nature-Inspired Algorithms",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Understanding",
+      "prompt": "Which pairing of optimization algorithm and biological/natural inspiration is INCORRECT according to Lecture Note #1?",
+      "options": [
+        "Particle Swarm Optimization — birds flying",
+        "Ant Colony Optimization — ant behavior",
+        "Firefly Algorithm — firefly behavior",
+        "Genetic Algorithm — cuckoo bird nesting"
+      ],
+      "correctAnswer": "Genetic Algorithm — cuckoo bird nesting",
+      "rubric": null,
+      "explanation": "Genetic Algorithm is inspired by DNA and genetics, whereas cuckoo bird behavior inspires Cuckoo Search [p. 16]."
+    },
+    {
+      "id": "isp611-ln1-q6",
+      "pageNumber": 12,
+      "topicHint": "Operations vs Healthcare Optimization",
+      "type": "short_answer",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "Contrast supply chain optimization and production scheduling within operations and management, identifying one key objective for each. [4 marks]",
+      "options": null,
+      "correctAnswer": "Supply chain optimization coordinates production, distribution, and inventory across the wider network to cut costs and boost overall efficiency. Production scheduling focuses on sequencing manufacturing processes on the shop floor to maximize output while minimizing production costs. Both seek optimal resource utilization, but supply chain optimization spans end-to-end logistics and inventory while production scheduling focuses directly on manufacturing execution.",
+      "rubric": "2 marks: Clearly define supply chain optimization (production, distribution, inventory) with objective (cut costs / boost efficiency). 2 marks: Clearly define production scheduling (manufacturing processes) with objective (maximize output / minimize costs).",
+      "explanation": "Lecture Note #1 separates supply chain optimization (production, distribution, inventory) from production scheduling (manufacturing processes maximizing output and minimizing costs) [p. 12]."
+    },
+    {
+      "id": "isp611-ln1-q7",
+      "pageNumber": 15,
+      "topicHint": "Healthcare Optimization",
+      "type": "short_answer",
+      "difficulty": "hard",
+      "bloomLevel": "Evaluation",
+      "prompt": "A hospital plans to adopt optimization algorithms for both resource allocation and treatment planning. For each application, specify what is being optimized and the intended patient outcome. [4 marks]",
+      "options": null,
+      "correctAnswer": "In healthcare resource allocation, the hospital optimizes the assignment of hospital beds, medical staff, and equipment to achieve efficient patient care and avoid bottlenecks or underutilization. In treatment planning, clinicians optimize radiation therapy doses and surgery plans to reduce harmful side effects while improving overall clinical outcomes for patients.",
+      "rubric": "2 marks: Resource allocation — mention beds/staff/equipment and goal of efficient patient care. 2 marks: Treatment planning — mention radiation therapy or surgery plans and goal of reducing side effects / improving outcomes.",
+      "explanation": "Healthcare optimization in Lecture Note #1 highlights resource allocation (beds, staff, equipment for efficient care) and treatment planning (radiation/surgery plans to reduce side effects and improve outcomes) [p. 15]."
+    }
+  ],
+  "isp611-lecture-note-2-introduction-to-optimization": [
+    {
+      "id": "isp611-ln2-q1",
+      "pageNumber": 4,
+      "topicHint": "Benchmark Function vs Problem",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Analysis",
+      "prompt": "A researcher wants to compare two newly proposed metaheuristics on known global optima before deploying them to a factory timetabling scenario. Which distinction from Lecture Note #2 guides this two-stage evaluation?",
+      "options": [
+        "Benchmark functions evaluate real-world constraints; benchmark problems are limited to continuous unimodal equations",
+        "Benchmark functions are simpler mathematical functions with known solutions; benchmark problems model broader real-world scenarios with various constraints",
+        "Benchmark functions can only be single-objective; benchmark problems can never handle constrained optimization",
+        "Benchmark functions replace the need for objective functions; benchmark problems eliminate decision variables"
+      ],
+      "correctAnswer": "Benchmark functions are simpler mathematical functions with known solutions; benchmark problems model broader real-world scenarios with various constraints",
+      "rubric": null,
+      "explanation": "Benchmark functions are specific, generally simpler mathematical functions with known solutions (continuous/discrete, unimodal/multimodal), whereas benchmark problems capture broader, more complex real-world scenarios with constraints [p. 4]."
+    },
+    {
+      "id": "isp611-ln2-q2",
+      "pageNumber": 5,
+      "topicHint": "Rastrigin Benchmark Function",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Understanding",
+      "prompt": "Why is the Rastrigin function commonly chosen as a single-objective benchmark function for testing optimization strategies?",
+      "options": [
+        "It is a linear convex function that guarantees every greedy search finds the optimum in one step",
+        "It is a non-convex, non-linear multimodal function useful for evaluating how algorithms navigate multiple local optima",
+        "It is a discrete routing graph specifically designed to minimize vehicle fuel consumption",
+        "It converts constrained scheduling tables into unconstrained binary classification problems"
+      ],
+      "correctAnswer": "It is a non-convex, non-linear multimodal function useful for evaluating how algorithms navigate multiple local optima",
+      "rubric": null,
+      "explanation": "Suggested in 1974 by Rastrigin, the Rastrigin function is a non-convex, non-linear multimodal benchmark used to evaluate single-objective optimization algorithms [p. 5]."
+    },
+    {
+      "id": "isp611-ln2-q3",
+      "pageNumber": 8,
+      "topicHint": "Shortest Path Problem Evolution",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Understanding",
+      "prompt": "In the Shortest Path Problem (SPP), why did researchers move toward metaheuristics and nature-inspired approaches when dealing with very large graphs?",
+      "options": [
+        "Exhaustive search incurs very high computational time as graph size grows",
+        "Dijkstra's algorithm only works when every edge in the graph has identical weight",
+        "Graph theory prohibits representing networks with more than two connected vertices",
+        "Bidirectional search increases total path weight above the minimum possible cost"
+      ],
+      "correctAnswer": "Exhaustive search incurs very high computational time as graph size grows",
+      "rubric": null,
+      "explanation": "While early refinements like Dijkstra's algorithm and A* improved SPP solving, exhaustive search suffers from very high computational time, motivating metaheuristics and nature-inspired methods for large graphs [p. 8]."
+    },
+    {
+      "id": "isp611-ln2-q4",
+      "pageNumber": 10,
+      "topicHint": "Travelling Salesman Problem",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Application",
+      "prompt": "A delivery courier must visit 12 customer sites using the shortest possible route, visiting each site exactly once before returning to the depot. Which classic benchmark problem directly models this requirement?",
+      "options": [
+        "Knapsack Problem",
+        "Shortest Path Problem (SPP)",
+        "Travelling Salesman Problem (TSP)",
+        "Nurse Scheduling Problem"
+      ],
+      "correctAnswer": "Travelling Salesman Problem (TSP)",
+      "rubric": null,
+      "explanation": "The TSP seeks the shortest possible route given cities and pairwise distances such that every city is visited exactly once and the route returns to the origin [p. 10]."
+    },
+    {
+      "id": "isp611-ln2-q5",
+      "pageNumber": 14,
+      "topicHint": "Hard vs Soft Constraints",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "In the hospital scheduling constraints shown in Lecture Note #2, which pair consists strictly of HARD constraints that must not be violated?",
+      "options": [
+        "Shift coverage and required number of nurses",
+        "Nurse specialization and department allocation preferences",
+        "Emergency MC accommodation and heavy-job limitations",
+        "Cross-department demand and nurse specialization"
+      ],
+      "correctAnswer": "Shift coverage and required number of nurses",
+      "rubric": null,
+      "explanation": "Both Shift and Number of Nurses are explicitly designated as HARD constraints, whereas specialization, heavy-job limitation, department allocation, and cross-department demand are SOFT constraints [p. 14]."
+    },
+    {
+      "id": "isp611-ln2-q6",
+      "pageNumber": 15,
+      "topicHint": "Knapsack Problem Formulation",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Application",
+      "prompt": "A relief worker packs medical kits into a cargo truck with a strict 2,000 kg payload limit, choosing items that maximize total humanitarian value. Which benchmark problem matches this scenario?",
+      "options": [
+        "Travelling Salesman Problem",
+        "Knapsack Problem",
+        "Shortest Path Problem",
+        "Vehicle Routing Problem"
+      ],
+      "correctAnswer": "Knapsack Problem",
+      "rubric": null,
+      "explanation": "The Knapsack Problem selects a subset of items with given values and weights to maximize total value without exceeding a maximum weight, space, or capacity limit [p. 15]."
+    },
+    {
+      "id": "isp611-ln2-q7",
+      "pageNumber": 17,
+      "topicHint": "Four Steps of Optimization",
+      "type": "short_answer",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "List the four main steps to solve an optimization problem presented in Lecture Note #2, and briefly identify what must be defined in Step 1. [4 marks]",
+      "options": null,
+      "correctAnswer": "The four main steps are: (1) Problem Formulation, (2) Solution Mapping/Representation, (3) Mathematical/Computational Optimization, and (4) Solution (Fitness Evaluation). In Step 1 (Problem Formulation), you must define the objective function (minimization or maximization), the decision variables/features/factors, and the constraints (hard and soft).",
+      "rubric": "2 marks: All four main steps listed accurately in sequence (0.5 mark each). 2 marks: Correctly identify objective function (MIN/MAX), decision variables, and hard/soft constraints for Step 1.",
+      "explanation": "Lecture Note #2 frames solving any optimization problem into four main stages: Problem Formulation, Solution Mapping/Representation, Mathematical/Computational Optimization, and Fitness Evaluation [p. 17]."
+    },
+    {
+      "id": "isp611-ln2-q8",
+      "pageNumber": 23,
+      "topicHint": "Candidate Solution Mapping",
+      "type": "short_answer",
+      "difficulty": "hard",
+      "bloomLevel": "Synthesis",
+      "prompt": "Using the conceptual pathway from Lecture Note #2, differentiate between a candidate solution, a population, and fitness measurement when optimizing a real-world problem. [4 marks]",
+      "options": null,
+      "correctAnswer": "A candidate solution (individual) represents one potential answer to the optimization problem encoded with specific decision-variable values. A population is the collection of multiple candidate solutions maintained simultaneously during the search. Fitness measurement evaluates each candidate solution using the objective function (min or max) to quantify its quality and identify the best or optimal solution.",
+      "rubric": "1 mark: Accurate definition of candidate solution/individual. 1 mark: Accurate definition of population as a group of candidate solutions. 2 marks: Clear link between fitness measurement, objective function (MIN/MAX), and identifying solution quality/optimality.",
+      "explanation": "The conceptual framework maps real-world issues into an objective function (min/max), forms a population of candidate solutions, and measures fitness to identify optimal quality [p. 23]."
+    }
+  ],
+  "isp611-penalty-ga": [
+    {
+      "id": "isp611-pen-q1",
+      "pageNumber": 2,
+      "topicHint": "Hard vs Soft Constraints",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Understanding",
+      "prompt": "In the ISP611 timetabling penalty example, which requirement is classified as a HARD constraint rather than a soft constraint?",
+      "options": [
+        "Student request for the 10:00–12:00 pm Tuesday slot",
+        "Holding the class exclusively in a Smart Classroom",
+        "Compulsory assignment of the student to an ISP611 class",
+        "Applying a -20 penalty deduction for room mismatch"
+      ],
+      "correctAnswer": "Compulsory assignment of the student to an ISP611 class",
+      "rubric": null,
+      "explanation": "Being assigned to the compulsory ISP611 class is a hard constraint, while the requested 10–12 time slot (penalty -50) and Smart Classroom preference (penalty -20) are soft constraints [p. 2]."
+    },
+    {
+      "id": "isp611-pen-q2",
+      "pageNumber": 2,
+      "topicHint": "Binary Chromosome Decoding",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "Given the chromosome encoding [A (8–10am), B (10–12pm), C (2–4pm), Smart Classroom], what does the binary chromosome `0 0 1 1` represent?",
+      "options": [
+        "Class scheduled from 8:00–10:00 am in a regular classroom",
+        "Class scheduled from 2:00–4:00 pm in a Smart Classroom",
+        "Class scheduled from 10:00–12:00 pm in a Smart Classroom",
+        "Class scheduled from 2:00–4:00 pm in a regular classroom"
+      ],
+      "correctAnswer": "Class scheduled from 2:00–4:00 pm in a Smart Classroom",
+      "rubric": null,
+      "explanation": "In `0 0 1 1`, gene 3 (slot C, 2:00–4:00 pm) is 1 and gene 4 (Smart Classroom) is 1, while slots A and B are 0 [p. 2]."
+    },
+    {
+      "id": "isp611-pen-q3",
+      "pageNumber": 2,
+      "topicHint": "Penalty Deduction Calculation",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "Using the Penalty GA penalties (missing requested 10:00–12:00 pm slot = -50; missing Smart Classroom = -20), what is the net penalized fitness of chromosome `1 0 0 0` if its raw objective score is 20?",
+      "options": [
+        "0",
+        "-30",
+        "-50",
+        "20"
+      ],
+      "correctAnswer": "-50",
+      "rubric": null,
+      "explanation": "Chromosome `1 0 0 0` assigns slot A instead of B (-50) and fails to use a Smart Classroom (-20), giving 20 - 50 - 20 = -50 [p. 2]."
+    },
+    {
+      "id": "isp611-pen-q4",
+      "pageNumber": 2,
+      "topicHint": "Comparing Soft Constraint Violations",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Analysis",
+      "prompt": "A chromosome `0 1 0 0` schedules ISP611 in the requested 10:00–12:00 pm slot but assigns a regular classroom instead of a Smart Classroom. Assuming a raw score of 50, what is its total penalty and adjusted fitness?",
+      "options": [
+        "Penalty of -50; adjusted fitness of 0",
+        "Penalty of -20; adjusted fitness of 30",
+        "Penalty of -70; adjusted fitness of -20",
+        "Penalty of 0; adjusted fitness of 50"
+      ],
+      "correctAnswer": "Penalty of -20; adjusted fitness of 30",
+      "rubric": null,
+      "explanation": "Slot B is satisfied (0 penalty), while the Smart Classroom soft constraint is violated (-20 penalty). Thus, adjusted fitness is 50 - 20 = 30 [p. 2]."
+    },
+    {
+      "id": "isp611-pen-q5",
+      "pageNumber": 2,
+      "topicHint": "Zero-Penalty Optimal Chromosome",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Analysis",
+      "prompt": "Among the three candidate schedules listed on the Penalty GA worksheet (`1 0 0 0`, `0 0 1 1`, and `0 1 0 1`), which chromosome incurs zero soft-constraint penalties and why?",
+      "options": [
+        "`1 0 0 0`, because it selects the earliest morning time slot",
+        "`0 0 1 1`, because it selects both the afternoon slot and a Smart Classroom",
+        "`0 1 0 1`, because it meets both the 10:00–12:00 pm slot request and the Smart Classroom requirement",
+        "None of them, because every binary chromosome incurs at least a -20 penalty"
+      ],
+      "correctAnswer": "`0 1 0 1`, because it meets both the 10:00–12:00 pm slot request and the Smart Classroom requirement",
+      "rubric": null,
+      "explanation": "Chromosome `0 1 0 1` sets slot B (10:00–12:00 pm) to 1 and Smart Classroom to 1, avoiding both the -50 and -20 deductions [p. 2]."
+    },
+    {
+      "id": "isp611-pen-q6",
+      "pageNumber": 2,
+      "topicHint": "Penalty Weighting Rationale",
+      "type": "short_answer",
+      "difficulty": "hard",
+      "bloomLevel": "Evaluation",
+      "prompt": "Evaluate why the timetabling GA assigns a heavier penalty (-50) to missing the requested 10:00–12:00 pm time slot than to missing the Smart Classroom (-20), and describe how penalty deductions guide parent selection across generations. [4 marks]",
+      "options": null,
+      "correctAnswer": "Assigning -50 to the time-slot request and -20 to the Smart Classroom reflects relative stakeholder priority: violating the preferred time slot degrades schedule fitness more severely than using a non-smart room. During fitness evaluation, subtracting larger penalties from infeasible or undesirable schedules lowers their fitness scores relative to compliant chromosomes like `0 1 0 1` (score 50 vs. -20 or -50). Consequently, selection operators favor schedules with fewer or less severe violations, steering the population toward feasible, high-quality timetables over successive generations.",
+      "rubric": "2 marks: Relate the magnitude difference (-50 vs -20) to constraint priority/importance. 2 marks: Clearly connect reduced fitness of penalized chromosomes to evolutionary selection pressure favoring compliant solutions.",
+      "explanation": "Penalty values weight soft-constraint violations according to priority (-50 for time slot, -20 for Smart Classroom), suppressing inferior chromosomes during fitness-based selection [p. 2]."
+    }
+  ],
+  "isp611-topic-2-ga-week-6-parameter-setting": [
+    {
+      "id": "isp611-param-q1",
+      "pageNumber": 3,
+      "topicHint": "Strategy Parameters",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Understanding",
+      "prompt": "In evolutionary algorithms such as Genetic Algorithms, what are population size, mutation probability, crossover probability, and tournament size collectively called?",
+      "options": [
+        "Decision variables of the phenotype space",
+        "Algorithm parameters (strategy parameters)",
+        "Hard feasibility constraints",
+        "Termination fitness thresholds"
+      ],
+      "correctAnswer": "Algorithm parameters (strategy parameters)",
+      "rubric": null,
+      "explanation": "Population size, mutation/crossover probabilities, and tournament size control the search behavior and are defined as algorithm or strategy parameters [p. 3]."
+    },
+    {
+      "id": "isp611-param-q2",
+      "pageNumber": 7,
+      "topicHint": "Parameter Setting Taxonomy",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Understanding",
+      "prompt": "Which category in the global parameter-setting taxonomy adjusts strategy parameters during the run by encoding them directly into the chromosomes so they evolve alongside candidate solutions?",
+      "options": [
+        "Parameter tuning",
+        "Deterministic parameter control",
+        "Adaptive parameter control",
+        "Self-adaptive parameter control"
+      ],
+      "correctAnswer": "Self-adaptive parameter control",
+      "rubric": null,
+      "explanation": "Under Parameter Control (online), self-adaptive control encodes parameters into chromosomes so they evolve through variation and selection [p. 7]."
+    },
+    {
+      "id": "isp611-param-q3",
+      "pageNumber": 8,
+      "topicHint": "Cost of Offline Parameter Tuning",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "A student runs an offline parameter-tuning experiment testing 625 combinations of GA parameters, executing 100 independent runs per configuration to ensure statistical reliability. How many total GA runs are required?",
+      "options": [
+        "725 runs",
+        "6,250 runs",
+        "62,500 runs",
+        "625,000 runs"
+      ],
+      "correctAnswer": "62,500 runs",
+      "rubric": null,
+      "explanation": "Multiplying 625 parameter setups by 100 independent runs yields 62,500 total runs, illustrating why exhaustive offline parameter tuning is computationally expensive [p. 8]."
+    },
+    {
+      "id": "isp611-param-q4",
+      "pageNumber": 9,
+      "topicHint": "Dynamic Mutation Scheduling",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "Why does online parameter control often employ large mutation steps in early generations and small mutation steps in late generations?",
+      "options": [
+        "Large early steps explore the search space broadly, while small late steps fine-tune suboptimal chromosomes",
+        "Large early steps eliminate diversity immediately, while small late steps restart random initialization",
+        "Small late steps guarantee an exhaustive check of every possible chromosome combination",
+        "Large early steps prevent crossover from ever exchanging genes between parent solutions"
+      ],
+      "correctAnswer": "Large early steps explore the search space broadly, while small late steps fine-tune suboptimal chromosomes",
+      "rubric": null,
+      "explanation": "Online parameter control matches search phases: large mutation steps early on promote exploration, while small steps later refine promising near-optimal solutions [p. 9]."
+    },
+    {
+      "id": "isp611-param-q5",
+      "pageNumber": 15,
+      "topicHint": "Deterministic vs Adaptive Control",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Analysis",
+      "prompt": "A GA reduces its mutation rate from 0.10 to 0.01 linearly based strictly on the generation counter `t`, without checking whether average population fitness has stagnated. Which parameter-control type is being used?",
+      "options": [
+        "Offline parameter tuning",
+        "Deterministic parameter control",
+        "Adaptive parameter control",
+        "Self-adaptive parameter control"
+      ],
+      "correctAnswer": "Deterministic parameter control",
+      "rubric": null,
+      "explanation": "Deterministic parameter control updates strategy parameters using a predefined rule or counter with zero feedback from search progress [p. 15]."
+    },
+    {
+      "id": "isp611-param-q6",
+      "pageNumber": 12,
+      "topicHint": "GA Experimental Setup",
+      "type": "mcq",
+      "difficulty": "hard",
+      "bloomLevel": "Analysis",
+      "prompt": "In the Eiben et al. (2006) self-adaptive GA experimental configuration cited in the lecture, which setting is INCORRECT?",
+      "options": [
+        "Representation: 100-bitstring with bit-flip mutation (probability 0.01)",
+        "Recombination: uniform crossover with probability 0.5",
+        "Parent selection: tournament; Survival selection: delete-worst-two",
+        "GA model: generational replacement with population size 500"
+      ],
+      "correctAnswer": "GA model: generational replacement with population size 500",
+      "rubric": null,
+      "explanation": "The Eiben et al. (2006) setup uses a steady-state GA model with population size 100, terminating at f(x) = 1 or 10,000 evaluations [p. 12]."
+    },
+    {
+      "id": "isp611-param-q7",
+      "pageNumber": 8,
+      "topicHint": "Limitations of Parameter Tuning",
+      "type": "short_answer",
+      "difficulty": "medium",
+      "bloomLevel": "Evaluation",
+      "prompt": "Identify and briefly discuss three distinct problems associated with offline parameter tuning in evolutionary algorithms. [6 marks]",
+      "options": null,
+      "correctAnswer": "Three key problems of offline parameter tuning are: (1) High computational cost — testing combinations across many independent runs scales rapidly (e.g., 625 setups × 100 runs = 62,500 runs). (2) Parameter interaction — parameters are not independent, so exhaustive search over all combinations is impractical and tuning one parameter in isolation can mislead. (3) Static rigidity — fixed values chosen before the run may become ineffective or suboptimal as the search evolves, since good early values can perform poorly in later convergence stages. (Also acceptable: user mistakes during manual configuration leading to suboptimal performance.)",
+      "rubric": "2 marks per distinct problem clearly stated with brief reasoning (up to 6 marks across computational cost, parameter interaction, static values becoming poor during the run, or user configuration errors).",
+      "explanation": "Lecture Note Week 6 notes that offline tuning is time-consuming, parameters interact so exhaustive search is impractical, user mistakes degrade performance, and good initial values can become bad mid-run [p. 8]."
+    },
+    {
+      "id": "isp611-param-q8",
+      "pageNumber": 15,
+      "topicHint": "Comparing Parameter Control Modes",
+      "type": "short_answer",
+      "difficulty": "hard",
+      "bloomLevel": "Analysis",
+      "prompt": "Compare deterministic, adaptive, and self-adaptive parameter control in terms of how each updates strategy parameters during an evolutionary run. [6 marks]",
+      "options": null,
+      "correctAnswer": "Deterministic parameter control modifies strategy parameters using a fixed, predetermined rule based on a counter (such as generation number) without using any feedback from the search. Adaptive parameter control monitors search progress (e.g., fitness improvement or diversity) and applies a feedback rule to adjust parameters accordingly. Self-adaptive parameter control encodes parameter values directly into individuals' chromosomes, allowing them to undergo variation and natural selection alongside the candidate solutions themselves.",
+      "rubric": "2 marks: Deterministic (counter/time-dependent rule, no search feedback). 2 marks: Adaptive (feedback rule monitoring search progress). 2 marks: Self-adaptive (encoded on chromosomes, evolved via variation and selection).",
+      "explanation": "The three major parameter-control mechanisms differ by feedback and encoding: deterministic uses a counter without feedback, adaptive uses search feedback, and self-adaptive evolves encoded parameters inside chromosomes [p. 15]."
+    }
+  ],
+  "isp611-topic-2-week-3-5-ga": [
+    {
+      "id": "isp611-ga-q1",
+      "pageNumber": 3,
+      "topicHint": "Genotype vs Phenotype",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Understanding",
+      "prompt": "Which statement correctly distinguishes genotype from phenotype in the biological background of Genetic Algorithms?",
+      "options": [
+        "Genotype is the set of genes encoded in DNA, while phenotype is the observable physical expression influenced by environmental factors",
+        "Phenotype is the raw binary string stored in memory, while genotype is the decoded real-world schedule",
+        "Recessive alleles are always expressed in the phenotype immediately, while dominant alleles remain hidden for generations",
+        "Genotype refers exclusively to a single locus on a chromosome, while phenotype refers to the entire population size"
+      ],
+      "correctAnswer": "Genotype is the set of genes encoded in DNA, while phenotype is the observable physical expression influenced by environmental factors",
+      "rubric": null,
+      "explanation": "Genotype is the combination of genes (alleles) in DNA responsible for traits, whereas phenotype is their expressed physical form influenced by environment [p. 3]."
+    },
+    {
+      "id": "isp611-ga-q2",
+      "pageNumber": 35,
+      "topicHint": "Two-Point Crossover Trace",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "Apply two-point crossover at the 3rd and 8th points to parents p1 = `1110100111010` and p2 = `0011011010100` (keeping outer segments from p1 for Offspring 1). Which pair of offspring is produced?",
+      "options": [
+        "Offspring 1: `1111011011010`, Offspring 2: `0010100110100`",
+        "Offspring 1: `1110100010100`, Offspring 2: `0011011111010`",
+        "Offspring 1: `0011011111010`, Offspring 2: `1110100010100`",
+        "Offspring 1: `1111011010100`, Offspring 2: `0010100111010`"
+      ],
+      "correctAnswer": "Offspring 1: `1111011011010`, Offspring 2: `0010100110100`",
+      "rubric": null,
+      "explanation": "Splitting after bit 3 and bit 8 gives p1 = `111 | 01001 | 11010` and p2 = `001 | 10110 | 10100`. Swapping the middle segments yields `1111011011010` and `0010100110100` [p. 35]."
+    },
+    {
+      "id": "isp611-ga-q3",
+      "pageNumber": 44,
+      "topicHint": "Permutation Mutation Constraints",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Analysis",
+      "prompt": "Why does standard bit-wise or single-gene mutation produce invalid solutions when applied to a permutation-based chromosome (such as a TSP city tour)?",
+      "options": [
+        "Changing one gene's value to another duplicates one element and omits another, breaking permutation validity",
+        "Permutation chromosomes cannot exceed a fixed length of four alleles",
+        "Single-gene mutation always improves fitness too rapidly and prevents convergence",
+        "Permutation encodings automatically apply uniform crossover during mutation"
+      ],
+      "correctAnswer": "Changing one gene's value to another duplicates one element and omits another, breaking permutation validity",
+      "rubric": null,
+      "explanation": "Replacing a single gene i's value j with k causes k to appear twice and j to vanish; therefore permutation mutation must modify at least two positions [p. 44]."
+    },
+    {
+      "id": "isp611-ga-q4",
+      "pageNumber": 52,
+      "topicHint": "Roulette Wheel Probabilities",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "In fitness-proportionate (roulette wheel) selection with three individuals having fitness(A) = 3, fitness(B) = 1, and fitness(C) = 2, what are their exact selection probabilities?",
+      "options": [
+        "A: 33%, B: 33%, C: 33%",
+        "A: 50%, B: 17%, C: 33%",
+        "A: 60%, B: 10%, C: 30%",
+        "A: 50%, B: 33%, C: 17%"
+      ],
+      "correctAnswer": "A: 50%, B: 17%, C: 33%",
+      "rubric": null,
+      "explanation": "Total fitness is 3 + 1 + 2 = 6. Selection slices are A = 3/6 (50%), B = 1/6 (≈17%), and C = 2/6 (≈33%) [p. 52]."
+    },
+    {
+      "id": "isp611-ga-q5",
+      "pageNumber": 76,
+      "topicHint": "Gray Coding Advantage",
+      "type": "mcq",
+      "difficulty": "hard",
+      "bloomLevel": "Understanding",
+      "prompt": "What specific problem with standard binary encoding does Gray coding address when representing integer variables in a Genetic Algorithm?",
+      "options": [
+        "It ensures small changes in the genotype produce small changes in the phenotype, yielding a smoother mapping",
+        "It eliminates the need for a fitness function by sorting chromosomes automatically",
+        "It guarantees every chromosome is represented as a floating-point number with a decimal point",
+        "It replaces mutation completely by duplicating the fittest parent every generation"
+      ],
+      "correctAnswer": "It ensures small changes in the genotype produce small changes in the phenotype, yielding a smoother mapping",
+      "rubric": null,
+      "explanation": "Unlike standard binary coding, Gray coding provides a smoother genotype–phenotype mapping so small genotype changes cause small phenotype changes [p. 76]."
+    },
+    {
+      "id": "isp611-ga-q6",
+      "pageNumber": 54,
+      "topicHint": "Rank-Based vs Fitness-Proportionate",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Analysis",
+      "prompt": "Which of the following is NOT a characteristic of rank-based selection as described in the GA lecture deck?",
+      "options": [
+        "Selection probabilities are based on relative rank rather than absolute fitness values",
+        "In a population of size μ, the fittest individual receives rank μ and the worst receives rank 1",
+        "Sorting the population adds overhead, though usually negligible relative to fitness evaluation time",
+        "A single super-fit individual automatically receives a wheel slice proportional to its raw fitness ratio"
+      ],
+      "correctAnswer": "A single super-fit individual automatically receives a wheel slice proportional to its raw fitness ratio",
+      "rubric": null,
+      "explanation": "Rank-based selection explicitly removes fitness-proportionate selection (FPS) scaling problems by assigning probabilities from relative rank (1 to μ) rather than raw absolute fitness [p. 54]."
+    },
+    {
+      "id": "isp611-ga-q7",
+      "pageNumber": 74,
+      "topicHint": "Crossover vs Mutation Roles",
+      "type": "short_answer",
+      "difficulty": "hard",
+      "bloomLevel": "Analysis",
+      "prompt": "Distinguish between exploration and exploitation in Genetic Algorithms, and clarify the complementary roles that crossover and mutation play in balancing them. [4 marks]",
+      "options": null,
+      "correctAnswer": "Exploration is global search aimed at discovering promising new regions in the search space and gaining information about the problem. Exploitation is local search aimed at optimizing and refining solutions within an already promising region. In the lecture framing, crossover is explorative because it jumps to an area somewhere between two parent solutions by recombining their traits, while mutation is exploitative because it creates small random diversions near the parent to fine-tune solutions (and prevent premature stagnation).",
+      "rubric": "2 marks: Accurate definitions of exploration (global discovery) and exploitation (local refinement). 2 marks: Correctly map crossover (explorative jump between parents) and mutation (exploitative local diversions near parent).",
+      "explanation": "The lecture defines exploration as discovering promising global regions and exploitation as optimizing locally, associating crossover with larger explorative jumps and mutation with smaller local diversions [p. 74]."
+    },
+    {
+      "id": "isp611-ga-q8",
+      "pageNumber": 73,
+      "topicHint": "Why Crossover Alone Fails",
+      "type": "short_answer",
+      "difficulty": "hard",
+      "bloomLevel": "Evaluation",
+      "prompt": "A student proposes building a GA with crossover only (setting mutation rate Pm = 0) to preserve strong parent genes. Evaluate this design choice using allele frequencies and the role of mutation. [4 marks]",
+      "options": null,
+      "correctAnswer": "A crossover-only GA will generally fail because crossover only recombines existing information from two parents and cannot introduce any new alleles into the population. On average, crossover does not change the allele frequencies at a given bit position (for example, if 50% of individuals have '0' at bit 1, crossover alone preserves that balance). If an optimal allele is missing from the initial population or lost due to selection, only mutation can restore or introduce it; hitting the true optimum often requires a 'lucky' mutation.",
+      "rubric": "2 marks: State that crossover only recombines existing parental material and preserves population allele frequencies. 2 marks: Identify that only mutation introduces new alleles/information needed to escape missing alleles and reach the optimum.",
+      "explanation": "Crossover cannot change population allele frequencies or invent missing alleles; only mutation introduces new genetic information required to reach optima [p. 73]."
+    }
+  ],
+  "isp611-topic-5-week-11-cuckoo-search": [
+    {
+      "id": "isp611-cs-q1",
+      "pageNumber": 4,
+      "topicHint": "Cuckoo Search Origin & Inspiration",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Understanding",
+      "prompt": "Which biological behavior inspires the Cuckoo Search (CS) algorithm developed by Yang and Deb (2009)?",
+      "options": [
+        "Bioluminescent flashing patterns of fireflies attracting mates",
+        "Obligate brood parasitism of cuckoo species laying eggs in host birds' nests",
+        "Pheromone trail deposition and evaporation along ant foraging paths",
+        "Flocking velocity synchronization of birds searching for food"
+      ],
+      "correctAnswer": "Obligate brood parasitism of cuckoo species laying eggs in host birds' nests",
+      "rubric": null,
+      "explanation": "Developed by Yang and Deb (2009) for nonlinear optimization, Cuckoo Search mimics cuckoo brood parasitism—laying eggs resembling host eggs in other birds' nests [p. 4]."
+    },
+    {
+      "id": "isp611-cs-q2",
+      "pageNumber": 6,
+      "topicHint": "Host Bird Discovery Behavior",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "In the cuckoo breeding survival metaphor, what happens if a host bird discovers that a cuckoo egg does not belong to its nest?",
+      "options": [
+        "The host bird duplicates the egg across all neighboring nests",
+        "The host bird either throws the alien egg away or abandons its nest",
+        "The cuckoo immediately merges all nests into a single global nest",
+        "The alien egg automatically becomes the highest-fitness solution"
+      ],
+      "correctAnswer": "The host bird either throws the alien egg away or abandons its nest",
+      "rubric": null,
+      "explanation": "If a host bird discovers a foreign egg, it either discards the egg or abandons the nest, modeling replacement of poor/discovered solutions in the algorithm [p. 6]."
+    },
+    {
+      "id": "isp611-cs-q3",
+      "pageNumber": 8,
+      "topicHint": "Three Idealized Rules",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Analysis",
+      "prompt": "Which of the following is NOT one of the three idealized assumptions governing Cuckoo Search?",
+      "options": [
+        "Each cuckoo lays one egg at a time and places it in a randomly chosen nest",
+        "The best nests with high-quality eggs are carried over to the next generation",
+        "The number of available host nests is fixed and a host discovers an alien egg with probability P",
+        "Every cuckoo doubles the number of host nests at the start of every iteration"
+      ],
+      "correctAnswer": "Every cuckoo doubles the number of host nests at the start of every iteration",
+      "rubric": null,
+      "explanation": "Rule 3 explicitly assumes the number of host nests is fixed (constant) and an alien egg is discovered with probability P [p. 8]."
+    },
+    {
+      "id": "isp611-cs-q4",
+      "pageNumber": 8,
+      "topicHint": "Lévy Flight Mechanism",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Understanding",
+      "prompt": "How does Cuckoo Search generate new candidate solutions using a Lévy flight?",
+      "options": [
+        "Through a random walk whose step lengths follow a probability distribution",
+        "Through deterministic binary flipping of a fixed single bit each iteration",
+        "Through exhaustive enumeration of every neighbor at distance 1",
+        "Through sorting nests strictly by alphabetical label before swapping"
+      ],
+      "correctAnswer": "Through a random walk whose step lengths follow a probability distribution",
+      "rubric": null,
+      "explanation": "Named after French mathematician Paul Lévy, a Lévy flight is a random walk in which step lengths are drawn from a probability distribution [p. 8]."
+    },
+    {
+      "id": "isp611-cs-q5",
+      "pageNumber": 2,
+      "topicHint": "Optimization Mapping Terminology",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Understanding",
+      "prompt": "During the optimization recap preceding Cuckoo Search, which trio of terms synonymously describes the mathematical function mapping input variables to output quality?",
+      "options": [
+        "Cost function, objective function, or fitness function",
+        "Chromosome, locus, or allele",
+        "Crossover rate, mutation rate, or tournament size",
+        "Host nest, discovery rate, or incubation period"
+      ],
+      "correctAnswer": "Cost function, objective function, or fitness function",
+      "rubric": null,
+      "explanation": "In optimization, inputs are variables, the evaluating process is the cost/objective/fitness function, and the output is the cost or fitness [p. 2]."
+    },
+    {
+      "id": "isp611-cs-q6",
+      "pageNumber": 8,
+      "topicHint": "Cuckoo Search Assumptions & Discovery",
+      "type": "short_answer",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "State the three core assumption rules of Cuckoo Search and describe what happens to a solution when an alien egg is discovered with probability P. [4 marks]",
+      "options": null,
+      "correctAnswer": "The three rules are: (1) Every cuckoo lays one egg at a time and places it in a randomly chosen nest. (2) The nests containing the highest-quality eggs (best solutions) are carried over to the next generation/iteration. (3) The number of host nests is fixed, and a host bird discovers an alien egg with probability P. When a host discovers a foreign egg, it either throws the egg away or abandons the nest, and the abandoned nest is replaced with a newly generated solution.",
+      "rubric": "3 marks: All three idealized rules stated accurately (1 mark each). 1 mark: Action upon discovery (discard egg or abandon nest and replace with a new nest/solution).",
+      "explanation": "The three rules establish single-egg placement, elitist carryover of top nests, and fixed host-nest population with discovery probability P triggering abandonment and replacement [p. 8]."
+    }
+  ],
+  "isp611-topic-6-week-12-firefly-algorithm": [
+    {
+      "id": "isp611-fa-q1",
+      "pageNumber": 2,
+      "topicHint": "Constraint Classification",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Understanding",
+      "prompt": "In the formal optimization recap for Firefly Algorithm, given `g(x) < 0`, `h(x) = 0`, and `L < x < U`, how are `g(x)`, `h(x)`, and `L, U` classified respectively?",
+      "options": [
+        "Equality constraints, boundary constraints, and inequality constraints",
+        "Inequality constraints, equality constraints, and boundary constraints",
+        "Soft constraints, objective functions, and decision variables",
+        "Boundary constraints, inequality constraints, and equality constraints"
+      ],
+      "correctAnswer": "Inequality constraints, equality constraints, and boundary constraints",
+      "rubric": null,
+      "explanation": "The standard constrained model classifies g(x) < 0 as inequality constraints, h(x) = 0 as equality constraints, and L < x < U as boundary constraints [p. 2]."
+    },
+    {
+      "id": "isp611-fa-q2",
+      "pageNumber": 3,
+      "topicHint": "Nature of Metaheuristics",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Understanding",
+      "prompt": "Why are metaheuristic algorithms like Firefly Algorithm valuable for complex optimization even though they do NOT guarantee exact global optimality?",
+      "options": [
+        "They combine randomness with guided exploration/exploitation to find acceptable near-optimal solutions regardless of problem behavior",
+        "They perform exhaustive state-space search over every feasible solution before terminating",
+        "They mathematically prove the global optimum exists only on linear convex landscapes",
+        "They require zero objective function evaluations during the iterative search"
+      ],
+      "correctAnswer": "They combine randomness with guided exploration/exploitation to find acceptable near-optimal solutions regardless of problem behavior",
+      "rubric": null,
+      "explanation": "Metaheuristics use randomness with guided exploration and exploitation to deliver reasonable, acceptable solutions without being heavily restricted by problem behavior [p. 3]."
+    },
+    {
+      "id": "isp611-fa-q3",
+      "pageNumber": 7,
+      "topicHint": "Three Idealized Firefly Rules",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "During a Firefly Algorithm iteration, firefly i scans every other firefly in the population and finds that none is brighter than itself. According to the three idealized rules, what does firefly i do?",
+      "options": [
+        "It moves immediately toward the dimmest firefly in the population",
+        "It is deleted from the population and replaced by a duplicate of the worst firefly",
+        "It moves randomly through the search space",
+        "It freezes permanently until the algorithm terminates"
+      ],
+      "correctAnswer": "It moves randomly through the search space",
+      "rubric": null,
+      "explanation": "Rule 2 states that attractiveness depends on brightness and decreases with distance, and if no brighter firefly exists, a firefly moves randomly [p. 7]."
+    },
+    {
+      "id": "isp611-fa-q4",
+      "pageNumber": 9,
+      "topicHint": "Attractiveness Formula Calculation",
+      "type": "mcq",
+      "difficulty": "hard",
+      "bloomLevel": "Application",
+      "prompt": "Using the attractiveness formula β(r) = β0 · exp(-γ r²), if maximum attractiveness is β0 = 1.0, light absorption coefficient is γ = 0.5, and Cartesian distance between two fireflies is r = 2, what is β(2)?",
+      "options": [
+        "1.000",
+        "0.368",
+        "0.135",
+        "0.500"
+      ],
+      "correctAnswer": "0.135",
+      "rubric": null,
+      "explanation": "Substituting β0 = 1.0, γ = 0.5, and r = 2 yields β(2) = 1.0 × exp(-0.5 × 2²) = exp(-2) ≈ 0.135 [p. 9]."
+    },
+    {
+      "id": "isp611-fa-q5",
+      "pageNumber": 10,
+      "topicHint": "Flowchart Loop Logic",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Analysis",
+      "prompt": "In the Firefly Algorithm flowchart, what happens inside the nested loop `for i = 1:all fireflies; for j = 1:all fireflies` when the brightness condition holds for comparing firefly i and firefly j?",
+      "options": [
+        "Move the dimmer firefly toward the brighter one in d-dimensions and re-evaluate fitness",
+        "Reset the absorption coefficient γ to zero and skip remaining distance calculations",
+        "Move the brighter firefly away from every neighbor and halve the population count",
+        "Re-initialize the entire population randomly before updating any light intensity"
+      ],
+      "correctAnswer": "Move the dimmer firefly toward the brighter one in d-dimensions and re-evaluate fitness",
+      "rubric": null,
+      "explanation": "Inside the nested comparison loop, when the brightness comparison triggers, movement occurs in d-dimensions scaled by distance-dependent attractiveness β, followed by evaluating new solutions and updating light intensity [p. 10]."
+    },
+    {
+      "id": "isp611-fa-q6",
+      "pageNumber": 13,
+      "topicHint": "Firefly Performance Applications",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Analysis",
+      "prompt": "Which research application reported in the Firefly Algorithm performance summary is INCORRECT?",
+      "options": [
+        "Municipal solid waste management generating maximally different solution alternatives",
+        "Rich vehicle routing problem across 15 instances where FA outperformed EA",
+        "Optimal design of low-noise amplifier (LNA) outperforming PSO, HB-PSO, BSA, and CSA",
+        "Replacing DNA sequence alignment with exact brute-force enumeration in polynomial time"
+      ],
+      "correctAnswer": "Replacing DNA sequence alignment with exact brute-force enumeration in polynomial time",
+      "rubric": null,
+      "explanation": "Reported FA successes include waste management, rich VRP (15 instances vs. EA), LNA design (vs. PSO/HB-PSO/BSA/CSA), and power congestion cost reduction via GSF/BSF—not polynomial-time exact DNA brute-force [p. 13]."
+    },
+    {
+      "id": "isp611-fa-q7",
+      "pageNumber": 9,
+      "topicHint": "Light Absorption Coefficient Effect",
+      "type": "short_answer",
+      "difficulty": "hard",
+      "bloomLevel": "Analysis",
+      "prompt": "Given β(r) = β0 · exp(-γ r²), analyze what happens to attractiveness β(r) in two limiting cases: (a) when r = 0, and (b) when distance r or absorption coefficient γ grows very large. [4 marks]",
+      "options": null,
+      "correctAnswer": "(a) When r = 0, the two fireflies occupy the same position, so exp(0) = 1 and attractiveness reaches its maximum value β(0) = β0. (b) As distance r or the absorption coefficient γ increases substantially, the exponent -γ r² becomes strongly negative, driving exp(-γ r²) → 0 and therefore β(r) → 0. Physically, light is increasingly absorbed by air over distance, weakening attraction until fireflies can scarcely see each other and behave more independently.",
+      "rubric": "2 marks: Correctly evaluate r = 0 yielding β(0) = β0 (maximum attraction). 2 marks: Correctly evaluate large r or γ driving β(r) → 0 with brief physical/search interpretation.",
+      "explanation": "In β(r) = β0 · exp(-γ r²), r = 0 yields maximum attraction β0, while increasing distance r or absorption γ (typically 0.1 to 1.0) exponentially attenuates attractiveness toward zero [p. 9]."
+    },
+    {
+      "id": "isp611-fa-q8",
+      "pageNumber": 14,
+      "topicHint": "Standard FA Limitations",
+      "type": "short_answer",
+      "difficulty": "medium",
+      "bloomLevel": "Evaluation",
+      "prompt": "Identify two core limitations of the standard Firefly Algorithm discussed in Week 12 and name the two key parameters that govern its convergence speed and behavior. [4 marks]",
+      "options": null,
+      "correctAnswer": "Two core limitations of standard FA are: (1) Although powerful in local search, it can become trapped in local optima and struggle with global search across multimodal landscapes. (2) Its parameters typically remain static and do not change over iterations, limiting adaptability across exploration and exploitation phases. The two critical parameters governing FA convergence speed and behavior are the attractiveness coefficient and the randomization coefficient.",
+      "rubric": "2 marks: Two limitations (trapped in local optima / weak global search; fixed parameters across iterations). 2 marks: Name both attractiveness coefficient and randomization coefficient.",
+      "explanation": "Standard FA excels locally but risks trapping in local optima with static parameters; its convergence speed and behavior depend critically on the attractiveness coefficient and randomization coefficient [p. 14]."
+    }
+  ],
+  "isp611-week-2-chapter-1-introduction": [
+    {
+      "id": "isp611-ch1-q1",
+      "pageNumber": 2,
+      "topicHint": "Research Title Design",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Application",
+      "prompt": "A student drafts a 32-word project title packed with vague phrases. According to Chapter 1 guidelines, how should the research title be revised?",
+      "options": [
+        "Keep it under 20 words, making it concise, accurate, specific, and easy to understand",
+        "Expand it to over 40 words so it includes the full methodology and literature review",
+        "Replace specific technique names with generic terms like 'Advanced Computing System'",
+        "Write it as a paragraph summarizing all expected experimental findings"
+      ],
+      "correctAnswer": "Keep it under 20 words, making it concise, accurate, specific, and easy to understand",
+      "rubric": null,
+      "explanation": "A research title is the most-read element of a proposal/report and should be brief (<20 words), accurate, specific to the subject, and easy to understand [p. 2]."
+    },
+    {
+      "id": "isp611-ch1-q2",
+      "pageNumber": 4,
+      "topicHint": "Chapter 1 Structure",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Understanding",
+      "prompt": "What is the recommended sequence of subsections immediately following 1.2 Problem Statement in Chapter 1 (Introduction)?",
+      "options": [
+        "1.3 Research Scope, 1.4 Research Significance, 1.5 Research Questions, 1.6 Research Objectives",
+        "1.3 Research Questions, 1.4 Research Objectives, 1.5 Research Scope, 1.6 Research Significance",
+        "1.3 Background of Study, 1.4 Research Objectives, 1.5 Summary, 1.6 Research Scope",
+        "1.3 Research Significance, 1.4 Research Scope, 1.5 Research Questions, 1.6 Summary"
+      ],
+      "correctAnswer": "1.3 Research Questions, 1.4 Research Objectives, 1.5 Research Scope, 1.6 Research Significance",
+      "rubric": null,
+      "explanation": "The recommended Chapter 1 structure progresses from 1.1 Background of Study and 1.2 Problem Statement to 1.3 Research Questions, 1.4 Research Objectives, 1.5 Research Scope, 1.6 Research Significance, and 1.7 Summary [p. 4]."
+    },
+    {
+      "id": "isp611-ch1-q3",
+      "pageNumber": 8,
+      "topicHint": "Problem Statement Framing",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Analysis",
+      "prompt": "In the rockmelon weather-prediction example and additional notes, which two valid types of issues can anchor a research problem statement?",
+      "options": [
+        "A domain problem (e.g., farmers struggling with unpredictable weather) OR a limitation of an existing solution (e.g., YOLO struggling with small objects)",
+        "A personal preference of the author OR a list of required software licenses",
+        "Only textbook definitions without citations OR only unverified social media opinions",
+        "A completed Gantt chart OR a summary of future work beyond the project scope"
+      ],
+      "correctAnswer": "A domain problem (e.g., farmers struggling with unpredictable weather) OR a limitation of an existing solution (e.g., YOLO struggling with small objects)",
+      "rubric": null,
+      "explanation": "Problem statements require supporting citations and may address either a domain problem (farmers facing unpredictable weather) or a technical limitation of a current solution (e.g., YOLO on small objects) [p. 8]."
+    },
+    {
+      "id": "isp611-ch1-q4",
+      "pageNumber": 10,
+      "topicHint": "SMART Research Objectives",
+      "type": "mcq",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "Which research objective best satisfies the SMART criteria (Specific, Measurable, Attainable, Realistic, Time-Bound) emphasized in Section 1.4?",
+      "options": [
+        "To learn everything about optimization algorithms someday",
+        "To make scheduling systems much better and more interesting",
+        "To evaluate a GA-based timetable optimizer against baseline schedules by reducing soft-constraint penalties within 14 weeks",
+        "To prove that artificial intelligence will solve all future engineering challenges"
+      ],
+      "correctAnswer": "To evaluate a GA-based timetable optimizer against baseline schedules by reducing soft-constraint penalties within 14 weeks",
+      "rubric": null,
+      "explanation": "SMART objectives define specific, measurable, attainable, realistic, and time-bound outcomes directly aligned with the problem statement [p. 10]."
+    },
+    {
+      "id": "isp611-ch1-q5",
+      "pageNumber": 13,
+      "topicHint": "Research Significance & SDGs",
+      "type": "mcq",
+      "difficulty": "easy",
+      "bloomLevel": "Understanding",
+      "prompt": "Besides stating what a study contributes and who benefits from it, what specific alignment do the Chapter 1 guidelines ask students to include under Research Significance?",
+      "options": [
+        "A complete list of Python libraries imported in the appendix",
+        "An explicit connection between the project and Sustainable Development Goals (SDGs)",
+        "A cost breakdown of every conference venue in Malaysia",
+        "The raw source code of the benchmark algorithm"
+      ],
+      "correctAnswer": "An explicit connection between the project and Sustainable Development Goals (SDGs)",
+      "rubric": null,
+      "explanation": "Section 1.6 instructs students to detail contributions, beneficiaries, and explicitly relate their project to Sustainable Development Goals (SDGs) [p. 13]."
+    },
+    {
+      "id": "isp611-ch1-q6",
+      "pageNumber": 7,
+      "topicHint": "Problem Statement Components",
+      "type": "short_answer",
+      "difficulty": "medium",
+      "bloomLevel": "Application",
+      "prompt": "Using the structure illustrated in Sample 1 of Section 1.2, identify the four core elements of a complete problem statement and illustrate each briefly using an optimization project example. [4 marks]",
+      "options": null,
+      "correctAnswer": "The four elements are: (1) Background / Problem — state the existing issue clearly (e.g., manual university timetabling frequently causes room clashes and unsatisfied lecturer preferences). (2) Supporting Evidence — cite prior literature supporting the problem (e.g., citing scheduling studies showing high constraint-violation rates in manual plans). (3) Proposed Solution — describe how the project addresses the issue (e.g., develop a Genetic Algorithm optimizer with penalty-based fitness evaluation). (4) Scope — define the target boundary (e.g., targeting semester course timetables for one faculty).",
+      "rubric": "2 marks: Name all four elements (problem/background, supporting citation, proposed solution, scope). 2 marks: Coherent, concrete optimization example mapped onto those four elements.",
+      "explanation": "Sample 1 breaks a full problem statement into four structured parts: stating the problem, citing who supports it, describing the possible solution, and specifying the scope [p. 7]."
+    },
+    {
+      "id": "isp611-ch1-q7",
+      "pageNumber": 14,
+      "topicHint": "Research Scope vs Chapter Summary",
+      "type": "short_answer",
+      "difficulty": "medium",
+      "bloomLevel": "Analysis",
+      "prompt": "Outline the three key goals of Section 1.7 (Chapter 1 Summary) and distinguish its purpose from Section 1.5 (Research Scope). [4 marks]",
+      "options": null,
+      "correctAnswer": "Section 1.7 (Summary) concludes the chapter with three goals: (1) restating the research problem addressed in the study, (2) summarizing the overall arguments or framing established in the chapter, and (3) suggesting key takeaways for the reader. By contrast, Section 1.5 (Research Scope) defines the extent and boundaries of the study—specifying exactly what is covered (and impliedly excluded) by the research project.",
+      "rubric": "3 marks: Three summary goals (restate research problem, summarize overall arguments/findings, suggest key takeaways). 1 mark: Clear distinction from Research Scope as defining study boundaries/coverage.",
+      "explanation": "Section 1.7 wraps up the chapter by restating the problem, summarizing arguments/findings, and offering key takeaways, distinct from Section 1.5 which bounds what the study covers [p. 14]."
+    }
+  ]
+}
