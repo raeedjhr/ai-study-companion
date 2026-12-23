@@ -109,7 +109,7 @@ export function Sidebar({
       {/* Brand Header */}
       <div className="flex items-center justify-between border-b border-slate-200 px-4 py-4 dark:border-slate-800">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white shadow-sm">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-700 text-white shadow-sm">
             <GraduationCap className="h-5 w-5" />
           </div>
           <div className="min-w-0">
@@ -142,7 +142,7 @@ export function Sidebar({
           className="flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-indigo-700 active:scale-[0.99]"
         >
           <Plus className="h-4 w-4" />
-          Upload Lecture / Notes
+          Add material
         </button>
 
         <div className="relative">
@@ -151,13 +151,13 @@ export function Sidebar({
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search notes or subject…"
+            aria-label="Search library" placeholder="Search notes or subject…"
             className="w-full rounded-lg border border-slate-200 bg-slate-50 py-1.5 pl-8 pr-3 text-xs text-slate-800 placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
           />
         </div>
 
         {subjects.length > 0 && (
-          <div className="flex flex-wrap gap-1">
+          <div className="flex min-h-12 flex-wrap gap-1">
             <button
               type="button"
               onClick={() => setSelectedSubject("ALL")}
@@ -294,7 +294,7 @@ export function Sidebar({
                       </button>
 
                       {/* Inline actions */}
-                      <div className="mt-1.5 flex items-center justify-end gap-1 border-t border-slate-200/60 pt-1 opacity-100 transition-opacity sm:opacity-0 sm:group-hover:opacity-100 dark:border-slate-700/50">
+                      <div className="mt-1.5 flex items-center justify-end gap-1 border-t border-slate-200/60 pt-1 opacity-100 transition-opacity sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100 dark:border-slate-700/50">
                         {isConfirmDelete ? (
                           <div className="flex items-center gap-1.5 text-[11px]">
                             <span className="text-rose-600 dark:text-rose-400">Delete?</span>
@@ -354,10 +354,10 @@ export function Sidebar({
           <Sparkles className="h-3.5 w-3.5 shrink-0" />
           <div className="min-w-0">
             <div className="font-semibold truncate">
-              {demoMode ? "Demo Grounded Mode" : `AI: ${providerLabel}`}
+              {demoMode ? "Local study mode" : `AI: ${providerLabel}`}
             </div>
             <div className="truncate opacity-80">
-              {demoMode ? "No API key needed" : "Live LLM connected"}
+              {demoMode ? "Saved in this browser" : "Live LLM connected"}
             </div>
           </div>
         </div>
@@ -386,13 +386,13 @@ export function Sidebar({
     <>
       <aside className="no-print hidden h-full shrink-0 lg:block">{sidebarContent}</aside>
       {mobileOpen && (
-        <div className="no-print fixed inset-0 z-40 flex lg:hidden">
+        <dialog aria-label="Library" ref={n=>{if(n && !n.open)n.showModal()}} onCancel={onCloseMobile} className="no-print fixed inset-0 flex h-dvh max-h-none w-full max-w-none bg-transparent lg:hidden">
           <div className="relative z-10 h-full">{sidebarContent}</div>
           <div
-            className="flex-1 bg-slate-950/50 backdrop-blur-[1px]"
+            className="flex-1 bg-slate-950/50"
             onClick={onCloseMobile}
           />
-        </div>
+        </dialog>
       )}
     </>
   );

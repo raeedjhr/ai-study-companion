@@ -15,11 +15,11 @@ import {
 import { Sidebar } from "./Sidebar";
 import { UploadModal } from "./UploadModal";
 import { DashboardView } from "./DashboardView";
-import { CornellNotesView } from "./CornellNotesView";
-import { StudyTricksView } from "./StudyTricksView";
-import { FlashcardsView } from "./FlashcardsView";
-import { ExamSimulatorView } from "./ExamSimulatorView";
-import { TutorView } from "./TutorView";
+const CornellNotesView = React.lazy(() => import("./CornellNotesView").then(m=>({default:m.CornellNotesView})));
+const StudyTricksView = React.lazy(() => import("./StudyTricksView").then(m=>({default:m.StudyTricksView})));
+const FlashcardsView = React.lazy(() => import("./FlashcardsView").then(m=>({default:m.FlashcardsView})));
+const ExamSimulatorView = React.lazy(() => import("./ExamSimulatorView").then(m=>({default:m.ExamSimulatorView})));
+const TutorView = React.lazy(() => import("./TutorView").then(m=>({default:m.TutorView})));
 import { SourceExcerptDrawer } from "./SourceExcerptDrawer";
 import { useToast } from "./ToastProvider";
 import type {
@@ -39,7 +39,7 @@ const TABS: Array<{
   { id: "tricks", label: "Study Tricks", icon: Lightbulb },
   { id: "flashcards", label: "Flashcards", icon: Layers },
   { id: "exam", label: "Exam Sim", icon: GraduationCap },
-  { id: "tutor", label: "AI Tutor", icon: MessageSquareText },
+  { id: "tutor", label: "Ask notes", icon: MessageSquareText },
 ];
 
 const ACTIVE_DOC_KEY = "studypilot-active-doc-id";
@@ -51,6 +51,7 @@ export function StudyWorkspace() {
   const [activeDocId, setActiveDocId] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<ActiveTab>("dashboard");
   const [analytics, setAnalytics] = useState<AnalyticsDTO | null>(null);
+  const [libraryFailed, setLibraryFailed] = useState(false);
   const [loadingDocs, setLoadingDocs] = useState(true);
   const [loadingAnalytics, setLoadingAnalytics] = useState(true);
 
@@ -70,6 +71,12 @@ export function StudyWorkspace() {
     topicName: string;
     nonce: number;
   } | null>(null);
+
+  useEffect(() => {
+    const warn = () => notify("Browser storage is full or blocked. Changes will be lost on reload.", "error");
+    window.addEventListener("study-storage-full", warn);
+    return () => window.removeEventListener("study-storage-full", warn);
+  }, [notify]);
 
   // Initialize theme from localStorage
   useEffect(() => {
@@ -101,7 +108,9 @@ export function StudyWorkspace() {
     try {
       const res = await studyFetch("/api/documents");
       const data = await res.json();
+      if (!res.ok) throw new Error("Library unavailable");
       const list: DocumentSummary[] = data.documents ?? [];
+      setLibraryFailed(false);
       setDocuments(list);
       setActiveDocId((curr) => {
         if (curr && list.some((d) => d.id === curr)) return curr;
@@ -113,6 +122,7 @@ export function StudyWorkspace() {
         return list[0]?.id ?? null;
       });
     } catch {
+      setLibraryFailed(true);
       notify("Failed to load document library.", "error");
     } finally {
       setLoadingDocs(false);
@@ -128,11 +138,12 @@ export function StudyWorkspace() {
       const url = docId ? `/api/analytics?documentId=${docId}` : "/api/analytics";
       const res = await studyFetch(url);
       const data = await res.json();
-      if (res.ok && reqId === analyticsReqIdRef.current) {
+      if (!res.ok) throw new Error("Progress unavailable");
+      if (reqId === analyticsReqIdRef.current) {
         setAnalytics(data);
       }
     } catch {
-      // handled silently with empty state
+      if (reqId === analyticsReqIdRef.current) setAnalytics(null);
     } finally {
       if (reqId === analyticsReqIdRef.current) {
         setLoadingAnalytics(false);
@@ -227,7 +238,7 @@ export function StudyWorkspace() {
   const drawerDoc = documents.find((d) => d.id === drawerDocId);
 
   return (
-    <div className="flex h-screen overflow-hidden bg-slate-50 dark:bg-slate-950">
+    <div className="flex h-dvh overflow-hidden bg-slate-50 dark:bg-slate-950">
       <Sidebar
         documents={documents}
         activeDocId={activeDocId}
@@ -244,9 +255,9 @@ export function StudyWorkspace() {
       />
 
       <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
-        <header className="no-print shrink-0 border-b border-slate-200 bg-white/90 px-4 py-3 backdrop-blur-md sm:px-6 dark:border-slate-800 dark:bg-slate-900/90">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-3 min-w-0">
+        <header className="no-print shrink-0 border-b border-slate-200 bg-white px-3 py-2 sm:px-6 dark:border-slate-800 dark:bg-slate-900">
+          <div className="flex flex-wrap items-center justify-between gap-3 xl:flex-nowrap">
+            <div className="flex items-center gap-3 min-w-0 min-h-10">
               <button
                 onClick={() => setMobileSidebarOpen(true)}
                 className="rounded-lg border border-slate-200 p-1.5 text-slate-600 lg:hidden dark:border-slate-700 dark:text-slate-300"
@@ -262,9 +273,9 @@ export function StudyWorkspace() {
                 {activeDoc && (
                   <p className="text-[11px] text-slate-500 dark:text-slate-400">
                     {activeDoc.pageCount}{" "}
-                    {activeDoc.sourceType === "pptx" ? "slides" : "pages"} •{" "}
+                    {activeDoc.sourceType === "pptx" ? "slide" : "page"}{activeDoc.pageCount === 1 ? "" : "s"} •{" "}
                     {activeDoc.wordCount.toLocaleString()} words •{" "}
-                    {activeDoc.topicCount} topics
+                    {activeDoc.topicCount} {activeDoc.topicCount === 1 ? "topic" : "topics"}
                   </p>
                 )}
               </div>
@@ -276,7 +287,7 @@ export function StudyWorkspace() {
                 const active = activeTab === tab.id;
                 return (
                   <button
-                    key={tab.id}
+                    key={tab.id} aria-current={active ? "page" : undefined} aria-label={tab.label}
                     onClick={() => setActiveTab(tab.id)}
                     className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition ${
                       active
@@ -286,6 +297,7 @@ export function StudyWorkspace() {
                   >
                     <Icon className="h-3.5 w-3.5" />
                     <span className="hidden sm:inline">{tab.label}</span>
+                    <span className="sm:hidden">{{dashboard:"Home",cornell:"Notes",tricks:"Tips",flashcards:"Cards",exam:"Exam",tutor:"Ask"}[tab.id]}</span>
                   </button>
                 );
               })}
@@ -293,28 +305,29 @@ export function StudyWorkspace() {
           </div>
         </header>
 
-        <main className="flex-1 overflow-y-auto p-4 sm:p-6">
+        <main key={activeTab} className="flex-1 overflow-y-auto p-4 sm:p-6">
           <div className="mx-auto max-w-6xl">
-            {!loadingDocs && documents.length === 0 ? (
+            <React.Suspense fallback={<p role="status" className="p-4">Opening study tools…</p>}>
+            {loadingDocs ? <p role="status" className="py-5 text-sm">Opening your library…</p> : libraryFailed ? <button onClick={fetchDocuments}>Library unavailable. Retry</button> : documents.length === 0 ? (
               <div className="mx-auto mt-16 max-w-lg rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center shadow-sm dark:border-slate-700 dark:bg-slate-900">
                 <Upload className="mx-auto mb-3 h-10 w-10 text-indigo-500" />
                 <h3 className="text-lg font-bold text-slate-900 dark:text-white">
                   Upload your first lecture
                 </h3>
                 <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-                  Drop a PDF, PowerPoint deck, or paste raw notes to generate complete Cornell Notes, Study Tricks, SM-2 flashcards, slide-based exams, and a grounded AI Tutor.
+                  Add a PDF, slides or pasted notes to create a study guide and flashcards.
                 </p>
                 <button
                   onClick={() => setUploadOpen(true)}
                   className="mt-5 inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700"
                 >
                   <Upload className="h-4 w-4" />
-                  Upload Lecture / Notes
+                  Add material
                 </button>
               </div>
             ) : (
               <>
-                {activeTab === "dashboard" && (
+                {activeTab === "dashboard" && !loadingAnalytics && !analytics ? <button onClick={refreshAll}>Could not load progress. Retry</button> : activeTab === "dashboard" && (
                   <DashboardView
                     analytics={analytics}
                     loading={loadingAnalytics}
@@ -377,6 +390,7 @@ export function StudyWorkspace() {
                 )}
               </>
             )}
+            </React.Suspense>
           </div>
         </main>
       </div>

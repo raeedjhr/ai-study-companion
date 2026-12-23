@@ -83,3 +83,13 @@
     break-inside: avoid-page;
   }
 }
+
+button:not(:disabled) {cursor:pointer}
+:focus-visible {outline:3px solid #6366f1;outline-offset:2px}
+@media (max-width:639px) {
+  header nav {width:100%;justify-content:space-between}
+  header nav button {flex:1;flex-direction:column;min-height:44px;padding:5px 1px;font-size:11px}
+  input,textarea,select{font-size:16px;min-width:0}
+  main .grid > * {min-width:0}
+  main button {min-height:36px}
+}

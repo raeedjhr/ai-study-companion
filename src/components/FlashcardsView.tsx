@@ -147,11 +147,11 @@ export function FlashcardsView({
   // Keyboard shortcuts: Space to flip, 1-4 to rate
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (modalOpen) return;
+      if (modalOpen || document.querySelector("dialog[open]")) return;
       const target = e.target as HTMLElement | null;
       if (
         target &&
-        ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName)
+        ["INPUT", "TEXTAREA", "SELECT", "BUTTON"].includes(target.tagName)
       ) {
         return;
       }
@@ -268,7 +268,7 @@ export function FlashcardsView({
     <div className="space-y-6">
       {/* Top Controls */}
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-5 py-3.5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex max-w-full min-w-0 flex-wrap items-center gap-2">
           <div className="inline-flex rounded-xl bg-slate-100 p-1 dark:bg-slate-800">
             <button
               onClick={() => setFilterMode("due")}
@@ -293,7 +293,7 @@ export function FlashcardsView({
           </div>
 
           <select
-            value={topicFilter}
+            aria-label="Filter by topic" style={{maxWidth:"100%",minWidth:0}} value={topicFilter}
             onChange={(e) => setTopicFilter(e.target.value)}
             className="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200"
           >
@@ -359,16 +359,17 @@ export function FlashcardsView({
 
           {/* Flip Card */}
           <div
-            className="perspective-1000 h-72 w-full cursor-pointer"
+            className="perspective-1000 h-72 w-full cursor-pointer" role="button" tabIndex={0} aria-pressed={flipped}
+            onKeyDown={e=>{if(e.key==="Enter") setFlipped(f=>!f)}}
             onClick={() => setFlipped((f) => !f)}
           >
             <div
-              className={`preserve-3d relative h-full w-full transition-transform duration-500 ${
+              className={`preserve-3d relative h-full w-full  ${
                 flipped ? "rotate-y-180" : ""
               }`}
             >
               {/* Front */}
-              <div className="backface-hidden absolute inset-0 flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-7 shadow-md dark:border-slate-800 dark:bg-slate-900">
+              <div aria-hidden={flipped} className="backface-hidden overflow-auto absolute inset-0 flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-7 shadow-md dark:border-slate-800 dark:bg-slate-900">
                 <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
                   Question
                 </span>
@@ -382,7 +383,7 @@ export function FlashcardsView({
               </div>
 
               {/* Back */}
-              <div className="backface-hidden rotate-y-180 absolute inset-0 flex flex-col justify-between rounded-2xl border-2 border-indigo-300 bg-indigo-50/50 p-7 shadow-md dark:border-indigo-800 dark:bg-indigo-950/40">
+              <div aria-hidden={!flipped} className="backface-hidden overflow-auto rotate-y-180 absolute inset-0 flex flex-col justify-between rounded-2xl border-2 border-indigo-300 bg-indigo-50/50 p-7 shadow-md dark:border-indigo-800 dark:bg-indigo-950/40">
                 <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
                   Answer
                 </span>
@@ -549,14 +550,14 @@ export function FlashcardsView({
 
       {/* Create/Edit Modal */}
       {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4 backdrop-blur-[2px]">
+        <dialog ref={n=>{if(n && !n.open)n.showModal()}} aria-label="Flashcard editor" onCancel={()=>setModalOpen(false)} className="m-auto w-[min(94vw,32rem)] max-h-[90dvh] overflow-auto rounded-xl bg-transparent text-inherit backdrop:bg-black/40">
           <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-900">
             <div className="flex items-center justify-between border-b border-slate-200 px-5 py-3.5 dark:border-slate-800">
               <h3 className="text-sm font-bold text-slate-900 dark:text-white">
                 {editingCard ? "Edit Flashcard" : "Create Flashcard"}
               </h3>
               <button
-                onClick={() => setModalOpen(false)}
+                aria-label="Close editor" onClick={() => setModalOpen(false)}
                 className="rounded p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
               >
                 <X className="h-4 w-4" />
@@ -569,7 +570,7 @@ export function FlashcardsView({
                 </label>
                 <textarea
                   rows={2}
-                  value={frontInput}
+                  aria-label="Question" value={frontInput}
                   onChange={(e) => setFrontInput(e.target.value)}
                   className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950"
                 />
@@ -580,7 +581,7 @@ export function FlashcardsView({
                 </label>
                 <textarea
                   rows={3}
-                  value={backInput}
+                  aria-label="Answer" value={backInput}
                   onChange={(e) => setBackInput(e.target.value)}
                   className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950"
                 />
@@ -591,7 +592,7 @@ export function FlashcardsView({
                     Topic
                   </label>
                   <select
-                    value={topicInput}
+                    aria-label="Topic" value={topicInput}
                     onChange={(e) => setTopicInput(e.target.value)}
                     className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-950"
                   >
@@ -634,7 +635,7 @@ export function FlashcardsView({
               </div>
             </form>
           </div>
-        </div>
+        </dialog>
       )}
     </div>
   );

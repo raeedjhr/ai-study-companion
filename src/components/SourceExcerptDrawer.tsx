@@ -121,7 +121,7 @@ export function SourceExcerptDrawer({
     : -1;
 
   return (
-    <div className="no-print fixed inset-0 z-50 flex justify-end bg-slate-950/40 backdrop-blur-[2px]">
+    <dialog ref={n=>{if(n && !n.open)n.showModal()}} aria-label="Source excerpt" onCancel={onClose} className="no-print fixed inset-0 flex h-dvh max-h-none w-full max-w-none justify-end bg-slate-950/40 text-inherit">
       <div className="flex-1" onClick={onClose} />
       <aside className="relative flex h-full w-full max-w-lg flex-col border-l border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-900">
         {/* Header */}
@@ -230,6 +230,6 @@ export function SourceExcerptDrawer({
           </div>
         )}
       </aside>
-    </div>
+    </dialog>
   );
 }

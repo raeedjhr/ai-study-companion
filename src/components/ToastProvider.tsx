@@ -46,11 +46,11 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
   return (
     <ToastContext.Provider value={{ notify }}>
       {children}
-      <div className="no-print pointer-events-none fixed right-4 bottom-4 z-50 flex flex-col gap-2 max-w-sm w-full">
+      <div className="no-print pointer-events-none fixed right-4 bottom-4 z-50 flex flex-col gap-2 max-w-sm w-[calc(100%-2rem)]">
         {toasts.map((toast) => (
           <div
-            key={toast.id}
-            className={`pointer-events-auto flex items-start gap-2.5 rounded-xl border px-3.5 py-2.5 text-sm shadow-lg backdrop-blur-md transition-all ${
+            key={toast.id} role={toast.type === "error" ? "alert" : "status"}
+            className={`pointer-events-auto flex items-start gap-2.5 rounded-xl border px-3.5 py-2.5 text-sm shadow-lg  ${
               toast.type === "success"
                 ? "border-emerald-200 bg-emerald-50/95 text-emerald-900 dark:border-emerald-800/60 dark:bg-emerald-950/90 dark:text-emerald-200"
                 : toast.type === "error"

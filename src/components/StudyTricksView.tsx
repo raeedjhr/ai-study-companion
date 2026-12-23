@@ -216,7 +216,7 @@ export function StudyTricksView({
                       {ac.acronym.split("").map((ch, lIdx) => (
                         <span
                           key={lIdx}
-                          className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-600 to-violet-600 text-sm font-extrabold text-white shadow-sm"
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-700 text-sm font-extrabold text-white shadow-sm"
                         >
                           {ch}
                         </span>

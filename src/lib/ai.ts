@@ -658,16 +658,7 @@ const ExamQuestionsSchema = z.object({
     .min(1),
 });
 
-function deterministicShuffle<T>(arr: T[], seed: number): T[] {
-  const copy = [...arr];
-  let s = Math.abs(seed) + 1;
-  for (let i = copy.length - 1; i > 0; i--) {
-    s = (s * 1664525 + 1013904223) % 4294967296;
-    const j = s % (i + 1);
-    [copy[i], copy[j]] = [copy[j], copy[i]];
-  }
-  return copy;
-}
+
 
 export async function generateExamQuestions(
   contexts: ExamGenerationContext[],

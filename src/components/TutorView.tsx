@@ -27,7 +27,6 @@ const STARTER_PROMPTS = [
   "Summarize the most important concepts for an exam.",
   "What are the key differences or comparisons in this deck?",
   "What formulas or definitions appear in the lecture?",
-  "How do I bake sourdough bread? (tests strict grounding)",
 ];
 
 export function TutorView({
@@ -130,10 +129,10 @@ export function TutorView({
           <div className="min-w-0">
             <div className="flex items-center gap-2">
               <h2 className="truncate text-sm font-bold text-slate-900 dark:text-white">
-                Page-Cited AI Tutor
+                Ask your notes
               </h2>
               <span className="hidden items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-semibold text-emerald-800 sm:inline-flex dark:bg-emerald-950/70 dark:text-emerald-300">
-                <ShieldCheck className="h-3 w-3" /> Strictly Grounded
+                <ShieldCheck className="h-3 w-3" /> Page references
               </span>
             </div>
             <p className="truncate text-[11px] text-slate-500 dark:text-slate-400">
@@ -278,11 +277,11 @@ export function TutorView({
           value={input}
           onChange={(e) => setInput(e.target.value)}
           disabled={sending}
-          placeholder={`Ask a question grounded in "${documentTitle}"…`}
+          aria-label="Question about your notes" placeholder={`Ask about "${documentTitle}"…`}
           className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
         />
         <button
-          type="submit"
+          type="submit" aria-label="Ask"
           disabled={sending || !input.trim()}
           className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
         >

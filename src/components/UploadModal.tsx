@@ -18,6 +18,7 @@ export function UploadModal({ open, onClose, onUploaded }: UploadModalProps) {
   const [title, setTitle] = useState("");
   const [file, setFile] = useState<File | null>(null);
   const [rawText, setRawText] = useState("");
+  const [error,setError] = useState("");
   const [dragging, setDragging] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -25,6 +26,7 @@ export function UploadModal({ open, onClose, onUploaded }: UploadModalProps) {
   if (!open) return null;
 
   const reset = () => {
+    setError("");
     setTitle("");
     setFile(null);
     setRawText("");
@@ -39,9 +41,12 @@ export function UploadModal({ open, onClose, onUploaded }: UploadModalProps) {
   };
 
   const acceptFile = (f: File) => {
+    setError("");
+    setFile(null);
+    if (!f.size || f.size > 20 * 1024 * 1024) {setError("Choose a nonempty file up to 20 MB."); return;}
     const ext = f.name.toLowerCase().split(".").pop() ?? "";
     if (!["pdf", "pptx", "txt", "md"].includes(ext)) {
-      notify("Unsupported file type. Please upload .pdf, .pptx, .txt, or .md.", "error");
+      setError("Unsupported file type. Please upload .pdf, .pptx, .txt, or .md.");
       return;
     }
     setFile(f);
@@ -55,12 +60,13 @@ export function UploadModal({ open, onClose, onUploaded }: UploadModalProps) {
     if (submitting) return;
 
     try {
+      setError("");
       setSubmitting(true);
       let res: Response;
 
       if (mode === "file") {
         if (!file) {
-          notify("Select a lecture file to upload.", "error");
+          setError("Select a lecture file to upload.");
           setSubmitting(false);
           return;
         }
@@ -73,12 +79,12 @@ export function UploadModal({ open, onClose, onUploaded }: UploadModalProps) {
         });
       } else {
         if (!title.trim()) {
-          notify("Please provide a title for your pasted notes.", "error");
+          setError("Please provide a title for your pasted notes.");
           setSubmitting(false);
           return;
         }
         if (rawText.trim().length < 20) {
-          notify("Paste at least 20 characters of lecture notes.", "error");
+          setError("Paste at least 20 characters of lecture notes.");
           setSubmitting(false);
           return;
         }
@@ -95,20 +101,20 @@ export function UploadModal({ open, onClose, onUploaded }: UploadModalProps) {
       }
 
       notify(
-        `Ingested "${data.document.title}" (${data.document.pageCount} indexed pages, ${data.document.topicCount} topics, ${data.document.flashcardCount} flashcards).`,
+        `Added "${data.document.title}". Your notes are ready.`,
         "success"
       );
       onUploaded(data.document);
       reset();
       onClose();
     } catch (err) {
-      notify(err instanceof Error ? err.message : "Upload failed.", "error");
+      setError(err instanceof Error ? err.message : "Upload failed.");
       setSubmitting(false);
     }
   };
 
   return (
-    <div className="no-print fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4 backdrop-blur-[2px]">
+    <dialog aria-label="Add study material" ref={n=>{if(n && !n.open)n.showModal()}} onCancel={e=>{e.preventDefault();handleClose()}} className="no-print m-auto max-h-[92dvh] w-[min(94vw,36rem)] overflow-auto rounded-xl bg-transparent text-inherit backdrop:bg-black/40">
       <div className="w-full max-w-xl rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-900">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-slate-200 px-6 py-4 dark:border-slate-800">
@@ -117,7 +123,7 @@ export function UploadModal({ open, onClose, onUploaded }: UploadModalProps) {
               Add Study Material
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              Automatically extracts page-indexed text, topics, Cornell Notes, and flashcards.
+              Create notes and cards linked to your source.
             </p>
           </div>
           <button
@@ -134,7 +140,7 @@ export function UploadModal({ open, onClose, onUploaded }: UploadModalProps) {
           <div className="grid grid-cols-2 gap-1 rounded-xl bg-slate-100 p-1 dark:bg-slate-800">
             <button
               type="button"
-              onClick={() => setMode("file")}
+              aria-pressed={mode === "file"} onClick={() => {setError(""); setMode("file")}}
               className={`flex items-center justify-center gap-2 rounded-lg py-2 text-xs font-semibold transition ${
                 mode === "file"
                   ? "bg-white text-slate-900 shadow-sm dark:bg-slate-900 dark:text-white"
@@ -146,7 +152,7 @@ export function UploadModal({ open, onClose, onUploaded }: UploadModalProps) {
             </button>
             <button
               type="button"
-              onClick={() => setMode("text")}
+              aria-pressed={mode === "text"} onClick={() => {setError(""); setMode("text")}}
               className={`flex items-center justify-center gap-2 rounded-lg py-2 text-xs font-semibold transition ${
                 mode === "text"
                   ? "bg-white text-slate-900 shadow-sm dark:bg-slate-900 dark:text-white"
@@ -164,7 +170,7 @@ export function UploadModal({ open, onClose, onUploaded }: UploadModalProps) {
             <label className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
               Document Title
             </label>
-            <input
+            <input aria-label="Document title"
               type="text"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
@@ -179,6 +185,8 @@ export function UploadModal({ open, onClose, onUploaded }: UploadModalProps) {
 
           {mode === "file" ? (
             <div
+              role="button" tabIndex={0} aria-label="Choose file"
+              onKeyDown={e=>{if(e.key==="Enter" || e.key===" "){e.preventDefault();fileInputRef.current?.click()}}}
               onDragOver={(e) => {
                 e.preventDefault();
                 setDragging(true);
@@ -207,6 +215,7 @@ export function UploadModal({ open, onClose, onUploaded }: UploadModalProps) {
                 onChange={(e) => {
                   const picked = e.target.files?.[0];
                   if (picked) acceptFile(picked);
+                  e.target.value = "";
                 }}
               />
               {file ? (
@@ -236,7 +245,7 @@ export function UploadModal({ open, onClose, onUploaded }: UploadModalProps) {
               <label className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
                 Lecture Notes (Markdown headings or `---` split into virtual pages)
               </label>
-              <textarea
+              <textarea aria-label="Lecture notes"
                 rows={8}
                 value={rawText}
                 onChange={(e) => setRawText(e.target.value)}
@@ -246,6 +255,7 @@ export function UploadModal({ open, onClose, onUploaded }: UploadModalProps) {
             </div>
           )}
 
+          {error && <p role="alert" className="text-sm text-red-700 dark:text-red-300">{error}</p>}
           <div className="flex items-center justify-end gap-2.5 pt-2">
             <button
               type="button"
@@ -261,11 +271,11 @@ export function UploadModal({ open, onClose, onUploaded }: UploadModalProps) {
               className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-indigo-700 disabled:opacity-60"
             >
               {submitting && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-              {submitting ? "Ingesting & Generating…" : "Ingest & Build Workspace"}
+              {submitting ? "Creating notes…" : "Create notes"}
             </button>
           </div>
         </form>
       </div>
-    </div>
+    </dialog>
   );
 }

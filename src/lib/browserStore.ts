@@ -298,7 +298,7 @@ function saveOverlay(ov: UserOverlay): void {
     try {
       window.localStorage.setItem(OVERLAY_KEY, JSON.stringify(ov));
     } catch {
-      // ignore quota errors gracefully
+      window.dispatchEvent(new Event("study-storage-full"));
     }
   }
 }
@@ -1490,8 +1490,10 @@ export async function handleStaticApiRequest(
         ...ov.exams.map((e) => e.completedAt).filter((x): x is string => Boolean(x)),
       ];
 
+      const graded = ov.examQuestions.filter(q => q.isCorrect !== null);
       const radarData = topics.map((t) => {
         const doc = allDocs.find((d) => d.id === t.documentId);
+        const attempts = graded.filter(q => q.topicId === t.id);
         const tCards = cards.filter((f) => f.topicId === t.id);
         return {
           topicId: t.id,
@@ -1501,8 +1503,8 @@ export async function handleStaticApiRequest(
           fullName: t.name,
           description: t.description,
           mastery: Math.round(t.masteryScore),
-          quizAccuracy: null,
-          quizAttempts: 0,
+          quizAccuracy: attempts.length ? Math.round(100 * attempts.filter(q => q.isCorrect).length / attempts.length) : null,
+          quizAttempts: attempts.length,
           flashcardCount: tCards.length,
           dueCount: tCards.filter((f) => isCardDue(f.nextReviewDate)).length,
           sourcePages: t.sourcePages,
@@ -1516,7 +1518,7 @@ export async function handleStaticApiRequest(
           averageExamScore: avg,
           completedExamsCount: completedExams.length,
           studyStreak: computeStreak(activityDates),
-          weakestTopic: radarData[0] ?? null,
+          weakestTopic: radarData.find(t => t.quizAttempts || cards.some(c => c.topicId === t.topicId && c.lastReviewedAt)) ?? null,
         },
         radarData,
         scoreTrend: completedExams.map((e, i) => ({

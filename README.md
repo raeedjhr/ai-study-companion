@@ -5,7 +5,7 @@
 A full-stack Next.js study workspace that transforms lecture PDFs, PowerPoint slides (`.pptx`), and pasted Markdown/raw notes into an interactive, page-cited learning environment.
 
 > **Deployment Modes:**
-> - **GitHub Pages Live Demo** (`NEXT_PUBLIC_STATIC_MODE=true`): Runs 100% client-side with `localStorage` persistence, pre-loaded CS229 ML lecture data, `.pptx`/`.md`/`.txt`/paste ingestion, SM-2 flashcards, adaptive exams, Weak-Topic Radar, and page-cited AI Tutor.
+> - **GitHub Pages** runs locally in the browser with the Semester 5 library (ISP610, ISP611, ISP640, ITT569 and STA416). Choose Add material for PDF, PPTX, text, Markdown or pasted notes. Ask notes uses local retrieval and page references. It does not call a live language model. Progress is stored in this browser. Unsubmitted exam drafts use tab session storage, and the countdown continues when you switch views.
 > - **Full-Stack Server Mode** (local / Railway / Render): Uses Next.js Route Handlers + Prisma + SQLite + server-side `pdf-parse` + optional live OpenAI/Gemini AI providers.
 
 Built with **Next.js (App Router)**, **TypeScript (strict mode)**, **Tailwind CSS**, **Prisma + SQLite**, **Recharts**, and **Vitest**.

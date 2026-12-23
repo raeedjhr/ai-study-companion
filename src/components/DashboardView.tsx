@@ -44,24 +44,7 @@ export function DashboardView({
   onGoToFlashcards,
   onOpenCitation,
 }: DashboardViewProps) {
-  if (loading || !analytics) {
-    return (
-      <div className="space-y-6 animate-pulse">
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          {[1, 2, 3, 4].map((i) => (
-            <div
-              key={i}
-              className="h-28 rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900"
-            />
-          ))}
-        </div>
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-          <div className="h-80 rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900" />
-          <div className="h-80 rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900" />
-        </div>
-      </div>
-    );
-  }
+  if (loading || !analytics) return <p role="status" className="py-5 text-sm">Loading progress…</p>;
 
   const { kpis, radarData, scoreTrend } = analytics;
   const weakest = kpis.weakestTopic;
@@ -80,13 +63,17 @@ export function DashboardView({
 
   return (
     <div className="space-y-6">
-      {/* Weakest Topic Action Banner */}
+      {!weakest && <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4 dark:border-slate-700">
+        <div><h2 className="text-lg font-bold">Start studying</h2>
+        <p className="text-sm text-slate-600 dark:text-slate-300">Open the notes or review a few cards from this document.</p></div>
+        <button onClick={onGoToFlashcards} className="rounded-lg bg-indigo-700 px-4 py-2 text-sm font-semibold text-white">Open flashcards</button>
+      </div>}
       {weakest && (
-        <div className="flex flex-col justify-between gap-4 rounded-2xl border border-indigo-200/80 bg-gradient-to-r from-indigo-600 via-violet-600 to-indigo-700 p-5 text-white shadow-md sm:flex-row sm:items-center dark:border-indigo-800">
+        <div className="flex flex-col justify-between gap-4 rounded-2xl border border-indigo-200/80 bg-indigo-800 p-5 text-white shadow-md sm:flex-row sm:items-center dark:border-indigo-800">
           <div className="space-y-1">
             <div className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide">
               <AlertTriangle className="h-3.5 w-3.5 text-amber-300" />
-              Weakest Topic Detected
+              Review next
             </div>
             <h2 className="text-lg font-bold">
               {weakest.fullName}{" "}
@@ -96,8 +83,7 @@ export function DashboardView({
             </h2>
             <p className="max-w-2xl text-xs text-indigo-100/90">
               {activeDocTitle ? `${activeDocTitle} — ` : ""}
-              Launch a targeted adaptive quiz weighted to close your knowledge gap on{" "}
-              {weakest.fullName}.
+              Practice this topic with a short quiz.
             </p>
           </div>
           <button
@@ -105,16 +91,18 @@ export function DashboardView({
             className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-bold text-indigo-700 shadow-sm transition hover:bg-indigo-50 active:scale-[0.98]"
           >
             <Zap className="h-4 w-4 text-amber-500" />
-            Drill Weakest Topic
+            Practice topic
           </button>
         </div>
       )}
 
       {/* KPI Cards */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
         <div
+          role="button" tabIndex={0}
+          onKeyDown={e=>{if(e.key==="Enter" || e.key===" "){e.preventDefault();onGoToFlashcards()}}}
           onClick={onGoToFlashcards}
-          className="cursor-pointer rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-indigo-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-indigo-700"
+          className="cursor-pointer rounded-xl border border-slate-200 bg-white p-4 transition hover:border-indigo-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-indigo-700"
         >
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
@@ -133,11 +121,11 @@ export function DashboardView({
             </span>
           </div>
           <div className="mt-2 inline-flex items-center gap-1 text-[11px] font-medium text-indigo-600 dark:text-indigo-400">
-            Review due queue <ArrowRight className="h-3 w-3" />
+            Review cards <ArrowRight className="h-3 w-3" />
           </div>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
               Average Exam Score
@@ -161,7 +149,7 @@ export function DashboardView({
           </p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
               Study Streak
@@ -183,10 +171,10 @@ export function DashboardView({
           </p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
-              Weakest Topic
+              Next review
             </span>
             <div className="rounded-lg bg-rose-100 p-2 text-rose-600 dark:bg-rose-950/70 dark:text-rose-400">
               <Target className="h-4 w-4" />
@@ -199,10 +187,10 @@ export function DashboardView({
             <div className="mt-1 flex items-center gap-2">
               <span
                 className={`text-xs font-bold ${
-                  weakest ? masteryColor(weakest.mastery) : "text-slate-400"
+                  weakest ? masteryColor(weakest.mastery) : "text-slate-500 dark:text-slate-400"
                 }`}
               >
-                {weakest ? `${weakest.mastery}% mastery` : "No topics yet"}
+                {weakest ? `${weakest.mastery}% mastery` : "Review cards or take a quiz first"}
               </span>
             </div>
           </div>
@@ -210,13 +198,13 @@ export function DashboardView({
       </div>
 
       {/* Charts Row */}
-      <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
+      {((weakest && radarData.length >= 3) || scoreTrend.length > 0) && <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
         {/* Weak-Topic Radar Chart */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
           <div className="mb-4 flex items-center justify-between">
             <div>
               <h3 className="text-sm font-bold text-slate-900 dark:text-white">
-                Weak-Topic Mastery Radar
+                Topic comparison
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400">
                 65% quiz accuracy + 35% SM-2 flashcard retention (0–100%)
@@ -267,14 +255,14 @@ export function DashboardView({
               </ResponsiveContainer>
             </div>
           ) : (
-            <div className="flex h-80 items-center justify-center rounded-xl border border-dashed border-slate-200 text-center text-xs text-slate-500 dark:border-slate-700 dark:text-slate-400">
+            <div className="flex min-h-16 items-center justify-center rounded-xl border border-dashed border-slate-200 text-center text-xs text-slate-500 dark:border-slate-700 dark:text-slate-400">
               Add at least 3 extracted topics to render the radar chart.
             </div>
           )}
         </div>
 
         {/* Exam Score Trend */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
           <div className="mb-4">
             <h3 className="text-sm font-bold text-slate-900 dark:text-white">
               Exam Score Trend
@@ -342,15 +330,15 @@ export function DashboardView({
               </ResponsiveContainer>
             </div>
           ) : (
-            <div className="flex h-80 items-center justify-center rounded-xl border border-dashed border-slate-200 text-center text-xs text-slate-500 dark:border-slate-700 dark:text-slate-400">
+            <div className="flex min-h-16 items-center justify-center rounded-xl border border-dashed border-slate-200 text-center text-xs text-slate-500 dark:border-slate-700 dark:text-slate-400">
               Complete a mock exam or adaptive quiz to see your score trend.
             </div>
           )}
         </div>
-      </div>
+      </div>}
 
       {/* Topic Breakdown Table */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+      <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
         <div className="mb-4 flex items-center justify-between">
           <div>
             <h3 className="text-sm font-bold text-slate-900 dark:text-white">
@@ -396,8 +384,8 @@ export function DashboardView({
                 <div className="flex items-center gap-4 shrink-0">
                   <div className="w-32">
                     <div className="mb-1 flex items-center justify-between text-[11px] font-semibold">
-                      <span className={masteryColor(t.mastery)}>{t.mastery}%</span>
-                      <span className="text-slate-400">
+                      {weakest ? <span className={masteryColor(t.mastery)}>{t.mastery}%</span> : <span>Unrated</span>}
+                      <span className="text-slate-500 dark:text-slate-400">
                         {t.flashcardCount} cards
                       </span>
                     </div>

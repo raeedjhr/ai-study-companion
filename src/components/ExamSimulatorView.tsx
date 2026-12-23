@@ -215,7 +215,7 @@ export function ExamSimulatorView({
           body: JSON.stringify({
             answers,
             flaggedIds,
-            remainingSeconds,
+            remainingSeconds: auto ? 0 : remainingSeconds,
           }),
         });
         const data = await res.json();
@@ -243,28 +243,36 @@ export function ExamSimulatorView({
     submitFnRef.current = handleSubmitExam;
   }, [handleSubmitExam]);
 
+  // Retain unsubmitted answers when switching study tabs in this session.
+  useEffect(() => {
+    if (!activeExam) return;
+    const key = "study-draft-" + activeExam.id;
+    try {
+      if (activeExam.status === "completed") sessionStorage.removeItem(key);
+      else sessionStorage.setItem(key, JSON.stringify({ answers, flaggedIds }));
+    } catch { /* Private browsing may disable session storage. */ }
+  }, [activeExam, answers, flaggedIds]);
+
   // Stable countdown interval (only recreates when exam id/status changes)
   const activeExamId = activeExam?.id ?? null;
   const activeExamStatus = activeExam?.status ?? null;
   useEffect(() => {
     if (!activeExamId || activeExamStatus !== "in_progress") return;
 
-    const timer = setInterval(() => {
-      setRemainingSeconds((prev) => {
-        if (prev <= 1) {
-          clearInterval(timer);
-          if (!autoSubmittedRef.current) {
-            autoSubmittedRef.current = true;
-            void submitFnRef.current(true);
-          }
-          return 0;
-        }
-        return prev - 1;
-      });
-    }, 1000);
-
-    return () => clearInterval(timer);
-  }, [activeExamId, activeExamStatus]);
+    if (!activeExam) return;
+    const end = Date.parse(activeExam.startedAt) + activeExam.durationSeconds * 1000;
+    const tick = () => {
+      const seconds = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+      setRemainingSeconds(seconds);
+      if (!seconds && !autoSubmittedRef.current) {
+        autoSubmittedRef.current = true;
+        void submitFnRef.current(true);
+      }
+    };
+    tick();
+    const timer = window.setInterval(tick, 1000);
+    return () => window.clearInterval(timer);
+  }, [activeExamId, activeExamStatus, activeExam]);
 
   // Load Study Tricks for docs covered in completed exam review
   useEffect(() => {
@@ -315,9 +323,18 @@ export function ExamSimulatorView({
         if (q.userAnswer) ansMap[q.id] = q.userAnswer;
         if (q.isFlagged) flags.push(q.id);
       }
+      if (exam.status === "in_progress") {
+        try {
+          const draft = JSON.parse(sessionStorage.getItem("study-draft-" + id) || "null");
+          if (draft) {
+            Object.assign(ansMap, draft.answers);
+            for (const flag of draft.flaggedIds) if (!flags.includes(flag)) flags.push(flag);
+          }
+        } catch { /* Keep the server copy when the draft is unreadable. */ }
+      }
       setAnswers(ansMap);
       setFlaggedIds(flags);
-      setRemainingSeconds(exam.remainingSeconds ?? exam.durationSeconds);
+      setRemainingSeconds(exam.status === "completed" ? (exam.remainingSeconds ?? 0) : Math.max(0, Math.ceil((Date.parse(exam.startedAt) + exam.durationSeconds * 1000 - Date.now()) / 1000)));
       autoSubmittedRef.current = false;
     } catch (err) {
       notify(err instanceof Error ? err.message : "Failed to load exam.", "error");
@@ -1111,7 +1128,7 @@ export function ExamSimulatorView({
           </div>
         ) : exams.length === 0 ? (
           <div className="rounded-xl border border-dashed border-slate-200 p-8 text-center text-xs text-slate-500 dark:border-slate-700">
-            No exam attempts yet. Launch your first mock exam on the left.
+            No attempts yet. Choose your material and launch an exam.
           </div>
         ) : (
           <div className="space-y-2.5 max-h-[460px] overflow-y-auto pr-1">
